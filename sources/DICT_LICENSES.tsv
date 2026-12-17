@@ -1,0 +1,286 @@
+tag	source	license	url
+ady	Wiktionary via WikiPron (Lee et al. 2020): ady_cyrl_narrow_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+afr	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+amh	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+ang	Wiktionary via WikiPron (Lee et al. 2020): ang_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+arg	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+arm-e	Wiktionary via WikiPron (Lee et al. 2020): arm_armn_e_narrow_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+arm-w	Wiktionary via WikiPron (Lee et al. 2020): arm_armn_w_narrow_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+aze	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+bak	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+bel	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+bos	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+bul	Wiktionary via WikiPron (Lee et al. 2020): bul_cyrl_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+bur	Wiktionary via WikiPron (Lee et al. 2020): bur_mymr_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+cat	Wiktionary via WikiPron (Lee et al. 2020): cat_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+cze	Wiktionary via WikiPron (Lee et al. 2020): cze_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+dan	Wiktionary via WikiPron (Lee et al. 2020): dan_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+dut	Wiktionary via WikiPron (Lee et al. 2020): dut_latn_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+egy	Wiktionary via WikiPron (Lee et al. 2020): egy_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+eng-us	ipa-dict en_US, from cmudict-ipa / CMUdict	MIT	https://github.com/open-dict-data/ipa-dict
+enm	Wiktionary via WikiPron (Lee et al. 2020): enm_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+epo	ipa-dict eo	MIT	https://github.com/open-dict-data/ipa-dict
+est	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+eus	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+fas	ipa-dict fa, from Wiktionary, PersPred (Samvelian and Faghiri) and manual work	CC BY-SA (Wiktionary); PersPred: LGPLLR	https://github.com/open-dict-data/ipa-dict
+fin	ipa-dict fi, generated with prosodic1b over the Kotus Modern Finnish Word List (Nykysuomen sanalista, Institute for the Languages of Finland)	generated; word list LGPL	https://github.com/open-dict-data/ipa-dict
+fra	ipa-dict fr_FR	MIT	https://github.com/open-dict-data/ipa-dict
+fra-qu	ipa-dict fr_QC, generated with qc-ipa	MIT	https://github.com/open-dict-data/ipa-dict
+geo	Wiktionary via WikiPron (Lee et al. 2020): geo_geor_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+ger	CharsiuG2P dictionaries (deu.tsv)		
+gle	Wiktionary via WikiPron (Lee et al. 2020): gle_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+glg	Wiktionary via WikiPron (Lee et al. 2020): glg_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+grc	Wiktionary via WikiPron (Lee et al. 2020): grc_grek_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+gre	Wiktionary via WikiPron (Lee et al. 2020): gre_grek_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+hbs-cyrl	Wiktionary via WikiPron (Lee et al. 2020): hbs_cyrl_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+hbs-latn	Wiktionary via WikiPron (Lee et al. 2020): hbs_latn_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+hin	Wiktionary via WikiPron (Lee et al. 2020): hin_deva_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+hun	Wiktionary via WikiPron (Lee et al. 2020): hun_latn_narrow_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+ice	Wiktionary via WikiPron (Lee et al. 2020): ice_latn_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+ido	Wiktionary via WikiPron (Lee et al. 2020): ido_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+ina	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+ind	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+isl	ipa-dict is, from the Hjal Pronunciation Dictionary for Icelandic	CC BY 3.0	https://github.com/open-dict-data/ipa-dict
+ita	Wiktionary via WikiPron (Lee et al. 2020): ita_latn_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+jpn	ipa-dict ja, from EDICT	CC BY-SA 3.0	https://github.com/open-dict-data/ipa-dict
+kaz	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+kor	ipa-dict ko, from korean-word-ipa-dictionary (Korean Wiktionary)	CC BY-SA	https://github.com/open-dict-data/ipa-dict
+lat-clas	Wiktionary via WikiPron (Lee et al. 2020): lat_latn_clas_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+lat-eccl	Wiktionary via WikiPron (Lee et al. 2020): lat_latn_eccl_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+lit	Wiktionary via WikiPron (Lee et al. 2020): lit_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+ltz	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+mac	Wiktionary via WikiPron (Lee et al. 2020): mac_cyrl_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+mlt	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+mri	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+msa	ipa-dict ma	MIT	https://github.com/open-dict-data/ipa-dict
+nan	Wiktionary via WikiPron (Lee et al. 2020): nan_hani_xi_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+nob	ipa-dict nb	MIT	https://github.com/open-dict-data/ipa-dict
+ori	ipa-dict or, from Odia Wikimedia dumps	CC BY-SA	https://github.com/open-dict-data/ipa-dict
+pap	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+pol	Wiktionary via WikiPron (Lee et al. 2020): pol_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+por-bz	Wiktionary via WikiPron (Lee et al. 2020): por_latn_bz_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+por-po	Wiktionary via WikiPron (Lee et al. 2020): por_latn_po_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+rus	Wiktionary via WikiPron (Lee et al. 2020): rus_cyrl_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+san	Wiktionary via WikiPron (Lee et al. 2020): san_deva_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+slk	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+slo	Wiktionary via WikiPron (Lee et al. 2020): slo_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+slv	Wiktionary via WikiPron (Lee et al. 2020): slv_latn_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+sme	Wiktionary via WikiPron (Lee et al. 2020): sme_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+snd	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+spa	ipa-dict es_MX, generated with spanish-pronunciation-rules	MIT	https://github.com/open-dict-data/ipa-dict
+spa-latin	Santiago Spanish Lexicon (OpenSLR 34)	Apache-2.0	https://www.openslr.org/34/
+spa-me	ipa-dict es_MX, generated with spanish-pronunciation-rules	MIT	https://github.com/open-dict-data/ipa-dict
+sqi	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+srp	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+swa	ipa-dict sw (91%; the rest not in the current release)	MIT	https://github.com/open-dict-data/ipa-dict
+swe	NST / Sprakbanken Swedish pronunciation dictionary (OpenSLR 29)	CC0	https://www.openslr.org/29/
+syc	Wiktionary via WikiPron (Lee et al. 2020): syc_syrc_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+tam	Wiktionary via WikiPron (Lee et al. 2020): tam_taml_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+tat	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+tgl	Wiktionary via WikiPron (Lee et al. 2020): tgl_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+tha	thai-g2p, Wiktionary 2020-02-11	CC BY-SA (Wiktionary)	https://github.com/wannaphong/thai-g2p
+tuk	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+tur	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+uig	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+ukr	Wiktionary via WikiPron (Lee et al. 2020): ukr_cyrl_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+urd	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+uzb	eSpeak NG output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+vie-c	ipa-dict vi_C, generated with vPhon over the Free Vietnamese Dictionary Project word list (Hồ Ngọc Đức)	generated; word list GPL-2.0-or-later	https://github.com/open-dict-data/ipa-dict
+vie-n	ipa-dict vi_N, generated with vPhon over the Free Vietnamese Dictionary Project word list (Hồ Ngọc Đức)	generated; word list GPL-2.0-or-later	https://github.com/open-dict-data/ipa-dict
+vie-s	ipa-dict vi_S, generated with vPhon over the Free Vietnamese Dictionary Project word list (Hồ Ngọc Đức)	generated; word list GPL-2.0-or-later	https://github.com/open-dict-data/ipa-dict
+wel-nw	Wiktionary via WikiPron (Lee et al. 2020): wel_latn_nw_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+wel-sw	Wiktionary via WikiPron (Lee et al. 2020): wel_latn_sw_broad_filtered.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+yue	ipa-dict yue, from KFCD Pingyam, kaifangcidian and Unihan	CC BY 3.0; Unicode License	https://github.com/open-dict-data/ipa-dict
+zho-s	ipa-dict zh_hans, from KFCD Pinyin, kaifangcidian and Unihan	CC BY 3.0; Unicode License	https://github.com/open-dict-data/ipa-dict
+zho-t	ipa-dict zh_hant, from KFCD Pinyin, kaifangcidian and Unihan	CC BY 3.0; Unicode License	https://github.com/open-dict-data/ipa-dict
+ara	Wiktionary via WikiPron (Lee et al. 2020): ara_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+espeak_gen:af	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:arg	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:az	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:bs	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:et	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:eu	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:ia	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:id	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:lb	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:mi	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:mt	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:pap	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:ps	eSpeak NG (commit d16b1fc) dictsource/ps_list lexicon (made with pashto-g2p), words from ps_list and Leipzig Corpora Collection word lists	GPL-3.0-or-later (eSpeak NG ps_list); word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:sd	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:sq	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:tk	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:tr	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:ug	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:ur	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+espeak_gen:uz	eSpeak NG (commit d16b1fc) output over Leipzig Corpora Collection word lists	generated; word lists CC BY 4.0 (Leipzig Corpora Collection downloads)	https://github.com/espeak-ng/espeak-ng
+extra:fa:kaamel	KaamelDict (Fetrat Qharabagh et al. 2024), merged from G2P tools, ipa-dict, tihudict, Wiktionary and the Jame' glossary (farhang.apll.ir); per its card all sources allow redistribution: KaamelDict.csv (new words only, variants in the dictionary's style; train only, never in a model file's lookup table)	GPL (version not stated; dataset card: "GNU license")	https://huggingface.co/datasets/MahtaFetrat/KaamelDict
+extra:fa	Wiktionary via WikiPron (Lee et al. 2020): per_arab_broad.tsv (new words only, variants in the dictionary's style)	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:aa	Wiktionary via WikiPron (Lee et al. 2020): aar_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:acw	Wiktionary via WikiPron (Lee et al. 2020): acw_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:afb	Wiktionary via WikiPron (Lee et al. 2020): afb_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ajp	Wiktionary via WikiPron (Lee et al. 2020): ajp_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:akk	Wiktionary via WikiPron (Lee et al. 2020): akk_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ale	Wiktionary via WikiPron (Lee et al. 2020): ale_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:aot	Wiktionary via WikiPron (Lee et al. 2020): aot_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:apw	Wiktionary via WikiPron (Lee et al. 2020): apw_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ar	Wiktionary via WikiPron (Lee et al. 2020): ara_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:arc	Wiktionary via WikiPron (Lee et al. 2020): arc_hebr_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ary	Wiktionary via WikiPron (Lee et al. 2020): ary_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:arz	Wiktionary via WikiPron (Lee et al. 2020): arz_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:as	Wiktionary via WikiPron (Lee et al. 2020): asm_beng_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ast	Wiktionary via WikiPron (Lee et al. 2020): ast_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ayl	Wiktionary via WikiPron (Lee et al. 2020): ayl_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ban	Wiktionary via WikiPron (Lee et al. 2020): ban_bali_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:bcl	Wiktionary via WikiPron (Lee et al. 2020): bcl_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:bdq	Wiktionary via WikiPron (Lee et al. 2020): bdq_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:blt	Wiktionary via WikiPron (Lee et al. 2020): blt_tavt_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:bn	Wiktionary via WikiPron (Lee et al. 2020): ben_beng_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:bo	Wiktionary via WikiPron (Lee et al. 2020): tib_tibt_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:br	Wiktionary via WikiPron (Lee et al. 2020): bre_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:cbn	Wiktionary via WikiPron (Lee et al. 2020): cbn_thai_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ceb	Wiktionary via WikiPron (Lee et al. 2020): ceb_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:chb	Wiktionary via WikiPron (Lee et al. 2020): chb_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:cho	Wiktionary via WikiPron (Lee et al. 2020): cho_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:cnk	Wiktionary via WikiPron (Lee et al. 2020): cnk_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:co	Wiktionary via WikiPron (Lee et al. 2020): cos_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:cop	Wiktionary via WikiPron (Lee et al. 2020): cop_copt_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:crk	Wiktionary via WikiPron (Lee et al. 2020): crk_cans_broad.tsv, crk_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:crx	Wiktionary via WikiPron (Lee et al. 2020): crx_cans_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:csb	Wiktionary via WikiPron (Lee et al. 2020): csb_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:dlm	Wiktionary via WikiPron (Lee et al. 2020): dlm_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:dng	Wiktionary via WikiPron (Lee et al. 2020): dng_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:dsb	Wiktionary via WikiPron (Lee et al. 2020): dsb_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:dum	Wiktionary via WikiPron (Lee et al. 2020): dum_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:dv	Wiktionary via WikiPron (Lee et al. 2020): div_thaa_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:dz	Wiktionary via WikiPron (Lee et al. 2020): dzo_tibt_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ee	Wiktionary via WikiPron (Lee et al. 2020): ewe_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ett	Wiktionary via WikiPron (Lee et al. 2020): ett_ital_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:fo	Wiktionary via WikiPron (Lee et al. 2020): fao_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:fro	Wiktionary via WikiPron (Lee et al. 2020): fro_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:frr	Wiktionary via WikiPron (Lee et al. 2020): frr_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:fy	Wiktionary via WikiPron (Lee et al. 2020): fry_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:gd	Wiktionary via WikiPron (Lee et al. 2020): gla_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:gml	Wiktionary via WikiPron (Lee et al. 2020): gml_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:goh	Wiktionary via WikiPron (Lee et al. 2020): goh_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:got	Wiktionary via WikiPron (Lee et al. 2020): got_goth_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:gsw	Wiktionary via WikiPron (Lee et al. 2020): gsw_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:gu	Wiktionary via WikiPron (Lee et al. 2020): guj_gujr_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:gv	Wiktionary via WikiPron (Lee et al. 2020): glv_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ha	Wiktionary via WikiPron (Lee et al. 2020): hau_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:haw	Wiktionary via WikiPron (Lee et al. 2020): haw_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:he	Wiktionary via WikiPron (Lee et al. 2020): heb_hebr_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:hrx	Wiktionary via WikiPron (Lee et al. 2020): hrx_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:hts	Wiktionary via WikiPron (Lee et al. 2020): hts_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:huu	Wiktionary via WikiPron (Lee et al. 2020): huu_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ilo	Wiktionary via WikiPron (Lee et al. 2020): ilo_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:izh	Wiktionary via WikiPron (Lee et al. 2020): izh_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:jam	Wiktionary via WikiPron (Lee et al. 2020): jam_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:jje	Wiktionary via WikiPron (Lee et al. 2020): jje_hang_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kbd	Wiktionary via WikiPron (Lee et al. 2020): kbd_cyrl_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:khb	Wiktionary via WikiPron (Lee et al. 2020): khb_talu_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ki	Wiktionary via WikiPron (Lee et al. 2020): kik_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kl	Wiktionary via WikiPron (Lee et al. 2020): kal_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kld	Wiktionary via WikiPron (Lee et al. 2020): kld_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:km	Wiktionary via WikiPron (Lee et al. 2020): khm_khmr_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kmr	Wiktionary via WikiPron (Lee et al. 2020): kmr_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kn	Wiktionary via WikiPron (Lee et al. 2020): kan_knda_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kpv	Wiktionary via WikiPron (Lee et al. 2020): kpv_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:krl	Wiktionary via WikiPron (Lee et al. 2020): krl_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ks	Wiktionary via WikiPron (Lee et al. 2020): kas_arab_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kw	Wiktionary via WikiPron (Lee et al. 2020): cor_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:kxd	Wiktionary via WikiPron (Lee et al. 2020): kxd_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ky	Wiktionary via WikiPron (Lee et al. 2020): kir_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lad	Wiktionary via WikiPron (Lee et al. 2020): lad_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:li	Wiktionary via WikiPron (Lee et al. 2020): lim_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lif	Wiktionary via WikiPron (Lee et al. 2020): lif_limb_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lij	Wiktionary via WikiPron (Lee et al. 2020): lij_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:liv	Wiktionary via WikiPron (Lee et al. 2020): liv_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lmo	Wiktionary via WikiPron (Lee et al. 2020): lmo_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lmy	Wiktionary via WikiPron (Lee et al. 2020): lmy_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lo	Wiktionary via WikiPron (Lee et al. 2020): lao_laoo_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lsi	Wiktionary via WikiPron (Lee et al. 2020): lsi_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ltg	Wiktionary via WikiPron (Lee et al. 2020): ltg_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lv	Wiktionary via WikiPron (Lee et al. 2020): lav_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:lwl	Wiktionary via WikiPron (Lee et al. 2020): lwl_thai_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mak	Wiktionary via WikiPron (Lee et al. 2020): mak_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mdf	Wiktionary via WikiPron (Lee et al. 2020): mdf_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mfe	Wiktionary via WikiPron (Lee et al. 2020): mfe_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mg	Wiktionary via WikiPron (Lee et al. 2020): mlg_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mga	Wiktionary via WikiPron (Lee et al. 2020): mga_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mh	Wiktionary via WikiPron (Lee et al. 2020): mah_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mic	Wiktionary via WikiPron (Lee et al. 2020): mic_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ml	Wiktionary via WikiPron (Lee et al. 2020): mal_mlym_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mn	Wiktionary via WikiPron (Lee et al. 2020): mon_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mnc	Wiktionary via WikiPron (Lee et al. 2020): mnc_mong_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mnw	Wiktionary via WikiPron (Lee et al. 2020): mnw_mymr_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mqs	Wiktionary via WikiPron (Lee et al. 2020): mqs_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mr	Wiktionary via WikiPron (Lee et al. 2020): mar_deva_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:mww	Wiktionary via WikiPron (Lee et al. 2020): mww_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:my	Wiktionary via WikiPron (Lee et al. 2020): bur_mymr_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nap	Wiktionary via WikiPron (Lee et al. 2020): nap_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nci	Wiktionary via WikiPron (Lee et al. 2020): nci_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nds	Wiktionary via WikiPron (Lee et al. 2020): nds_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ne	Wiktionary via WikiPron (Lee et al. 2020): nep_deva_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:new	Wiktionary via WikiPron (Lee et al. 2020): new_deva_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nhg	Wiktionary via WikiPron (Lee et al. 2020): nhg_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nhn	Wiktionary via WikiPron (Lee et al. 2020): nhn_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nhx	Wiktionary via WikiPron (Lee et al. 2020): nhx_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nmy	Wiktionary via WikiPron (Lee et al. 2020): nmy_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:non	Wiktionary via WikiPron (Lee et al. 2020): non_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nrf	Wiktionary via WikiPron (Lee et al. 2020): nrf_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:nv	Wiktionary via WikiPron (Lee et al. 2020): nav_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ny	Wiktionary via WikiPron (Lee et al. 2020): nya_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:oc	Wiktionary via WikiPron (Lee et al. 2020): oci_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ofs	Wiktionary via WikiPron (Lee et al. 2020): ofs_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:okm	Wiktionary via WikiPron (Lee et al. 2020): okm_hang_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:olo	Wiktionary via WikiPron (Lee et al. 2020): olo_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:osp	Wiktionary via WikiPron (Lee et al. 2020): osp_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:osx	Wiktionary via WikiPron (Lee et al. 2020): osx_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ota	Wiktionary via WikiPron (Lee et al. 2020): ota_arab_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:pa	Wiktionary via WikiPron (Lee et al. 2020): pan_guru_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:pbv	Wiktionary via WikiPron (Lee et al. 2020): pbv_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:pcc	Wiktionary via WikiPron (Lee et al. 2020): pcc_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:pdc	Wiktionary via WikiPron (Lee et al. 2020): pdc_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:phl	Wiktionary via WikiPron (Lee et al. 2020): phl_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:pjt	Wiktionary via WikiPron (Lee et al. 2020): pjt_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:pms	Wiktionary via WikiPron (Lee et al. 2020): pms_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:pox	Wiktionary via WikiPron (Lee et al. 2020): pox_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ppl	Wiktionary via WikiPron (Lee et al. 2020): ppl_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:rgn	Wiktionary via WikiPron (Lee et al. 2020): rgn_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ro	Wiktionary via WikiPron (Lee et al. 2020): rum_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:rup	Wiktionary via WikiPron (Lee et al. 2020): rup_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:sah	Wiktionary via WikiPron (Lee et al. 2020): sah_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:sc	Wiktionary via WikiPron (Lee et al. 2020): srd_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:sce	Wiktionary via WikiPron (Lee et al. 2020): sce_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:scn	Wiktionary via WikiPron (Lee et al. 2020): scn_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:sco	Wiktionary via WikiPron (Lee et al. 2020): sco_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:sga	Wiktionary via WikiPron (Lee et al. 2020): sga_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:shn	Wiktionary via WikiPron (Lee et al. 2020): shn_mymr_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:sid	Wiktionary via WikiPron (Lee et al. 2020): sid_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:srn	Wiktionary via WikiPron (Lee et al. 2020): srn_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:stq	Wiktionary via WikiPron (Lee et al. 2020): stq_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:syl	Wiktionary via WikiPron (Lee et al. 2020): syl_sylo_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:tby	Wiktionary via WikiPron (Lee et al. 2020): tby_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:te	Wiktionary via WikiPron (Lee et al. 2020): tel_telu_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:tg	Wiktionary via WikiPron (Lee et al. 2020): tgk_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:to	Wiktionary via WikiPron (Lee et al. 2020): ton_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:tpw	Wiktionary via WikiPron (Lee et al. 2020): tpw_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:twf	Wiktionary via WikiPron (Lee et al. 2020): twf_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:tyv	Wiktionary via WikiPron (Lee et al. 2020): tyv_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:tzm	Wiktionary via WikiPron (Lee et al. 2020): tzm_tfng_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:urk	Wiktionary via WikiPron (Lee et al. 2020): urk_thai_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:vo	Wiktionary via WikiPron (Lee et al. 2020): vol_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:wau	Wiktionary via WikiPron (Lee et al. 2020): wau_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:wiy	Wiktionary via WikiPron (Lee et al. 2020): wiy_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:wlm	Wiktionary via WikiPron (Lee et al. 2020): wlm_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:xh	Wiktionary via WikiPron (Lee et al. 2020): xho_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ybi	Wiktionary via WikiPron (Lee et al. 2020): ybi_deva_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:ycl	Wiktionary via WikiPron (Lee et al. 2020): ycl_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:yi	Wiktionary via WikiPron (Lee et al. 2020): yid_hebr_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:yux	Wiktionary via WikiPron (Lee et al. 2020): yux_cyrl_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:za	Wiktionary via WikiPron (Lee et al. 2020): zha_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:zom	Wiktionary via WikiPron (Lee et al. 2020): zom_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:zu	Wiktionary via WikiPron (Lee et al. 2020): zul_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+fallback:zza	Wiktionary via WikiPron (Lee et al. 2020): zza_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
+own	ZerZabar: hand-written readings of one-letter words, sources/own_readings.tsv	GPL-3.0-or-later	https://github.com/tabahi/zerzabar

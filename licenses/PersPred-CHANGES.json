@@ -1,0 +1,38 @@
+{
+  "resource": "PersPred (Persian Complex Predicates Database), Pollet Samvelian and Pegah Faghiri",
+  "license": "LGPLLR (licenses/LGPLLR.txt)",
+  "received_via": "ipa-dict, Persian (fa) dictionary, https://github.com/open-dict-data/ipa-dict, which credits Wiktionary, PersPred and manual work; used here as sources/base_dicts/fas.tsv",
+  "distributed_in": {
+    "file": "abjad/v001_abjad_j.pt (Hugging Face repo Tabahi/ZerZabar)",
+    "where": "the 'lexicon' entry of the model file, format zerzabar-lexicon/1, language 'fa'",
+    "read_with": "zerzabar.lexicon.Lexicon(torch.load(path)['lexicon']).get(word, 'fa')"
+  },
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "step": "word normalization",
+      "what": "each headword normalized as running text is before lookup: lowercase, Unicode NFC, presentation forms unfolded, format characters removed, letter variants mapped to the dictionary's spelling (zerzabar.text_normalization.normalize_word); headwords containing digits dropped"
+    },
+    {
+      "date": "2026-12-17",
+      "step": "pronunciation split",
+      "what": "comma-separated pronunciations of one headword split into separate variants, in their original order"
+    },
+    {
+      "date": "2026-12-17",
+      "step": "IPA to labels",
+      "what": "each IPA string parsed into segments with separate stress, length and tone layers (zerzabar.ipa.decompose_ipa), each segment mapped to the shared 270-token phoneme inventory (zerzabar.phoneme_inventory_gold.map_phoneme, including its backoff table for segments outside it) and then to the abjad group's tokens (zerzabar.lang_group_inventory)"
+    },
+    {
+      "date": "2026-12-17",
+      "step": "removals",
+      "what": "variants dropped when a segment has no token in the inventory, when the labels do not survive a round trip through IPA, when a pronunciation is implausibly long for its spelling, or when it duplicates an earlier variant of the same word"
+    },
+    {
+      "date": "2026-12-17",
+      "step": "storage",
+      "what": "the remaining entries stored as token indices with their stress, length and tone layers (zerzabar.lexicon.pack); rendered back to IPA by zerzabar.vocab.render_ipa"
+    }
+  ],
+  "code": "https://github.com/tabahi/zerzabar (training/preprocessing/prepare_dicts.py, training/lexicon.py)"
+}

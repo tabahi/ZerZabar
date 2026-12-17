@@ -1,0 +1,69 @@
+# v001: character Transformer encoder-decoder + CTC head (model/g2p_model.py).
+# Variant k: i (d_model 512, 8 heads, ff 2048, about 26M parameters, no EMA) on data with KaamelDict
+# Persian (+108k fa train words).
+# Decision metric: key_langs (fa, ur), not the macro over all languages.
+# Name = file name: v<revision>_<lang_group>_<variant>. Run:
+#   python -m training.train training/cfg/v001_abjad_k.yml
+# Weights go to checkpoint_dir (below); reports and wandb files to tmp/runs/v001_abjad_k/.
+
+lang_group: abjad
+seed: 0
+
+checkpoint_dir: tmp/checkpoints/abjad   # <name>-best-step=N.ckpt, <name>-last.ckpt, <name>.pt (model file)
+init_from: null             # a .ckpt or model .pt to start from: its weights, a fresh optimizer and step 0.
+                            # Layers whose shape differs (another group's vocabulary) stay newly initialized.
+                            # Not the same as --resume, which continues this run from <name>-last.ckpt.
+
+data:                       # training/data/dataset.py TrainBatches
+  alpha: 0.3                # base language weight = rows ^ alpha
+  espeak_weight: 0.5        # eSpeak NG rows count this much in a language's weight
+  espeak_max: 0.5           # eSpeak NG rows: at most this share of a language's draws
+  max_share_factor: 2.0     # no base language above this times the even share
+  max_tokens: 8192          # padded ids per batch (rows x longest)
+  max_src: 64
+  max_tgt: 96
+  eval_batch_size: 1024
+
+model:                      # model/g2p_model.py G2PModel (vocabulary sizes come from vocab.json)
+  d_model: 512
+  n_heads: 8
+  enc_layers: 4
+  dec_layers: 3
+  ff: 2048
+  dropout: 0.1
+  ctc_upsample: 3           # CTC positions per input id
+  tie_embeddings: true
+  max_len: 256
+
+loss:
+  ctc_weight: 0.3           # loss = (1 - w) * cross-entropy + w * CTC
+  label_smoothing: 0.1
+
+optim:
+  lr: 5.0e-4
+  betas: [0.9, 0.98]
+  weight_decay: 0.01
+  warmup_steps: 2000
+  min_lr_ratio: 0.05        # cosine decay to lr * this at max_steps
+
+trainer:
+  max_steps: 30000
+  val_every: 1000           # steps between validations (valid split, both decoders)
+  precision: bf16-mixed
+  devices: [0]
+  grad_clip: 1.0
+  log_every: 50
+
+wandb:
+  project: zerzabar
+  entity: null              # null = your default
+  mode: online              # online | offline | disabled
+  tags: [v001, abjad, k]
+
+key_langs: [fa, ur]         # the languages that decide: logged as val/<decoder>_key_<metric>, a report row
+monitor: val/ar_key_wa_all  # best checkpoint: autoregressive decoder, full label, mean over key_langs
+
+ema: null                   # e.g. 0.999: evaluate and export an exponential moving average of the weights
+eval:                       # final validation and test only (beam search is slow for every validation)
+  beam: 5
+  length_penalty: 1.0       # best beam by log-probability / length^this

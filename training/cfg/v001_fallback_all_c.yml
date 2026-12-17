@@ -1,0 +1,72 @@
+# v001: character Transformer encoder-decoder + CTC head (zerzabar/g2p_model.py).
+# Variant c: the fallback model to ship. v001_fallback_a's network (28M) on v001_fallback_all_b's data: all 250
+# languages, none held out. b (57M) scored no better than a on the languages both trained on.
+# How it reads unseen languages can only be quoted from v001_fallback_a. Run:
+#   CUDA_VISIBLE_DEVICES=N python -m training.train training/cfg/v001_fallback_all_c.yml
+# Weights go to checkpoint_dir (below); reports and wandb files to tmp/runs/v001_fallback_all_c/.
+
+lang_group: fallback_all
+seed: 0
+
+checkpoint_dir: tmp/fallback_checkpoints   # <name>-best-step=N.ckpt, <name>-last.ckpt, <name>.pt (model file)
+init_from: null   # a .ckpt or model .pt to start from: its weights, a fresh optimizer and step 0.
+                            # Layers whose shape differs (another group's vocabulary) stay newly initialized.
+                            # Not the same as --resume, which continues this run from <name>-last.ckpt.
+
+data:                       # training/data/dataset.py TrainBatches
+  alpha: 0.5                # base language weight = rows ^ alpha (0.3 would repeat 100-word languages >1000 times)
+  tag_dropout: 0.3          # share of rows tagged <lang:und> instead of their language
+  espeak_weight: 0.5        # eSpeak NG rows count this much in a language's weight
+  espeak_max: 0.5           # eSpeak NG rows: at most this share of a language's draws
+  max_share_factor: 4.0     # no base language above this times the even share
+  max_tokens: 16384         # padded ids per batch (rows x longest)
+  max_src: 64
+  max_tgt: 96
+  eval_batch_size: 1024
+
+model:                      # model/g2p_model.py G2PModel (vocabulary sizes come from vocab.json)
+  d_model: 512
+  n_heads: 8
+  enc_layers: 4
+  dec_layers: 3
+  ff: 2048
+  dropout: 0.1
+  ctc_upsample: 3           # CTC positions per input id
+  tie_embeddings: true
+  max_len: 256
+
+loss:
+  ctc_weight: 0.3           # loss = (1 - w) * cross-entropy + w * CTC
+  label_smoothing: 0.1
+
+optim:
+  lr: 5.0e-4
+  betas: [0.9, 0.98]
+  weight_decay: 0.01
+  warmup_steps: 3000
+  min_lr_ratio: 0.05        # cosine decay to lr * this at max_steps
+
+trainer:
+  max_steps: 30000
+  val_every: 3000           # steps between validations (valid split, both decoders)
+  precision: bf16-mixed
+  devices: [0]              # with CUDA_VISIBLE_DEVICES=1: the one visible GPU
+  grad_clip: 1.0
+  log_every: 50
+
+wandb:
+  project: zerzabar
+  entity: null              # null = your default
+  mode: online              # online | offline | disabled
+  tags: [v001, fallback, c]
+
+lexicon: true               # only the languages without a group model (training/lexicon.py)
+
+# the new languages (WikiPron), with their tag
+key_langs: ['aa', 'acw', 'afb', 'ajp', 'akk', 'ale', 'aot', 'apw', 'ar', 'arc', 'ary', 'arz', 'as', 'ast', 'ayl', 'ban', 'bcl', 'bdq', 'blt', 'bn', 'bo', 'br', 'cbn', 'ceb', 'chb', 'cho', 'cnk', 'co', 'cop', 'crk', 'crx', 'csb', 'dlm', 'dng', 'dsb', 'dum', 'dv', 'ee', 'ett', 'fo', 'fro', 'frr', 'fy', 'gd', 'gml', 'goh', 'got', 'gsw', 'gu', 'gv', 'ha', 'haw', 'he', 'hrx', 'hts', 'huu', 'ilo', 'izh', 'jam', 'jje', 'kbd', 'khb', 'ki', 'kl', 'kld', 'km', 'kmr', 'kn', 'kpv', 'krl', 'ks', 'kw', 'kxd', 'ky', 'lad', 'li', 'lif', 'lij', 'liv', 'lmo', 'lmy', 'lo', 'lsi', 'ltg', 'lv', 'lwl', 'mak', 'mdf', 'mfe', 'mga', 'mh', 'mic', 'ml', 'mn', 'mnc', 'mnw', 'mqs', 'mr', 'mww', 'my', 'nap', 'nci', 'nds', 'ne', 'new', 'nhg', 'nhn', 'nhx', 'nmy', 'non', 'nrf', 'nv', 'ny', 'oc', 'ofs', 'okm', 'olo', 'osp', 'osx', 'ota', 'pa', 'pbv', 'pdc', 'phl', 'pjt', 'pms', 'pox', 'ppl', 'rgn', 'ro', 'rup', 'sah', 'sc', 'sce', 'scn', 'sco', 'sga', 'shn', 'sid', 'srn', 'stq', 'syl', 'tby', 'te', 'tg', 'to', 'tpw', 'tyv', 'tzm', 'urk', 'vo', 'wau', 'wiy', 'wlm', 'xh', 'ybi', 'yi', 'yux', 'za', 'zom', 'zu', 'zza']
+monitor: val/ar_key_wa_all  # best checkpoint: autoregressive decoder, full label, mean over key_langs
+
+ema: null                   # e.g. 0.999: evaluate and export an exponential moving average of the weights
+eval:                       # final validation and test only (beam search is slow for every validation)
+  beam: 5
+  length_penalty: 1.0       # best beam by log-probability / length^this

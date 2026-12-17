@@ -1,0 +1,75 @@
+# v001: character Transformer encoder-decoder + CTC head (zerzabar/g2p_model.py).
+# Variant a: the fallback model, for languages with no group model. 235 training languages on the 270 gold tokens:
+# the groups' data (no cjk, no kanji) plus 147 WikiPron languages (training/preprocessing/prepare_fallback.py);
+# 15 languages held out whole. latin_b's network (512 wide, 26-28M parameters). 30% of rows carry <lang:und>.
+# Name = file name: v<revision>_<lang_group>_<variant>. Run:
+#   CUDA_VISIBLE_DEVICES=N python -m training.train training/cfg/v001_fallback_a.yml
+# Weights go to checkpoint_dir (below); reports and wandb files to tmp/runs/v001_fallback_a/.
+# checkpoint_dir is outside tmp/checkpoints/: zerzabar.models.scan would take it for a language group there,
+# and G2P does not route to a fallback yet.
+
+lang_group: fallback
+seed: 0
+
+checkpoint_dir: tmp/fallback_checkpoints   # <name>-best-step=N.ckpt, <name>-last.ckpt, <name>.pt (model file)
+init_from: null   # a .ckpt or model .pt to start from: its weights, a fresh optimizer and step 0.
+                            # Layers whose shape differs (another group's vocabulary) stay newly initialized.
+                            # Not the same as --resume, which continues this run from <name>-last.ckpt.
+
+data:                       # training/data/dataset.py TrainBatches
+  alpha: 0.5                # base language weight = rows ^ alpha (0.3 would repeat 100-word languages >1000 times)
+  tag_dropout: 0.3          # share of rows tagged <lang:und> instead of their language
+  espeak_weight: 0.5        # eSpeak NG rows count this much in a language's weight
+  espeak_max: 0.5           # eSpeak NG rows: at most this share of a language's draws
+  max_share_factor: 4.0     # no base language above this times the even share
+  max_tokens: 16384         # padded ids per batch (rows x longest)
+  max_src: 64
+  max_tgt: 96
+  eval_batch_size: 1024
+
+model:                      # model/g2p_model.py G2PModel (vocabulary sizes come from vocab.json)
+  d_model: 512
+  n_heads: 8
+  enc_layers: 4
+  dec_layers: 3
+  ff: 2048
+  dropout: 0.1
+  ctc_upsample: 3           # CTC positions per input id
+  tie_embeddings: true
+  max_len: 256
+
+loss:
+  ctc_weight: 0.3           # loss = (1 - w) * cross-entropy + w * CTC
+  label_smoothing: 0.1
+
+optim:
+  lr: 5.0e-4
+  betas: [0.9, 0.98]
+  weight_decay: 0.01
+  warmup_steps: 3000
+  min_lr_ratio: 0.05        # cosine decay to lr * this at max_steps
+
+trainer:
+  max_steps: 30000
+  val_every: 3000           # steps between validations (valid split, both decoders)
+  precision: bf16-mixed
+  devices: [0]              # with CUDA_VISIBLE_DEVICES=1: the one visible GPU
+  grad_clip: 1.0
+  log_every: 50
+
+wandb:
+  project: zerzabar
+  entity: null              # null = your default
+  mode: online              # online | offline | disabled
+  tags: [v001, fallback, a]
+
+lexicon: false              # attached when the runtime routes to this model
+
+# the new languages (WikiPron) with a tag; held-out languages are logged as val/<decoder>_unseen_<metric>
+key_langs: ['aa', 'acw', 'afb', 'ajp', 'akk', 'ale', 'aot', 'apw', 'ar', 'arc', 'arz', 'as', 'ayl', 'ban', 'bcl', 'bdq', 'blt', 'bn', 'bo', 'br', 'cbn', 'ceb', 'chb', 'cho', 'cnk', 'co', 'cop', 'crk', 'crx', 'csb', 'dlm', 'dng', 'dum', 'dv', 'ee', 'ett', 'fo', 'fro', 'frr', 'gd', 'gml', 'goh', 'got', 'gsw', 'gu', 'gv', 'ha', 'haw', 'he', 'hrx', 'hts', 'huu', 'izh', 'jam', 'jje', 'kbd', 'khb', 'ki', 'kl', 'kld', 'km', 'kn', 'krl', 'kw', 'kxd', 'ky', 'lad', 'li', 'lif', 'lij', 'liv', 'lmo', 'lmy', 'lo', 'lsi', 'ltg', 'lv', 'lwl', 'mdf', 'mfe', 'mga', 'mh', 'mic', 'ml', 'mn', 'mnc', 'mnw', 'mqs', 'mr', 'mww', 'my', 'nap', 'nci', 'nds', 'ne', 'nhg', 'nhn', 'nhx', 'nmy', 'non', 'nrf', 'nv', 'ny', 'oc', 'ofs', 'okm', 'olo', 'osp', 'osx', 'ota', 'pa', 'pbv', 'pdc', 'phl', 'pjt', 'pox', 'ppl', 'rgn', 'ro', 'rup', 'sah', 'sc', 'sce', 'scn', 'sco', 'sga', 'shn', 'sid', 'srn', 'stq', 'syl', 'tby', 'te', 'to', 'tpw', 'tzm', 'vo', 'wau', 'wiy', 'wlm', 'xh', 'ybi', 'yux', 'za', 'zom', 'zu', 'zza']
+monitor: val/ar_key_wa_all  # best checkpoint: autoregressive decoder, full label, mean over key_langs
+
+ema: null                   # e.g. 0.999: evaluate and export an exponential moving average of the weights
+eval:                       # final validation and test only (beam search is slow for every validation)
+  beam: 5
+  length_penalty: 1.0       # best beam by log-probability / length^this

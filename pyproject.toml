@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ZerZabar"
+dynamic = ["version"]
+description = "Grapheme-to-phoneme for 253 languages: phonemes with stress, length and tone, dictionary first"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.9"
+authors = [{ name = "Tabahi" }]
+keywords = ["g2p", "grapheme-to-phoneme", "phonemizer", "ipa", "speech", "forced-alignment"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "torch>=2.1",
+    "numpy",
+    "num2words>=0.5.14",          # numbers read out (text_normalization)
+]
+
+[project.optional-dependencies]
+# Word segmenters for scripts without spaces between words (word_segmentation.py).
+th = ["pythainlp"]
+ja = ["fugashi", "unidic-lite"]
+yue = ["pycantonese"]
+km = ["khmer-nltk"]
+my = ["pyidaungsu"]
+hub = ["huggingface_hub"]          # download models from the Hugging Face Hub
+features = ["panphon"]            # phoneme_features: rebuilding the feature table
+all = ["pythainlp", "fugashi", "unidic-lite", "pycantonese", "huggingface_hub"]
+
+[project.urls]
+Homepage = "https://github.com/tabahi/zerzabar"
+Repository = "https://github.com/tabahi/zerzabar"
+Models = "https://huggingface.co/Tabahi/ZerZabar"
+
+[tool.setuptools]
+packages = ["zerzabar"]
+
+[tool.setuptools.dynamic]
+version = { attr = "zerzabar.__version__" }
+
+[tool.setuptools.package-data]
+zerzabar = ["mappings/*.json"]
