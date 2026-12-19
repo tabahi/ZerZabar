@@ -33,7 +33,8 @@ It is a character-level Transformer encoder-decoder with an auxiliary CTC head, 
 
 ## Input
 
-One word at a time, with no sentence context. A word is normalized (lowercase, NFC, script-specific letter variants)
+One word at a time, with no sentence context (the runtime picks between a heteronym's dictionary readings outside
+the network: `zerzabar/heteronyms.py`). A word is normalized (lowercase, NFC, script-specific letter variants)
 and encoded as:
 
 1. a **language tag**, such as `<lang:fa>`. Languages in a group share all weights, and the tag is the only thing that

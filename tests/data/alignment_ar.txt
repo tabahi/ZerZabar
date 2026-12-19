@@ -1,0 +1,27 @@
+# Hand-written letter-to-sound alignments of dictionary words, written before the aligner was run on them.
+# word | letters=sounds ...   "." joins sounds, "_" is silent, a bare letter sounds as written here.
+سلسلة | س=s.i ل=l س=s.i ل=l ة=a
+بوري | ب=b و=u ر=r ي=i
+عاهل | ع=ʕ ا=a ه=h.i ل=l
+أنغولا | أ=ʔ.a ن=n غ=ɣ و=o ل=l ا=a
+محجم | م=m.i ح=ħ ج=d͡ʒ.a م=m
+صغير | ص=sˤ.a غ=ɣ ي=i ر=r
+إبريل | إ=ʔ.i ب=b ر=r ي=i ل=l
+جنك | ج=d͡ʒ.a ن=n ك=k
+استضاف | ا=i س=s ت=t.a ض=d ا=a ف=f.a
+عين | ع=ʕ.a ي=j.j.a ن=n.a
+خارج | خ=x ا=a ر=r.i ج=d͡ʒ
+مرماخور | م=m.a ر=r م=m ا=a خ=x و=u ر=r
+غزال | غ=ɣ.a ز=z ا=a ل=l
+إثمد | إ=ʔ.i ث=θ م=m.i د=d
+هنالك | ه=h.u ن=n ا=a ل=l.i ك=k.a
+مكمل | م=m.u ك=k.a م=m.m.a ل=l
+مفهوم | م=m.a ف=f ه=h و=u م=m
+ملعقة | م=m.i ل=l ع=ʕ.a ق=q ة=a
+حامول | ح=ħ ا=a م=m و=u ل=l
+مسدس | م=m.u س=s.a د=d.d.a س=s
+ركن | ر=r.u ك=k ن=n
+معلم | م=m.a ع=ʕ ل=l.a م=m
+مشترك | م=m.u ش=ʃ ت=t.a ر=r.a ك=k
+تقديم | ت=t.a ق=q د=d ي=i م=m
+مكافح | م=m.u ك=k ا=a ف=f.i ح=ħ

@@ -11,6 +11,7 @@ import tempfile
 import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
 
 from zerzabar import word_segmentation as WS          # noqa: E402
 from zerzabar.ipa import decompose_ipa                  # noqa: E402
@@ -234,3 +235,158 @@ def test_preposition_voicing(g):
     own = zerzabar.G2P()
     own.pin('ru', 'к', 'k')
     assert own.phonemize('к дому', 'ru').ipa[0] == 'k'          # a pin wins
+
+
+def test_heteronym_table():
+    """The table and its descriptions need no model."""
+    from zerzabar.heteronyms import Heteronyms
+    h = Heteronyms()
+    assert h.table['en']['record'] == {'noun': 'ɹˈɛkɝd', 'verb': 'ɹɪkˈɔɹd'}
+    assert h.readings('en', 'learned')[0] == 'ɫɝnd'
+    for word in h.table['en']:
+        described = h.described('en', word)
+        assert all(text for _, text in described), word           # every reading can be put to the model
+        assert len({text for _, text in described}) == len(described), word
+
+
+class _Asked:
+    """Stands in for the language model: answers with the second reading and keeps the questions."""
+
+    def __init__(self):
+        self.questions = []
+
+    def choose(self, lang, sentence, word, descriptions):
+        self.questions.append((sentence, word, len(descriptions)))
+        return 1
+
+
+@needs_models
+def test_heteronyms():
+    """Off by default: the usual reading. Auto: the model is asked about the word in its sentence."""
+    import zerzabar
+    off = zerzabar.G2P(heteronyms_warn=False)
+    assert off.phonemize('to record', 'en').ipa[1] == 'ɹˈɛkɝd' and off._language_model is None
+    own = zerzabar.G2P(heteronyms_auto=True)
+    own._language_model = model = _Asked()
+    r = own.phonemize('He has read it', 'en').check()
+    assert r.ipa[2] == 'ɹˈɛd' and r.source[2] == 'context'
+    assert model.questions == [('He has [read] it', 'read', 2)]
+    assert [(h['reading'], h['by']) for h in r.heteronyms] == [(2, 'context')]
+    assert own.ipa('read', 'en') == 'ɹˈid' and len(model.questions) == 1        # a word on its own is not asked
+    assert own.phonemize('to read', 'en', rules=False).ipa[1] == off.ipa('read', 'en', rules=False)
+    own.pin('en', 'read', 'ɹˈid')
+    assert own.phonemize('he has read', 'en').ipa[2] == 'ɹˈid' and len(model.questions) == 1    # a pin wins
+
+
+@needs_models
+def test_heteronyms_language_model():
+    """The real model, where llama-cpp-python is installed and the file is already downloaded."""
+    pytest.importorskip('llama_cpp')
+    hub = pytest.importorskip('huggingface_hub')
+    from zerzabar import heteronyms as H
+    path = os.environ.get('ZERZABAR_LM') or hub.try_to_load_from_cache(H.LM_REPO, H.LM_FILE, revision=H.LM_REVISION)
+    if not isinstance(path, str):
+        pytest.skip('the language model is not downloaded')
+    import zerzabar
+    own = zerzabar.G2P(heteronyms_auto=True, heteronyms_model=path)
+    assert own.phonemize('We stayed inside and read books all afternoon', 'en').ipa[4] == 'ɹˈɛd'
+    assert own.phonemize('I like to read books', 'en').ipa[3] == 'ɹˈid'
+    assert own.phonemize('The wire is made of lead', 'en').ipa[5] == 'ɫˈɛd'
+
+
+@needs_models
+def test_heteronym_picks_and_inline_ipa(g):
+    """word^N picks a reading, [[ipa]] is read as written; both win over the context."""
+    r = g.phonemize('to read^2 the bass^2', 'en').check()
+    assert r.words == ['to', 'read^2', 'the', 'bass^2']
+    assert r.ipa[1] == 'ɹˈɛd' and r.ipa[3] == 'bˈæs' and r.source[1] == r.source[3] == 'marker'
+    assert [(h['word'], h['reading'], h['by']) for h in r.heteronyms] == [('read', 2, 'marker'), ('bass', 2, 'marker')]
+    assert g.variants('read', 'en') == ['ɹˈid', 'ɹˈɛd'] and g.ipa('read^2', 'en') == 'ɹˈɛd'
+    r = g.phonemize('say [[ˈɹɛkɝd]] now', 'en').check()
+    assert r.ipa[1] == 'ɹˈɛkɝd' and r.source[1] == 'inline'
+    assert g.split('x^2', 'en') == ['x', '2']                     # not a word with readings: as before
+
+
+@needs_models
+def test_heteronym_warnings():
+    """With auto off (the default), a known heteronym read by default warns once; a pick does not."""
+    import warnings
+    import zerzabar
+    own = zerzabar.G2P()
+    with pytest.warns(zerzabar.HeteronymWarning, match=r'record\^2'):
+        assert own.phonemize('to record', 'en').ipa[1] == 'ɹˈɛkɝd'
+    with warnings.catch_warnings():
+        warnings.simplefilter('error')
+        own.phonemize('to record', 'en')                           # once per word
+        own.phonemize('to object^1', 'en')
+        own.ipa('use', 'en', heteronyms_auto=True)                # a word on its own needs no model
+        own.phonemize('the live show', 'en', heteronyms_warn=False)
+    with pytest.warns(zerzabar.HeteronymWarning, match='ignored'):
+        own.phonemize('read^9', 'en')
+
+
+def test_letter_alignment():
+    """Which sounds each letter stands for (align.py); needs no model. Scored on hand-written alignments."""
+    from build_alignment import load_gold
+    from zerzabar.align import Aligner
+    a = Aligner.load('en')
+    assert a.align('study', ['s', 't', 'ə', 'd', 'i']) == [[0], [1], [2], [3], [4]]
+    assert a.align('phase', ['f', 'e', 'ɪ', 'z']) == [[0], [0], [1, 2], [3], [3]]
+    assert Aligner.load('xx') is None
+    gold = load_gold(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'alignment_en.txt'))
+    n = right = 0
+    for word, ph, want in gold:
+        for w, g in zip(want, a.align(word, ph)):
+            if w:
+                n, right = n + 1, right + bool(g and g[0] in w)
+    assert right / n > 0.97
+
+
+@pytest.mark.parametrize('lang', ['fr', 'es', 'de', 'ru', 'ar', 'ur'])
+def test_letter_alignment_other_languages(lang):
+    from build_alignment import load_gold
+    from zerzabar.align import Aligner
+    a = Aligner.load(lang)
+    n = right = 0
+    for word, ph, want in load_gold(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data',
+                                                 f'alignment_{lang}.txt')):
+        for w, got in zip(want, a.align(word, ph)):
+            if w:
+                n, right = n + 1, right + bool(got and got[0] in w)
+    assert right / n > 0.96
+
+
+def test_mark_extraction():
+    from zerzabar.marks import extract
+    assert extract('b!ook sea~') == ('book sea', [('!', 1, None), ('~', 7, None)])
+    assert extract('ma=55', ('55',)) == ('ma', [('=', 1, '55')])
+    assert extract('ma=55') == ('ma=55', [])                       # a language without that tone
+    assert extract('Stop! ~5') == ('Stop! ~5', [])                 # punctuation
+
+
+def test_marks_set_the_layers(g):
+    def one(word, lang='en'):
+        return g.phonemize(word, lang).check()
+    assert one('b~ook').ipa == ['bːˈʊk']                           # the marked letter, consonant or not
+    assert one('boo~k').ipa == ['bˈʊːk']
+    assert one('re!cord').ipa != one('record').ipa
+    assert one('re!cord').stress.count(1) == 1                     # the primary stress moves
+    assert one('!Study').ipa == ['ˈstədi']                         # a consonant takes it if marked
+    assert one('lan!e').ipa == ['ɫˈeɪn']                           # silent e: the vowel
+    assert one('thou!gh').ipa == ['ðˈoʊ']                          # silent gh, stress on the diphthong's start
+    assert one('rec!ord').ipa == ['ɹɛkˈɝd']                        # o and r share ɝ, a vowel
+    assert one('butt!er').ipa == ['bətˈɝ']
+    r = one('妈=214', 'zh')
+    assert r.ipa == ['ma˨˩˦'] and r.words == ['妈=214']
+    assert one('ma=35', 'vi').ipa == ['ma˧˥']
+
+
+def test_marks_that_do_not_apply(g):
+    from zerzabar import MarkWarning
+    with pytest.warns(MarkWarning, match='no tones'):
+        assert g.phonemize('x=55', 'en').words == ['x', '55']      # read as before
+    with pytest.warns(MarkWarning, match='its tones are'):
+        g.phonemize('妈=99', 'zh')
+    with pytest.warns(MarkWarning, match='table'):
+        assert g.phonemize('ci!ao', 'it').words == ['ci!ao']
+    assert g.phonemize('Stop! "No".', 'en').words == ['Stop', 'No']

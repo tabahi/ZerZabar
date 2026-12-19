@@ -1,0 +1,27 @@
+# Hand-written letter-to-sound alignments of dictionary words, written before the aligner was run on them.
+# word | letters=sounds ...   "." joins sounds, "_" is silent, a bare letter sounds as written here.
+زکر | ز=z.ʌ ک=k.ə ر=r
+صابرہ | ص=ʂ ا=a ب=b.ə ر=r ہ=a
+پورے | پ=p و=u ر=r ے=e
+انعامات | ا=ɪ ن=n ع=_ ا=a م=m ا=a ت=t
+ہرکوئی | ہ=h.ə ر=r ک=k و=o ئ=_ ی=i
+مکئی | م=m.ʌ ک=k ئ=_ ی=i
+سکتاہے | س=s.ə ک=k ت=t ا=a ہ=h ے=e
+والٹر | و=ʋ ا=a ل=l.ə ٹ=ʈ.ə ر=r
+مشفیق | م=m.ə ش=ʃ ف=f ی=i ق=q
+فرنگی | ف=f.ʌ ر=r.ə ن=n گ=ɡ ی=i
+اندازوں | ا=a ن=n د=d ا=a ز=z و=o ں=_
+اورنجی | ا=_ و=o ر=r.ʌ ن=n ج=ɟ ی=i
+ہواں | ہ=h.a و=ʋ ا=ã ں=_
+نمٹائیں | ن=n.ɪ م=m ٹ=ʈ ا=a ئ=_ ی=ẽ ں=_
+بازیابی | ب=b ا=a ز=z ی=j ا=a ب=b ی=i
+جوانمردی | ج=ɟ و=ʋ ا=a ن=n.ə م=m ر=r د=d ی=i
+الپائن | ا=a ل=l پ=p ا=a͡ɪ ئ=_ ن=n
+صدارتی | ص=ʂ.ə د=d ا=a ر=r ت=t ی=i
+افادیت | ا=ɪ ف=f ا=a د=d ی=i ت=a.t
+نذیر | ن=n.ə ذ=z ی=i ر=r
+بدمعاش | ب=b.ə د=d م=m ع=_ ا=a ش=ʃ
+نظارے | ن=n.ə ظ=ʐ ا=a ر=r ے=e
+ہارا | ہ=h ا=a ر=r ا=a
+چوہان | چ=c و=o ہ=h ا=a ن=n
+میرس | م=m ی=e ر=r.ə س=s

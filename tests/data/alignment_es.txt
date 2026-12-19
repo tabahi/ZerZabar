@@ -1,0 +1,29 @@
+# Hand-written letter-to-sound alignments of dictionary words, written before the aligner was run on them.
+# word | letters=sounds ...   "." joins sounds, "_" is silent, a bare letter sounds as written here.
+halconeaba | h=_ a l c=k o n e a b=β a
+conectara | c=k o n e c=k t a r=ɾ a
+mezclarán | m e z=s c=k l a r=ɾ á=a n
+arquetipo | a r=ɾ qu=k e t i p o
+sobrexcedí | s o b=β r=ɾ e x=k.s c=s e d=ð í=i
+azucaramos | a z=s u c=k a r=ɾ a m o s
+legumbre | l e g=ɣ u m b r=ɾ e
+valuábamos | v=b a l u=w á=a b=β a m o s
+revendida | r e v=β e n d i d=ð a
+aleaciones | a l e a c=s i=j o n e s
+atosigaros | a t o s i g=ɣ a r=ɾ o s
+pedigüeña | p e d=ð i g=ɣ ü=w e ñ=ɲ a
+apaciguará | a p a c=s i g=ɣ u=w a r=ɾ á=a
+trabucó | t r=ɾ a b=β u c=k ó=o
+embotijaba | e m b o t i j=x a b=β a
+vaporicen | v=b a p o r=ɾ i c=s e n
+turístico | t u r=ɾ í=i s t i c=k o
+vendía | v=b e n d í=i a
+miniaron | m i n i=j a r=ɾ o n
+amillaráis | a m i ll=ʎ a r=ɾ á=a i s
+ojenes | o j=x e n e s
+coincidáis | c=k o i n c=s i d=ð á=a i s
+cadañegas | c=k a d=ð a ñ=ɲ e g=ɣ a s
+frotarles | f r=ɾ o t a r=ɾ l e s
+cerquen | c=s e r=ɾ qu=k e n
+desglosen | d e s=z g=ɣ l o s e n
+lleudaste | ll=ʎ e u d=ð a s t e

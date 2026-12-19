@@ -1,0 +1,29 @@
+# Hand-written letter-to-sound alignments of dictionary words, written before the aligner was run on them.
+# word | letters=sounds ...   "." joins sounds, "_" is silent, a bare letter sounds as written here.
+mouchette | m ou=u ch=ʃ e=ɛ tt=t e=_
+décapante | d é=e c=k a p an=ɑ̃ t e=_
+qualifient | qu=k a l i f i e=_ nt=_
+baratinons | b a r=ʁ a t i n on=ɔ̃ s=_
+bâillerait | b â=a ill=j e=ə r=ʁ ai=ɛ t=_
+égrènerais | é=e g=ɡ r=ʁ è=ɛ n e=ə r=ʁ ai=ɛ s=_
+chipotés | ch=ʃ i p o=ɔ t é=e s=_
+pilotage | p i l o=ɔ t a g=ʒ e=_
+bleuté | b l eu=ø t é=e
+faufilez | f au=o f i l ez=e
+attachions | a tt=t a ch=ʃ i=j on=ɔ̃ s=_
+causée | c=k au=o s=z é=e e=_
+rouilles | r=ʁ ou=u ill=j e=_ s=_
+renfermais | r=ʁ en=ɑ̃ f e=ɛ r=ʁ m ai=ɛ s=_
+bruiteras | b r=ʁ u=ɥ i t e=ə r=ʁ a s=_
+charroi | ch=ʃ a rr=ʁ o=w i=a
+bouché | b ou=u ch=ʃ é=e
+fixés | f i x=k.s é=e s=_
+laideurs | l ai=ɛ d eu=œ r=ʁ s=_
+doyenne | d o=w y=a.j e=ɛ nn=n e=_
+épaisseur | é=e p ai=ɛ ss=s eu=œ r=ʁ
+dévorai | d é=e v o=ɔ r=ʁ ai=ɛ
+empâté | em=ɑ̃ p â=a t é=e
+cintrons | c=s in=ɛ̃ t r=ʁ on=ɔ̃ s=_
+boitements | b o=w i=a t e=_ m en=ɑ̃ t=_ s=_
+écorcha | é=e c=k o=ɔ r=ʁ ch=ʃ a
+saturons | s a t u=y r=ʁ on=ɔ̃ s=_

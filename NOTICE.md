@@ -77,6 +77,12 @@ Extra training data is generated with eSpeak NG (`training/preprocessing/espeak_
 by its GPL, except for Pashto: its rows reproduce eSpeak NG's `dictsource/ps_list` lexicon, which is
 GPL-3.0-or-later.
 
+The English heteronym table (`zerzabar/mappings/heteronyms.tsv`, built by `scripts/build_heteronyms.py`) takes its word
+list and its noun, verb and past-participle readings from eSpeak NG's English rules (`dictsource/en_list`,
+GPL-3.0-or-later, [eSpeak NG](https://github.com/espeak-ng/espeak-ng), copyright its contributors), and the cue words in
+`zerzabar/heteronyms.py` follow its `$verbf`, `$nounf` and `$pastf` word classes. They are distributed under the GPL-3.0-or-later
+of this package.
+
 Persian training data includes words from [KaamelDict](https://huggingface.co/datasets/MahtaFetrat/KaamelDict)
 (Fetrat Qharabagh et al. 2024), released under the GNU General Public License (version not stated on its card). Only
 its words missing from the Persian dictionary are used, for training only; they are listed in

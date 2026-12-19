@@ -10,9 +10,9 @@ and zerzabar/pins.py for fixing the reading of a word.
 The top-level names load on first use, so `from zerzabar import lang_codes` (a
 dataset loader labelling clips) does not import torch.
 """
-__version__ = '0.1.1'
+__version__ = '0.1.2'
 
-__all__ = ['G2P', 'Result', 'UnsupportedLanguageError', 'PinError', '__version__']
+__all__ = ['G2P', 'Result', 'UnsupportedLanguageError', 'PinError', 'HeteronymWarning', 'MarkWarning', '__version__']
 
 
 def __getattr__(name):
@@ -22,6 +22,12 @@ def __getattr__(name):
     if name == 'UnsupportedLanguageError':
         from .lang_codes import UnsupportedLanguageError
         return UnsupportedLanguageError
+    if name == 'HeteronymWarning':
+        from .g2p import HeteronymWarning
+        return HeteronymWarning
+    if name == 'MarkWarning':
+        from .g2p import MarkWarning
+        return MarkWarning
     if name == 'PinError':
         from .pins import PinError
         return PinError

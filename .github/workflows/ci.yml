@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e '.[all]' pytest
+      # tests that need the models are skipped: they are not in the repository
+      - name: Test
+        run: python -m pytest tests -q -rs
+
+  package:
+    name: Built package, models from the Hub
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: |
+          pip install build twine
+          python -m build
+          twine check dist/*
+      - name: Install the wheel
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "$(ls dist/*.whl)[hub]"
+      - name: Smoke test
+        working-directory: ${{ runner.temp }}      # away from the source tree: the installed package is tested
+        run: |
+          python - <<'EOF'
+          import zerzabar
+          g = zerzabar.G2P()
+          assert g.ipa('read^2', 'en') == 'ɹˈɛd', g.ipa('read^2', 'en')      # the heteronym table is packaged
+          assert g.ipa('boo~k', 'en') == 'bˈʊːk', g.ipa('boo~k', 'en')      # and the alignment tables
+          print(zerzabar.__version__, g.phonemize('Hello world', 'en').ipa)
+          EOF

@@ -19,7 +19,7 @@ The existing tools, mainly espeak-ng, are good at English due to rules and dicti
 - **Dictionary first.** Known words are read from real pronunciation dictionaries. A neural model reads the rest:
   names, rare words, new words.
 - **Small and local.** One compact model per writing system (2–26M parameters), downloaded only when you use it. No
-  GPU and no API.
+  API, and no GPU needed.
 - **Real text.** Numbers are read out, acronyms spelled, and Chinese, Japanese and Thai split into words.
 - **Structured output.** Phonemes, stress, length and tone come as separate aligned arrays, ready for TTS, ASR or
   forced alignment.
@@ -61,7 +61,7 @@ Models are fetched from [Hugging Face](https://huggingface.co/Tabahi/ZerZabar) t
 ```python
 import zerzabar
 
-g = zerzabar.G2P()                       # or G2P(device='cuda')
+g = zerzabar.G2P()                       # on the GPU if there is one; see Device below
 r = g.phonemize("The NHS's two-year plan costs 1984 pounds.", 'en')
 
 r.words      # ['The', "NHS's", 'two-year', 'plan', 'costs', '1984', 'pounds']
@@ -78,6 +78,89 @@ r.word_num   # [0, 0, 1, 1, 1, 1, 1, 1, ...]                  which word each be
 ```python
 g.pin('en', 'Islington', 'ˈɪzlɪŋtən')
 ```
+
+## Device
+
+One setting decides where every model runs:
+
+```python
+zerzabar.G2P()                        # device='auto': the GPU (CUDA, else Apple's MPS) if there is one, else the CPU
+zerzabar.G2P(device='cpu')
+zerzabar.G2P(device='cuda:1')         # one GPU of several
+```
+
+## Choosing a pronunciation
+
+Many words have more than one reading. `g.variants` lists them, and `word^N` picks the Nth, counting from 1: `^1`, `^2`,
+`^3` and so on, as far as the list goes.
+
+```python
+g.variants('pecan', 'en')           # ['pɪkˈæn', 'pˈikˌɑn', 'pəkˈɑn']
+g.ipa('pecan^1', 'en')              # 'pɪkˈæn'
+g.ipa('pecan^2', 'en')              # 'pˈikˌɑn'
+g.ipa('pecan^3', 'en')              # 'pəkˈɑn'
+g.ipa('lead^2', 'en')               # 'ɫˈɛd', the metal
+g.phonemize('I read^2 it', 'en').ipa    # ['ˈaɪ', 'ɹˈɛd', 'ˈɪt']
+```
+
+To give the sounds yourself, write them in `[[ ]]`: `g.ipa('[[ˈɡɪf]]', 'en')` is `'ɡˈɪf'`.
+
+## Heteronyms
+
+Some words are spelled alike and said differently by meaning: *read*, *record*, *lead*. By default they get their usual
+reading, and a warning says which others there are.
+
+**Automatic (English).** A language model can choose from the sentence instead:
+
+```sh
+pip install ZerZabar[all]
+pip install llama-cpp-python huggingface_hub --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+```
+
+```python
+g = zerzabar.G2P(heteronyms_auto=True)
+g.phonemize('We stayed inside and read books all afternoon.', 'en').ipa[4]    # 'ɹˈɛd'
+g.phonemize('I like to read books.', 'en').ipa[3]                             # 'ɹˈid'
+```
+
+The first use downloads [the model](https://huggingface.co/Tabahi/Qwen3.5-4B-Q6_K-quantized) (Qwen3.5-4B, 3.5 GB). It
+needs about 5 GB of memory and takes a few seconds per heteronym on a CPU, much less on a GPU, so it is off by default.
+It can be wrong, and `^N` always wins.
+
+The second install line gets a ready-built CPU package. For an NVIDIA GPU, use the index that matches your CUDA version
+instead (`cu124`, `cu132`, ...):
+
+```sh
+pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu132
+```
+
+Without an extra index, pip compiles the package and needs a C++ compiler. See
+[llama-cpp-python](https://github.com/abetlen/llama-cpp-python) if a ready-built one does not run on your machine.
+
+## Marking stress, length and tone
+
+Put `!` before a letter to stress it, or `~` after a letter to lengthen it. This works in English, French, Spanish,
+German, Russian, Arabic and Urdu:
+
+```python
+g.ipa('re!cord', 'en')              # 'ɹɛˈkɝd'     (plain: 'ɹˈɛkɝd')
+g.ipa('mai!son', 'fr')              # 'mɛˈzɔ̃'       (plain: 'mɛzɔ̃')
+g.ipa('cas!a', 'es')                # 'kasˈa'       (plain: 'kasa')
+g.ipa('bau~en', 'de')               # 'bˈaːoən'     (plain: 'bˈaoən')
+g.ipa('молок!о', 'ru')              # 'məɫɐkˈo'     (plain: 'məɫɐko')
+g.ipa('ك!تب', 'ar')                 # 'katˈaba'     (plain: 'kataba')
+g.ipa('ک!تاب', 'ur')                # 'kɪˈtaːb'     (plain: 'kɪtˈaːb')
+```
+
+In tonal languages, `=N` after a letter sets the tone of its syllable:
+
+```python
+g.ipa('妈=214', 'zh')               # 'ma˨˩˦'       (plain: 'ma˥˥')
+g.ipa('ma=35', 'vi')                # 'ma˧˥'        (plain: 'ma˧˧')
+```
+
+The marks change `r.stress`, `r.length` and `r.tone` too. See
+[Introduction](https://github.com/tabahi/zerzabar/blob/main/introduction.md) for the rules.
 
 ## Documentation
 

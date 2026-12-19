@@ -1,0 +1,202 @@
+# Hand-written letter-to-sound alignments of English dictionary words, the test of zerzabar/align.py.
+# word | letters=sounds ...   sounds joined by '.', '_' = silent. A bare token is one letter with its usual sound
+# (itself; g = ɡ, r = ɹ, l = ɫ). Written before the aligner was run on these words.
+grant | g r a=æ n t
+companies | c=k o=ə m p a=ə n ie=i s=z
+lamp | l a=æ m p
+seat | s ea=i t
+available | a=ə v ai=e.ɪ l a=ə b le=ə.ɫ
+being | b e=i i=ɪ ng=ŋ
+violence | v i=a.ɪ o=ə l e=ə n ce=s
+peace | p ea=i ce=s
+broke | b r o=o.ʊ ke=k
+huge | h u=j.u ge=d.ʒ
+proposals | p r o=ə p o=o.ʊ s=z a=ə l s=z
+bar | b a=ɑ r
+often | o=ɔ f t e=ə n
+dollars | d o=ɑ ll=ɫ ar=ɝ s=z
+army | a=ɑ r m y=i
+bow | b o=o w=ʊ
+loss | l o=ɔ ss=s
+lemon | l e=ɛ m o=ə n
+begins | b e=ɪ g i=ɪ n s=z
+estimate | e=ɛ s t i=ə m a=ə te=t
+break | b r ea=e.ɪ k
+plane | p l a=e.ɪ ne=n
+line | l i=a.ɪ ne=n
+barn | b a=ɑ r n
+walks | w a=ɔ lk=k s
+power | p o=a w=ʊ er=ɝ
+cheap | ch=t.ʃ ea=i p
+drought | d r ou=a.ʊ ght=t
+rose | r o=o.ʊ se=z
+roof | r oo=u f
+would | w ou=ʊ ld=d
+bed | b e=ɛ d
+program | p r o=o.ʊ g r a=æ m
+pull | p u=ʊ ll=ɫ
+lanes | l a=e.ɪ ne=n s=z
+avoid | a=ə v o=ɔ i=ɪ d
+dreams | d r ea=i m s=z
+audit | au=ɔ d i=ɪ t
+poisoning | p o=ɔ i=ɪ s=z o=ə n i=ɪ ng=ŋ
+clean | c=k l ea=i n
+follow | f o=ɑ ll=ɫ o=o w=ʊ
+let | l e=ɛ t
+collect | c=k o=ə ll=ɫ e=ɛ c=k t
+people | p eo=i p le=ə.ɫ
+certificate | c=s er=ɝ t i=ɪ f i=ɪ c=k a=ə te=t
+prices | p r i=a.ɪ c=s e=ə s=z
+funds | f u=ə n d s=z
+polish | p o=ɑ l i=ɪ sh=ʃ
+verb | v er=ɝ b
+sister | s i=ɪ s t er=ɝ
+crying | c=k r y=a.ɪ i=ɪ ng=ŋ
+buttons | b u=ə tt=t o=ə n s=z
+proposal | p r o=ə p o=o.ʊ s=z a=ə l
+watched | w a=ɑ tch=t.ʃ ed=t
+said | s ai=ɛ d
+days | d ay=e.ɪ s=z
+inches | i=ɪ n ch=t.ʃ e=ə s=z
+bugs | b u=ə g s=z
+piles | p i=a.ɪ le=ɫ s=z
+stays | s t ay=e.ɪ s=z
+bedrooms | b e=ɛ d r oo=u m s=z
+popular | p o=ɑ p u=j.ə l ar=ɝ
+bass | b a=æ ss=s
+rest | r e=ɛ s t
+disagree | d i=ɪ s a=ə g r ee=i
+notebook | n o=o.ʊ te=t b oo=ʊ k
+single | s i=ɪ n=ŋ g le=ə.ɫ
+past | p a=æ s t
+little | l i=ɪ tt=t le=ə.ɫ
+tightly | t igh=a.ɪ t l y=i
+gift | g i=ɪ f t
+mill | m i=ɪ ll=ɫ
+when | w=h h=w e=ɛ n
+meal | m ea=i l
+hours | h=_ ou=a.ʊ r=ɝ s=z
+fresh | f r e=ɛ sh=ʃ
+exercise | e=ɛ x=k.s er=ɝ c=s i=a.ɪ se=z
+tried | t r i=a.ɪ ed=d
+crossed | c=k r o=ɔ ss=s ed=t
+sound | s ou=a.ʊ n d
+tone | t o=o.ʊ ne=n
+everyone | e=ɛ v e=_ r y=i o=w.ə ne=n
+board | b oa=ɔ r d
+problem | p r o=ɑ b l e=ə m
+friday | f r i=a.ɪ d ay=e.ɪ
+page | p a=e.ɪ ge=d.ʒ
+north | n o=ɔ r th=θ
+held | h e=ɛ l d
+study | s t u=ə d y=i
+map | m a=æ p
+flu | f l u
+reject | r e=ɪ j=d.ʒ e=ɛ c=k t
+years | y=j ea=ɪ r s=z
+water | w a=ɔ t er=ɝ
+only | o=o.ʊ n l y=i
+wore | w o=ɔ re=ɹ
+control | c=k o=ə n t r o=o.ʊ l
+test | t e=ɛ s t
+heavy | h ea=ɛ v y=i
+company | c=k o=ə m p a=ə n y=i
+malcolm | m a=æ l c=k o=ə l=_ m
+kayaks | k ay=a.ɪ a=æ k s
+asby | a=æ s b y=i
+reprisal | r e=i p r i=a.ɪ s=z a=ə l
+bipolar | b i=a.ɪ p o=o.ʊ l ar=ɝ
+steedman | s t ee=i d m a=ə n
+nicodemo | n i=i c=k o=o.ʊ d e=e.ɪ m o=o.ʊ
+olayan | o=o.ʊ l ay=a.ɪ a=ə n
+taddy | t a=æ dd=d y=i
+wisecarver | w i=a.ɪ se=z c=k a=ɑ r v er=ɝ
+triangulation | t r i=a.ɪ a=æ n=ŋ g u=j.u l a=e.ɪ ti=ʃ o=ə n
+gerski | g er=ɝ s k i=i
+gwen | g w e=ɛ n
+sakau | s a=ɑ k a=ɑ u=u
+hartell | h a=ɑ r t e=ə ll=ɫ
+partridges | p a=ɑ r t r i=ɪ dg=d.ʒ e=ɪ s=z
+maroc | m a=ɑ r o=ɔ c=k
+osmosis | o=ɔ s=z m o=o.ʊ s i=ɪ s
+telugu | t e=ɛ l u=ʊ g u
+laymon | l ay=e.ɪ m o=ə n
+benin | b e=i n i=ɪ n
+vallandingham | v a=æ ll=ɫ a=ə n d i=ɪ ng=ŋ h a=æ m
+bouts | b ou=a.ʊ t s
+faneuil | f a=æ n eu=j.u i=ɪ l
+loiacano | l o=o.ʊ i=_ a=j.ə c=k a=ɑ n o=o.ʊ
+salzburg | s a=ɔ l z b ur=ɝ g
+relent | r e=ɪ l e=ɛ n t
+baudoin | b au=o.ʊ d oi=ɔ.ɪ n
+shrimpers | sh=ʃ r i=ɪ m p er=ɝ s=z
+saulsberry | s au=ɔ l s b e=ɛ rr=ɹ y=i
+gazprom | g a=æ z p r o=ɑ m
+rafelghem | r a=ə f e=ɛ l gh=ɡ e=ə m
+originally | o=ɝ r=_ i=ɪ g=d.ʒ i=_ n a=ə ll=ɫ y=i
+rockers | r o=ɑ ck=k er=ɝ s=z
+trzaska | t r=ɝ z a=ɑ s k a=ə
+labenski | l a=ɑ b e=ɛ n s k i=i
+flaunting | f l au=ɔ n t i=ɪ ng=ŋ
+seff | s e=ɛ ff=f
+ihrke | i=ɪ h=_ r=ɹ ke=k
+yugoslavs | y=j u g o=o.ʊ s l a=æ v s=z
+reputedly | r e=ɪ p u=j.u t e=ɪ d l y=i
+hannon | h a=æ nn=n o=ə n
+amblin | a=æ m b l i=ɪ n
+lennartz | l e=ɛ nn=n a=ɑ r t z=s
+heber | h e=i b er=ɝ
+corcoran | c=k o=ɔ r c=k or=ɝ a=ə n
+pickren | p i=ɪ ck=k r=ɝ e=ə n
+callicoat | c=k a=æ ll=ɫ i=ɪ c=k oa=o.ʊ t
+marbil | m a=ɑ r b i=ɪ l
+bashore | b a=æ sh=ʃ ore=ɝ
+dismissed | d i=ɪ s m i=ɪ ss=s ed=t
+stile | s t i=a.ɪ le=ɫ
+fluorocarbons | f l uo=ʊ r o=o.ʊ c=k a=ɑ r b o=ə n s=z
+cause | c=k au=ɔ se=z
+skase | s k a=e.ɪ se=z
+embellishing | e=ɛ m b e=ɛ ll=ɫ i=ɪ sh=ʃ i=ɪ ng=ŋ
+insulting | i=ɪ n s u=ə l t i=ɪ ng=ŋ
+inconstancy | i=ɪ n c=k o=ɑ n s t a=ə n c=s y=i
+wignall | w i=ɪ g n a=ə ll=ɫ
+marlo | m a=ɑ r l o=o.ʊ
+blankenship | b l a=æ n=ŋ k e=ə n sh=ʃ i=ɪ p
+cooed | c=k oo=u ed=d
+lampf | l a=æ m p f
+invasive | i=ɪ n v a=e.ɪ s i=ɪ ve=v
+naoma | n a=ɑ o=o.ʊ m a=ə
+fewest | f ew=j.u e=ə s t
+yandle | y=j a=æ n d le=ə.ɫ
+cheeriest | ch=t.ʃ ee=ɪ r ie=i.ə s t
+trinkets | t r i=ɪ n=ŋ k e=ə t s
+kirstein | k ir=ɝ s t ei=a.ɪ n
+weiseman | w ei=a.ɪ se=s m=ə.m a=ə n
+narveson | n a=ɑ r v e=ɪ s o=ə n
+fide | f i=a.ɪ de=d
+schindel | sch=ʃ i=ɪ n d e=ə l
+julio | j=h u l i=i o=o.ʊ
+helmsburton | h e=ɛ l m s=z b ur=ɝ t o=ə n
+rohatyn | r o=o.ʊ h a=æ t y=ə n
+yawned | y=j aw=ɔ n ed=d
+humphery | h u=ə m ph=f er=ɝ y=i
+drops | d r o=ɑ p s
+cockle | c=k o=ɑ ck=k le=ə.ɫ
+bloomingdale | b l oo=u m i=ɪ ng=ŋ d a=e.ɪ le=ɫ
+creal | c=k r ea=i l
+coder | c=k o=o.ʊ d er=ɝ
+dubrow | d u=ə b r o=o w=ʊ
+redneck | r e=ɛ d n e=ɛ ck=k
+dulcine | d u=ə l c=s i=ɪ ne=n
+agregious | a=ə g r e=i g=d.ʒ i=i ou=ə s
+madara | m a=ɑ d a=ɑ r a=ə
+undiversified | u=ə n d i=ɪ v er=ɝ s i=ɪ f i=a.ɪ ed=d
+pallid | p a=æ ll=ɫ i=ə d
+cult | c=k u=ə l t
+excellent | e=ɛ x=k.s c=_ e=ə ll=ɫ e=ə n t
+fireweed | f i=a.ɪ re=ɝ w ee=i d
+accu | a=æ cc=k u=j.u
+clarine | c=k l a=ɛ r i=i ne=n
+kantrowitz | k a=æ n t r o=ə w i=ɪ t z=s
+monarrez | m o=o.ʊ n a=ɑ rr=ɹ e=ɛ z
+hoen | h oe=o.ʊ n

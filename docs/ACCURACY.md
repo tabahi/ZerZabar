@@ -10,6 +10,8 @@ dictionaries. Most of these tests are small: with 25 words, one word is 4 points
 Written by `scripts/accuracy_table.py` from the training reports.
 
 
+Note that these scores do not reflect the actual performance of Zerzabar. Zerzabar uses dictionaries that get known words right nearly 100% of the time (assuming the dictionary itself is flawless). For example, while Zerzabar's reported english accuracy here is 78.2% for neural prediction alone, its practical accuracy is over 99% for known dictionary words. The remaining gap lies in slang, varying accents, and new words, where accuracy is difficult to measure because no established pronunciations exist for those cases.
+
 | group | lang | words | sounds | full | CharsiuG2P | model |
 |---|---|---:|---:|---:|---:|---|
 | abjad | ar | 317 | 60.9 | 60.6 | – | `v001_abjad_p` |

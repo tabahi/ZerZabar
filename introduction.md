@@ -20,14 +20,75 @@
 |---|---|
 | `pin` | your own pin for the word |
 | `spelled` | an all-caps acronym read letter by letter: NHS, IBM, ETFs (English) |
-| `lexicon` | the dictionary in the model file (the first variant if it lists several) |
+| `lexicon` | the dictionary in the model file (the first variant if it lists several, except for heteronyms) |
 | `possessive` | word's / words': the word, plus s, z or ɪz (English) |
 | `compound` | a hyphenated word not in the dictionary whose parts are: two-year |
 | `model` | the neural network |
 | `number` | digits read out in words, then each word as above: 1984, 3,5, 21st |
-| `context` | a one-letter Slavic preposition voiced or devoiced by the next word: Russian *к дому* `ɡ`, *в школе* `f` |
+| `marker`, `inline` | your `word^N` or `[[ipa]]` in the text (`!`, `~` and `=N`, below, leave the source as it was) |
+| `context` | a reading chosen by the neighbouring words: a one-letter Slavic preposition voiced or devoiced by the next word (Russian *к дому* `ɡ`, *в школе* `f`), or an English heteronym read by the language model (below) |
 
-`context` needs the next word, so it applies in `phonemize` and `phonemize_words`, not in `ipa`.
+A *heteronym* (English *record*, *live*, *object*, *use*, *read*, *lead*; 116 word forms, plurals included) gets its
+usual reading: the noun, or the verb for words used mostly as verbs (*refuse*, *produce*, *learned*). It follows
+`rules=True`, and a pin wins. Only English has a table so far.
+
+With `G2P(heteronyms_auto=True)` a language model reads the sentence and picks, and the source is `context` when its
+pick is not the dictionary's first. It needs `llama-cpp-python` (see the README for the install) and downloads a 3.5 GB
+model at the first heteronym. It is asked only about words with other words around them, so not in `ipa` with one word.
+It can be wrong. `G2P(heteronyms_model='file.gguf')` uses your own copy of the model. It runs on the [device](#device)
+of `G2P`, if your `llama-cpp-python` was built for that GPU, else on the CPU.
+
+You can also choose yourself. `word^N` picks the Nth reading of `g.variants(word, lang)`, counting from 1, so a word
+with three readings takes `^1`, `^2` or `^3`. It works for any word with several readings, not only the heteronyms:
+
+```python
+g = zerzabar.G2P(heteronyms_auto=False, heteronyms_warn=True)    # the defaults
+g.variants('read', 'en')                       # ['ɹˈid', 'ɹˈɛd']
+g.variants('resume', 'en')                     # ['ɹizˈum', 'ɹɪzˈum', 'ɹˈɛzəmˌeɪ']
+g.ipa('resume^3', 'en')                        # 'ɹˈɛzəmˌeɪ', the CV
+g.phonemize('I read^2 a book', 'en')           # word^N in the text; beats the model and pins
+g.phonemize('say [[ˈɹɛkɝd]] now', 'en')        # [[ipa]]: read exactly as written
+```
+
+A number past the end of the list is ignored, with a warning.
+
+With auto off, a known heteronym gets its default reading, and a `zerzabar.HeteronymWarning` (once per
+word) says which others there are. `r.heteronyms` lists every known heteronym in the result: the word's position, the
+number read, the readings, and whether a `marker`, the `context` or the `default` chose it. Both options can also be
+passed to `phonemize`, `phonemize_words` and `ipa`. The numbers follow the table or the dictionary and may change
+between versions.
+
+`context` needs the neighbouring words, so it applies in `phonemize`, `phonemize_words` and `ipa` with a list, not in
+`ipa` with one word.
+
+### Marks for stress, length and tone
+
+Marks in the text set the `stress`, `length` and `tone` layers of a word; `r.ipa` changes with them.
+
+| mark | where | sets |
+|---|---|---|
+| `!` | before a letter | primary stress on its sound; the word's other primary stress is removed |
+| `~` | after a letter | its sound is long |
+| `=N` | after a letter | the tone of its syllable, in digits (`=55`) |
+
+```python
+g.ipa('re!cord', 'en')                 # 'ɹɛˈkɝd'
+g.ipa('boo~k', 'en')                   # 'bˈʊːk'
+g.ipa('!Study', 'en')                  # 'ˈstədi': the marked letter, consonant or not
+g.ipa('妈=214', 'zh')                  # 'ma˨˩˦'
+g.ipa('ma=35', 'vi')                   # 'ma˧˥'
+g.tones('zh')                          # the values =N takes: {'214', '3', '35', '51', '55'}
+```
+
+- A silent letter passes its mark to a vowel next to it (`lan!e`, `thou!gh`), and a diphthong takes it on its first part.
+- `!` and `~` need to know which sound each letter stands for (`zerzabar/align.py`). There are tables for English,
+  French, Spanish, German, Russian, Arabic and Urdu, regional variants (`es-MX`, `fr-CA`) included.
+- `=N` works only in a language whose dictionary carries tone, with a value it uses. Anything else (`x=5` in English) is
+  read as ordinary text. In a word of several syllables without a table, only Han characters can be told apart (one
+  syllable each).
+- A mark that cannot be applied gives a `zerzabar.MarkWarning`. Numbers, spelled acronyms and `[[ipa]]` take none.
+- A `!` directly before a letter is always a mark, so a missing space (`Great!Now`) reads as stress, not as two words.
+- Put marks before `^N`: `re!ad^2`.
 
 The dictionary, the word rules and pins can each be switched off per call:
 
@@ -35,6 +96,20 @@ The dictionary, the word rules and pins can each be switched off per call:
 g.phonemize(text, 'en', dictionary=False)        # the network alone
 g.phonemize(text, 'en', rules=False, pins=False)
 ```
+
+## Device
+
+`G2P(device=...)` says where every model runs, the neural network and the heteronym language model alike:
+
+| `device` | runs on |
+|---|---|
+| `'auto'` (default) | CUDA if there is one, else Apple's MPS, else the CPU |
+| `'cpu'` | the CPU |
+| `'cuda'`, `'cuda:1'` | that NVIDIA GPU |
+| `'mps'` | Apple's GPU |
+
+The language model is run by `llama-cpp-python`, which uses a GPU only if it was built for it; a CPU build warns and
+runs on the CPU. MPS has not been tested.
 
 ## The neural model
 
@@ -114,7 +189,7 @@ import zerzabar
 g = zerzabar.G2P()                        # models from the Hugging Face Hub, latest
 g = zerzabar.G2P(revision='v0.1.0')       # a tagged revision of the Hub repo
 g = zerzabar.G2P(models_dir='/data/zz')   # a local copy (offline); or set $ZERZABAR_MODELS
-g = zerzabar.G2P(device='cuda')
+g = zerzabar.G2P(device='cuda:1')         # see Device above; default 'auto'
 
 g.phonemize('hello world', 'en')          # text -> Result
 g.phonemize_words(['hello'], 'en')        # words you split yourself -> Result

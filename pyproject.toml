@@ -33,6 +33,8 @@ km = ["khmer-nltk"]
 my = ["pyidaungsu"]
 hub = ["huggingface_hub"]          # download models from the Hugging Face Hub
 features = ["panphon"]            # phoneme_features: rebuilding the feature table
+# heteronyms_auto. Prebuilt llama-cpp-python wheels are not on PyPI: see the README for the extra index.
+auto = ["llama-cpp-python>=0.3.37", "huggingface_hub"]
 all = ["pythainlp", "fugashi", "unidic-lite", "pycantonese", "huggingface_hub"]
 
 [project.urls]
@@ -47,4 +49,4 @@ packages = ["zerzabar"]
 version = { attr = "zerzabar.__version__" }
 
 [tool.setuptools.package-data]
-zerzabar = ["mappings/*.json"]
+zerzabar = ["mappings/*.json", "mappings/*.tsv"]

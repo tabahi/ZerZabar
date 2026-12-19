@@ -1,0 +1,27 @@
+# Hand-written letter-to-sound alignments of dictionary words, written before the aligner was run on them.
+# word | letters=sounds ...   "." joins sounds, "_" is silent, a bare letter sounds as written here.
+hellster | h e=ɛ l l s t er=ɐ̯
+kündigend | k ü=ʏ n d i g=ɡ e=ɛ n d=t
+verlorenen | v=f e=ɛ r=ɐ̯ l o r=ɾ e=ə n e=ə n
+schätze | sch=ʃ ä=ɛ tz=t.s e=ə
+begehre | b e=ə g=ɡ eh=ə r=ɾ e=ə
+kernkraft | k e=ɛ r=ɾ n k r=ɾ a f t
+tachometer | t a ch=x o m e t er=ɐ
+formates | f o=ɔ r=ɾ m a=ɑ t e=ə s
+bedingung | b e=ə d i=ɪ ng=ŋ u=ʊ ng=ŋ
+sortierung | s=z o=ɔ r=ɾ t ie=i r=ɐ̯ u=ʊ ng=ŋ
+mehrtägig | m eh=e r=ɾ t ä=ɛ g=ɡ i=ɪ g=ç
+steinpilz | s=ʃ t e=a i=e n p i=ɪ l z=t.s
+blamage | b l a m a g=ʒ e=ə
+farbigster | f a r=ɾ b i=ɪ g=ɡ s t er=ɐ̯
+tafelnd | t a=ɑ f e=ɛ l n d=t
+stündlich | s=ʃ t ü=ʏ n d=t l i=ɪ ch=ç
+lafette | l a f=f.k e=ɛ tt=t e=ə
+fahrgeld | f ah=ɑ r=ɾ g=ɡ e=ɛ l d=t
+brillen | b r i=ɪ ll=l.l e=ə n
+makros | m a k r=ɾ o s
+dachtet | d a ch=ç t e=ə t
+sengen | s=z e=ɛ ng=ŋ e=ə n
+bewachende | b e=ə w=v a ch=x e=ɛ n d e=ə
+wartetest | w=v a r=ɾ t e=ə t e=ɛ s t
+bellend | b e=ə ll=l.l e=ɛ n d=t

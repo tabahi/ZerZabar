@@ -1,0 +1,427 @@
+# English heteronym test set, written by hand (not from the rules): word | sense | sentence, the target word in [brackets].
+# sense: noun / verb / past, as in zerzabar/mappings/heteronyms.tsv (adjectives count as noun; 'content' = satisfied is past),
+# or a sense defined below. Each sense maps to the IPA of a variant of the English lexicon (scripts/eval_heteronyms.py checks it).
+# Sentences are meant to be natural, not to suit the cue rules: some are hard on purpose.
+#@ lead metal ɫˈɛd
+#@ lead guide ɫˈid
+#@ bass fish bˈæs
+#@ bass music bˈeɪs
+#@ tear rip tˈɛɹ
+#@ tear cry tˈɪɹ
+#@ tears rip tˈɛɹz
+#@ tears cry tˈɪɹz
+#@ minute time mˈɪnət
+#@ minute tiny maɪnˈut
+#@ polish shine pˈɑɫɪʃ
+#@ polish nation pˈoʊɫɪʃ
+#@ sow pig sˈaʊ
+#@ sow plant sˈoʊ
+#@ bow tie bˈoʊ
+#@ bow bend bˈaʊ
+
+record | noun | The band released a new [record] last spring.
+record | noun | She broke the world [record] in the 400 metres.
+record | noun | He has a clean driving [record].
+record | noun | Please keep a [record] of every payment.
+record | noun | Off the [record], I disagree with the decision.
+record | noun | The court [record] shows that he was present.
+record | noun | A criminal [record] can make it hard to find work.
+record | verb | They plan to [record] the album in Nashville.
+record | verb | I [record] my dreams every morning.
+record | verb | Can you [record] the meeting for me?
+record | verb | The device can [record] video in low light.
+record | verb | Many students [record] lectures on their phones.
+record | verb | Nurses must [record] each dose that is given.
+record | verb | Don't [record] this call, please.
+records | noun | Medical [records] are kept for ten years.
+records | noun | The company destroyed its [records] before the audit.
+records | noun | Her team has set several [records] this year.
+records | verb | The machine [records] every sound in the room.
+records | verb | She [records] her thoughts in a small notebook.
+records | verb | He [records] podcasts in his garage.
+live | noun | The band played a [live] show on Friday.
+live | noun | The game is broadcast [live] on television.
+live | noun | We watched the [live] stream from the stadium.
+live | noun | Nothing beats [live] music in a small bar.
+live | noun | Be careful, that is a [live] wire.
+live | verb | They [live] in a small town near the coast.
+live | verb | Many people [live] alone these days.
+live | verb | I want to [live] by the sea one day.
+live | verb | Where do you [live] now?
+live | verb | Fish [live] in water, not on land.
+live | verb | We [live] on a tight budget.
+lives | noun | Their [lives] changed after the move.
+lives | noun | The storm cost many [lives].
+lives | noun | Cats are said to have nine [lives].
+lives | verb | He [lives] on the third floor.
+lives | verb | My sister [lives] in Toronto with her family.
+lives | verb | Nobody knows who [lives] in that house.
+object | noun | She pointed at a strange [object] in the sky.
+object | noun | The main [object] of the game is to collect gold.
+object | noun | An [object] at rest stays at rest.
+object | noun | The direct [object] follows the verb.
+object | verb | I [object] to that question.
+object | verb | Several members [object] to the new rules.
+object | verb | If anyone wants to [object], they should speak now.
+object | verb | The lawyer rose to [object] to the witness's answer.
+objects | noun | The shelves were full of small glass [objects].
+objects | noun | Heavy [objects] fall at the same rate.
+objects | verb | He always [objects] when we change the plan.
+objects | verb | Nobody [objects] to a short break.
+use | noun | The [use] of force was condemned.
+use | noun | This tool is of no [use] to me.
+use | noun | What is the [use] of complaining?
+use | noun | The building is now in daily [use].
+use | noun | A single [use] of the card was recorded.
+use | verb | You can [use] my phone if you need to.
+use | verb | Most people [use] the app every day.
+use | verb | We [use] solar panels to heat water.
+use | verb | Please [use] the side door.
+use | verb | Teachers should [use] clear language.
+use | verb | They [use] a lot of salt in this dish.
+uses | noun | The tool has many [uses] around the house.
+uses | noun | Find new [uses] for old jars.
+uses | verb | This program [uses] a lot of memory.
+uses | verb | She [uses] a pen name when she writes.
+read | verb | I [read] the news every morning.
+read | verb | Children should [read] at least twenty minutes a day.
+read | verb | You can [read] more about it online.
+read | verb | We [read] the same book each year.
+read | verb | They always [read] aloud at bedtime.
+read | past | I [read] that book last summer.
+read | past | Have you [read] the report yet?
+read | past | The letter was [read] aloud to the class.
+read | past | She had already [read] the last chapter.
+read | past | He [read] the whole thing in one night.
+present | noun | He gave her a [present] for her birthday.
+present | noun | In the [present] tense, the verb is plain.
+present | noun | All members [present] voted in favour.
+present | noun | Live in the [present], not the past.
+present | noun | She has no plans to leave her [present] job.
+present | verb | I will [present] the results on Monday.
+present | verb | They [present] the news at six.
+present | verb | Let me [present] my guest.
+present | verb | Students must [present] a valid ID.
+present | verb | The report will [present] three options.
+presents | noun | The children opened their [presents] at dawn.
+presents | noun | He brought [presents] for everyone.
+presents | verb | She [presents] the evening news.
+presents | verb | The study [presents] new evidence.
+project | noun | Our [project] is due in May.
+project | noun | The research [project] received a large grant.
+project | noun | She is working on a new [project].
+project | noun | A housing [project] was built nearby.
+project | verb | The film will [project] onto a white wall.
+project | verb | Analysts [project] that sales will rise.
+project | verb | You need to [project] your voice more.
+project | verb | The company hopes to [project] a modern image.
+projects | noun | He has several [projects] under way.
+projects | noun | The city funds public [projects].
+projects | verb | The lamp [projects] a soft glow on the ceiling.
+projects | verb | She [projects] confidence in every meeting.
+produce | noun | The market sells fresh [produce] on Saturdays.
+produce | noun | Organic [produce] costs more.
+produce | verb | The farm will [produce] more wheat this year.
+produce | verb | Factories [produce] a lot of waste.
+produce | verb | Bees [produce] honey.
+produce | verb | They plan to [produce] a documentary.
+produce | verb | The trees [produce] fruit every autumn.
+refuse | noun | The council collects [refuse] on Tuesdays.
+refuse | noun | Piles of [refuse] filled the street.
+refuse | verb | I [refuse] to answer that.
+refuse | verb | They [refuse] to pay the fine.
+refuse | verb | Many workers [refuse] to cross the line.
+refuse | verb | Why would you [refuse] a free gift?
+content | noun | The website's [content] is updated daily.
+content | noun | Her blog has useful [content] for beginners.
+content | noun | The fat [content] of the milk is low.
+content | noun | She creates video [content] for a living.
+content | past | He seemed [content] to sit and watch.
+content | past | I am quite [content] with the result.
+content | past | The cat looked [content] on the sofa.
+close | noun | The two houses are [close] to the river.
+close | noun | We are very [close] friends.
+close | noun | It was a [close] game until the last minute.
+close | noun | They live [close] to the school.
+close | verb | Please [close] the door behind you.
+close | verb | The shop will [close] at nine.
+close | verb | I always [close] my eyes when I sneeze.
+close | verb | Banks [close] early on holidays.
+close | verb | You can [close] the window if it is cold.
+wind | noun | A cold [wind] blew from the north.
+wind | noun | The [wind] knocked down several trees.
+wind | noun | Turbines turn in the [wind].
+wind | noun | There was hardly any [wind] today.
+wind | verb | You have to [wind] the clock every week.
+wind | verb | The road will [wind] through the hills.
+wind | verb | Let me [wind] the string around the spool.
+wind | verb | Slowly [wind] the handle until it stops.
+wound | noun | The [wound] was cleaned and bandaged.
+wound | noun | He had a deep [wound] on his arm.
+wound | noun | An old [wound] can still hurt.
+wound | past | She [wound] the clock before bed.
+wound | past | The road [wound] through the valley.
+wound | past | He [wound] the bandage tightly around his hand.
+desert | noun | The [desert] is hot by day and cold at night.
+desert | noun | They crossed the Sahara [desert] by camel.
+desert | noun | A [desert] storm hid the road.
+desert | verb | Soldiers who [desert] face harsh penalties.
+desert | verb | He would never [desert] his friends.
+desert | verb | Many villagers [desert] the area in a drought.
+increase | noun | There was a sharp [increase] in prices.
+increase | noun | The [increase] in rent was unexpected.
+increase | noun | A small [increase] in pay would help.
+increase | noun | Crime is on the [increase].
+increase | verb | We hope to [increase] sales next year.
+increase | verb | Prices [increase] every winter.
+increase | verb | Exercise can [increase] your energy.
+increase | verb | Taxes will [increase] in April.
+increase | verb | They [increase] the dose slowly.
+update | noun | The latest [update] fixes several bugs.
+update | noun | Here is a quick [update] on the situation.
+update | noun | A software [update] is available.
+update | verb | Please [update] your address.
+update | verb | I need to [update] my résumé.
+update | verb | We [update] the map every month.
+update | verb | Remember to [update] the app.
+contract | noun | He signed a three-year [contract].
+contract | noun | The [contract] expires in June.
+contract | noun | A legal [contract] must be clear.
+contract | verb | Metal will [contract] when it cools.
+contract | verb | You can [contract] the flu on a plane.
+contract | verb | Muscles [contract] and relax.
+conflict | noun | The [conflict] lasted for nine years.
+conflict | noun | There is a [conflict] of interest here.
+conflict | noun | Armed [conflict] displaced thousands.
+conflict | verb | The two schedules [conflict] with each other.
+conflict | verb | Her statement seems to [conflict] with the evidence.
+subject | noun | History was her favourite [subject].
+subject | noun | The [subject] of the email was blank.
+subject | noun | The [subject] of the sentence comes first.
+subject | noun | A British [subject] may apply.
+subject | verb | They [subject] the metal to extreme heat.
+subject | verb | Do not [subject] children to such risks.
+subject | verb | The tests [subject] each part to stress.
+import | noun | Oil is a major [import] for the country.
+import | noun | Tariffs on [import] goods rose again.
+import | verb | We [import] coffee from Brazil.
+import | verb | You can [import] the data from a file.
+insult | noun | That remark was an [insult] to everyone.
+insult | noun | He took it as an [insult].
+insult | verb | Don't [insult] my intelligence.
+insult | verb | She did not mean to [insult] anyone.
+house | noun | They bought a [house] near the park.
+house | noun | The [house] was quiet at night.
+house | noun | Our [house] has three bedrooms.
+house | verb | The museum will [house] the whole collection.
+house | verb | The new hotel can [house] two hundred guests.
+house | verb | Several families [house] refugees in spare rooms.
+houses | noun | The [houses] on this street are old.
+houses | noun | Rows of brick [houses] lined the hill.
+houses | verb | The building [houses] a small library.
+houses | verb | The college [houses] all first-year students.
+learned | past | I [learned] to swim at the age of six.
+learned | past | She [learned] the news from a friend.
+learned | past | We [learned] a lot from the trip.
+learned | past | They quickly [learned] the rules.
+learned | noun | The [learned] judge gave a long ruling.
+learned | noun | He was a [learned] man with many books.
+suspect | noun | Police arrested a [suspect] on Monday.
+suspect | noun | The main [suspect] denied everything.
+suspect | noun | A [suspect] was seen near the bank.
+suspect | verb | I [suspect] that he is lying.
+suspect | verb | Doctors [suspect] a virus.
+suspect | verb | We [suspect] the same person did both.
+rebel | noun | The [rebel] leader was captured.
+rebel | noun | He was a [rebel] in his youth.
+rebel | verb | Teenagers often [rebel] against their parents.
+rebel | verb | The workers began to [rebel].
+protest | noun | A [protest] was held outside the building.
+protest | noun | The [protest] ended peacefully.
+protest | noun | She signed the petition in [protest].
+protest | verb | Thousands will [protest] against the plan.
+protest | verb | Students [protest] every spring.
+protest | verb | I [protest] at this unfair treatment.
+estimate | noun | The [estimate] was far too low.
+estimate | noun | He asked the builder for an [estimate].
+estimate | noun | A rough [estimate] is enough.
+estimate | verb | Experts [estimate] that the repair will take a week.
+estimate | verb | Can you [estimate] the cost?
+estimate | verb | We [estimate] about ten thousand attended.
+separate | noun | They sleep in [separate] rooms.
+separate | noun | Keep the two issues [separate].
+separate | noun | It is a [separate] matter altogether.
+separate | verb | Please [separate] the eggs from the yolks.
+separate | verb | The road will [separate] into two lanes.
+separate | verb | A fence will [separate] the two yards.
+moderate | noun | The weather was [moderate] all week.
+moderate | noun | He holds [moderate] views on most issues.
+moderate | verb | Teachers [moderate] the discussion.
+moderate | verb | We must [moderate] our expectations.
+abuse | noun | Drug [abuse] is a serious problem.
+abuse | noun | She suffered years of [abuse].
+abuse | noun | The [abuse] of power must stop.
+abuse | verb | Do not [abuse] the privilege.
+abuse | verb | Some people [abuse] the system.
+abuse | verb | He would never [abuse] a child.
+excuse | noun | That is a poor [excuse] for being late.
+excuse | noun | He always has an [excuse].
+excuse | noun | I have no [excuse] for what I said.
+excuse | verb | Please [excuse] the mess.
+excuse | verb | [Excuse] me, is this seat taken?
+excuse | verb | I cannot [excuse] such behaviour.
+combine | noun | A [combine] harvester worked the field.
+combine | verb | [Combine] the flour and sugar in a bowl.
+combine | verb | We [combine] two methods to get better results.
+combine | verb | The two companies will [combine] next year.
+reject | noun | The factory sells every [reject] at half price.
+reject | verb | The board will [reject] the offer.
+reject | verb | I [reject] your claim.
+reject | verb | Voters may [reject] the proposal.
+digest | noun | She reads a weekly news [digest].
+digest | verb | It takes hours to [digest] a heavy meal.
+digest | verb | Cats cannot [digest] milk well.
+escort | noun | The prisoner arrived with a police [escort].
+escort | noun | The president travels with an armed [escort].
+escort | verb | Guards will [escort] you to the exit.
+escort | verb | Two officers [escort] the witness.
+transport | noun | Public [transport] is cheap here.
+transport | noun | The [transport] of goods by rail is slow.
+transport | verb | Trucks [transport] the fruit to the port.
+transport | verb | Ships [transport] oil across the sea.
+progress | noun | We made good [progress] today.
+progress | noun | The [progress] of the disease is slow.
+progress | noun | There has been little [progress] in the talks.
+progress | verb | Students [progress] at different speeds.
+progress | verb | As the story begins to [progress], new characters appear.
+progress | verb | We hope the work will [progress] quickly.
+compound | noun | Water is a [compound] of hydrogen and oxygen.
+compound | noun | The army raided the [compound] at dawn.
+compound | verb | Heavy rain will [compound] the flooding.
+compound | verb | Do not [compound] the error by lying.
+conduct | noun | His [conduct] was not acceptable.
+conduct | noun | A code of [conduct] applies to all staff.
+conduct | verb | Scientists [conduct] tests in the lab.
+conduct | verb | Copper can [conduct] electricity.
+conduct | verb | She will [conduct] the orchestra tonight.
+contrast | noun | There is a sharp [contrast] between them.
+contrast | noun | In [contrast], the second trial succeeded.
+contrast | verb | Let us [contrast] the two proposals.
+contrast | verb | His calm tone seems to [contrast] with her anger.
+convert | noun | He is a recent [convert] to the faith.
+convert | noun | A new [convert] joined the team.
+convert | verb | You can [convert] inches to centimetres here.
+convert | verb | They plan to [convert] the barn into a home.
+convert | verb | Solar panels [convert] light into power.
+console | noun | He plays games on a [console].
+console | noun | The control [console] has many buttons.
+console | verb | She tried to [console] the crying boy.
+console | verb | Nothing could [console] him after the loss.
+dove | noun | A white [dove] sat on the roof.
+dove | noun | The [dove] is a symbol of peace.
+dove | past | He [dove] into the pool.
+dove | past | The goalkeeper [dove] to his left.
+graduate | noun | She is a [graduate] of the local university.
+graduate | noun | Each [graduate] received a certificate.
+graduate | verb | Most students [graduate] in four years.
+graduate | verb | I hope to [graduate] in June.
+deliberate | noun | It was a [deliberate] act of sabotage.
+deliberate | noun | He made a [deliberate] choice to stay.
+deliberate | verb | The jury will [deliberate] for several days.
+deliberate | verb | Leaders [deliberate] in private.
+alternate | noun | Take an [alternate] route to avoid traffic.
+alternate | noun | They meet on [alternate] Fridays.
+alternate | verb | Mix the layers and [alternate] colours.
+alternate | verb | The lights [alternate] between red and green.
+attribute | noun | Patience is her best [attribute].
+attribute | noun | Each [attribute] of the object is stored.
+attribute | verb | Do not [attribute] this quote to him.
+attribute | verb | Experts [attribute] the rise to cheap fuel.
+approximate | noun | The [approximate] cost is five hundred dollars.
+approximate | noun | Give me an [approximate] time of arrival.
+approximate | verb | The model can [approximate] the curve.
+approximate | verb | These numbers only [approximate] the truth.
+advocate | noun | She is a strong [advocate] for equal pay.
+advocate | noun | He worked as a legal [advocate].
+advocate | verb | Doctors [advocate] a balanced diet.
+advocate | verb | I do not [advocate] violence.
+delegate | noun | Each [delegate] will speak for five minutes.
+delegate | noun | The [delegate] from Spain arrived late.
+delegate | verb | A good manager learns to [delegate].
+delegate | verb | You should [delegate] more tasks.
+duplicate | noun | Send me a [duplicate] of the form.
+duplicate | noun | This file is a [duplicate].
+duplicate | verb | Please do not [duplicate] the data.
+duplicate | verb | Machines [duplicate] the key in seconds.
+discount | noun | The store gave a ten percent [discount].
+discount | noun | Students get a [discount] on tickets.
+discount | verb | We cannot [discount] the risk of rain.
+discount | verb | Do not [discount] his experience.
+decrease | noun | A sharp [decrease] in sales worried them.
+decrease | noun | There was a small [decrease] in crime.
+decrease | verb | Costs should [decrease] over time.
+decrease | verb | Temperatures [decrease] at night.
+impact | noun | The [impact] of the crash was huge.
+impact | noun | The policy had a major [impact] on farmers.
+impact | verb | Climate change will [impact] food prices.
+impact | verb | The delays could [impact] the schedule.
+lead | metal | The old pipes were made of [lead].
+lead | metal | [Lead] paint was banned in the 1970s.
+lead | metal | Children can suffer from [lead] poisoning.
+lead | metal | The fishing line had a small [lead] weight.
+lead | metal | Pencils contain graphite, not [lead].
+lead | metal | The bullets were made of [lead] and copper.
+lead | metal | Water from [lead] pipes may be unsafe.
+lead | metal | A sheet of [lead] blocks the radiation.
+lead | guide | She will [lead] the team next season.
+lead | guide | He took the [lead] in the final lap.
+lead | guide | Who will [lead] the discussion?
+lead | guide | The police followed a promising [lead].
+lead | guide | The [lead] singer lost her voice.
+lead | guide | The road may [lead] to the old mill.
+lead | guide | They hold a narrow [lead] in the polls.
+lead | guide | Dogs [lead] their owners on long walks.
+lead | guide | He plays the [lead] role in the film.
+lead | guide | Good teachers [lead] by example.
+lead | guide | Follow my [lead] and stay close.
+lead | guide | The reporter chased a hot [lead].
+bass | fish | He caught a large [bass] in the lake.
+bass | fish | Striped [bass] are popular with anglers.
+bass | fish | We grilled the sea [bass] with lemon.
+bass | music | The [bass] was too loud at the concert.
+bass | music | She plays [bass] in a jazz band.
+bass | music | Turn up the [bass] on the speakers.
+bass | music | He sings [bass] in the church choir.
+tear | rip | Be careful not to [tear] the paper.
+tear | rip | The fabric will [tear] if you pull hard.
+tear | rip | There is a small [tear] in my sleeve.
+tear | rip | Don't [tear] the page out of the book.
+tear | cry | A single [tear] ran down her cheek.
+tear | cry | He wiped away a [tear].
+tear | cry | The film brought a [tear] to my eye.
+tears | cry | She burst into [tears] at the news.
+tears | cry | Happy [tears] filled the room.
+tears | rip | The cat [tears] the curtains every day.
+minute | time | Wait a [minute], I'm almost done.
+minute | time | The train leaves in one [minute].
+minute | time | Every [minute] counts in an emergency.
+minute | time | I'll be there in a [minute].
+minute | tiny | The detective noticed a [minute] detail.
+minute | tiny | They found [minute] traces of dust.
+minute | tiny | A [minute] error can ruin the test.
+polish | shine | I need to [polish] the silver.
+polish | shine | Use a soft cloth to [polish] the car.
+polish | shine | He gave his shoes a good [polish].
+polish | nation | She speaks fluent [Polish] and English.
+polish | nation | The [Polish] team won the match.
+polish | nation | A [Polish] friend taught me the word.
+sow | pig | The [sow] fed her piglets in the barn.
+sow | pig | A [sow] and her litter lay in the straw.
+sow | plant | Farmers [sow] wheat in the autumn.
+sow | plant | It is time to [sow] the seeds.
+bow | tie | He wore a red [bow] tie.
+bow | tie | She shot an arrow from her [bow].
+bow | tie | The gift had a silver [bow].
+bow | bend | The actors will [bow] after the show.
+bow | bend | You should [bow] when you meet him.
+bow | bend | They had to [bow] to the king.
