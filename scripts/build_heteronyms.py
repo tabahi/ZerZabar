@@ -1,4 +1,4 @@
-"""Build zerzabar/mappings/heteronyms.tsv: English words whose reading depends on their part of speech.
+"""Build zerzabar/mappings/heteronyms.tsv: words whose reading depends on their part of speech or meaning (en, fr, ur, zh, ru).
 
     bash scripts/build_espeak.sh                 # the pinned eSpeak NG, once
     python scripts/build_heteronyms.py [--model tmp/checkpoints/latin/v001_latin_g.pt]
@@ -13,6 +13,11 @@ EXTRA, and goes through the same label pipeline as a pin.
 Columns: lang, word, sense, ipa. Senses: noun, verb, past, default (the usual reading; else noun), and for
 MEANING words a name that no cue selects.
 The word list and the choices below were reviewed by hand: eSpeak's carriers are right for most words, not all.
+
+French uses no eSpeak NG data. Its words are listed by hand (FRENCH), except two regular families taken from the
+French lexicon: -ent (adjective or noun ɑ̃, plural verb silent) and -tions (noun sjɔ̃, "nous ...tions" tjɔ̃).
+Urdu, Mandarin and Russian are listed by hand too (URDU, MANDARIN, RUSSIAN); the default readings are also in sources/own_readings.tsv, because a heteronym
+must be in the lexicon to be looked up here.
 """
 import argparse
 import os
@@ -74,6 +79,219 @@ FIX = {
 MEANING = [('lead', 'ɫˈid', ('metal', 'ɫˈɛd')), ('bass', 'bˈeɪs', ('fish', 'bˈæs')), ('tear', 'tˈɛɹ', ('cry', 'tˈɪɹ')),
            ('tears', 'tˈɛɹz', ('cry', 'tˈɪɹz')), ('minute', 'mˈɪnət', ('tiny', 'maɪnˈut')),
            ('polish', 'pˈɑɫɪʃ', ('nation', 'pˈoʊɫɪʃ')), ('sow', 'sˈoʊ', ('pig', 'sˈaʊ')), ('bow', 'bˈoʊ', ('bend', 'bˈaʊ'))]
+
+# French: word -> (default sense, {sense: reading}). What each sense means: WORD_SENSES['fr'] in heteronyms.py.
+FRENCH = {
+    'est': ('default', {'default': 'ɛ', 'east': 'ɛst'}),
+    'fils': ('default', {'default': 'fis', 'thread': 'fil'}),
+    'couvent': ('noun', {'noun': 'kuvɑ̃', 'verb': 'kuv'}),
+    'convient': ('default', {'default': 'kɔ̃vjɛ̃', 'invite': 'kɔ̃vi'}),
+    'plus': ('default', {'default': 'ply', 'more': 'plys'}),
+    'tous': ('default', {'default': 'tu', 'pronoun': 'tus'}),
+    'sens': ('default', {'default': 'sɑ̃s', 'feel': 'sɑ̃'}),
+    'os': ('default', {'default': 'ɔs', 'plural': 'o'}),
+    'as': ('default', {'default': 'a', 'ace': 'as'}),
+    'vis': ('default', {'default': 'vi', 'screw': 'vis'}),
+    'lis': ('default', {'default': 'li', 'lily': 'lis'}),
+    'jet': ('default', {'default': 'ʒɛ', 'plane': 'dʒɛt'}),
+    'cacher': ('default', {'default': 'kaʃe', 'kosher': 'kaʃɛʁ'}),
+    'reporter': ('verb', {'noun': 'ʁəpɔʁtɛʁ', 'verb': 'ʁəpɔʁte'}),
+    'supporter': ('verb', {'noun': 'sypɔʁtɛʁ', 'verb': 'sypɔʁte'}),
+    'manager': ('noun', {'noun': 'manadʒœʁ', 'verb': 'manadʒe'}),
+    'scanner': ('noun', {'noun': 'skanɛʁ', 'verb': 'skane'}),
+}
+# -ent words more common as the verb than as the adjective or noun
+FR_VERB_DEFAULT = {'coïncident', 'convergent', 'divergent', 'ferment', 'pressent'}
+
+
+# Urdu: word -> (usual reading, (sense, the other reading)). What each means: WORD_SENSES['ur'] in heteronyms.py.
+# میں (in / I) is missing: the abjad group has no token for the ɛ̃ of "I". اس and ان (this / that) are missing: the
+# sentence rarely tells.
+URDU = {
+    'کیا': ('kɪjˈaː', ('what', 'kjˈaː')),
+    'ہوا': ('hʊˈaː', ('air', 'həʋˈaː')),
+    'رہا': ('rˈʌhaː', ('free', 'rɪhˈaː')),
+    'دور': ('dˈɔːr', ('far', 'dˈuːr')),
+    'ملک': ('mˈʊlk', ('name', 'mˈʌlɪk')),
+    'قسم': ('qˈɪsm', ('oath', 'qˈʌsəm')),
+    'چین': ('cˈiːn', ('peace', 'cˈɛːn')),
+    'علم': ('ˈɪlm', ('flag', 'ˈʌləm')),
+    'عالم': ('ˈaːləm', ('scholar', 'ˈaːlɪm')),
+    'سر': ('sˈʌr', ('note', 'sˈʊr')),
+    'ملا': ('mˈɪlaː', ('cleric', 'mˈʊlːaː')),
+    'میل': ('mˈeːl', ('mile', 'mˈiːl')),
+    'پیر': ('pˈiːr', ('foot', 'pˈɛːr')),
+    'پل': ('pˈʊl', ('moment', 'pˈʌl')),
+    'بل': ('bˈɪl', ('twist', 'bˈʌl')),
+    'سن': ('sˈʌn', ('listen', 'sˈʊn')),
+    'ترک': ('tˈʊrk', ('quit', 'tˈʌrk')),
+    'سکے': ('sˈʌkeː', ('coins', 'sˈɪkːeː')),
+    'بن': ('bˈʌn', ('son', 'bˈɪn')),
+    'بنا': ('bˈʌnaː', ('basis', 'bɪnˈaː')),
+    'حسن': ('hˈʌsən', ('beauty', 'hˈʊsn')),
+    'حسین': ('hʊsˈɛːn', ('beautiful', 'həsˈiːn')),
+    'شکر': ('ʃˈʊkr', ('sugar', 'ʃˈʌkər')),
+}
+
+# Mandarin, the same in both scripts except for the characters of HANT (None: not a heteronym there)
+MANDARIN = {
+    '长': ('ʈʂʰɑŋ˧˥', ('elder', 'd͡ʐɑŋ˨˩˦')),
+    '为': ('weɪ˧˥', ('for', 'weɪ˥˩')),
+    '得': ('dɤ˧', ('get', 'dɤ˧˥')),
+    '地': ('dɤ˧', ('ground', 'di˥˩')),
+    '行': ('ɕɪŋ˧˥', ('trade', 'xɑŋ˧˥')),
+    '还': ('xaɪ˧˥', ('return', 'xwan˧˥')),
+    '重': ('d͡ʐʊŋ˥˩', ('again', 'ʈʂʰʊŋ˧˥')),
+    '都': ('doʊ˥˥', ('capital', 'du˥˥')),
+    '应': ('ɪŋ˥˥', ('respond', 'ɪŋ˥˩')),
+    '只': ('d͡ʐɚ˨˩˦', ('measure', 'd͡ʐɚ˥˥')),
+    '干': ('ɡan˥˩', ('dry', 'ɡan˥˥')),
+    '难': ('nan˧˥', ('disaster', 'nan˥˩')),
+    '处': ('ʈʂʰu˥˩', ('handle', 'ʈʂʰu˨˩˦')),
+    '调': ('djɑʊ˥˩', ('adjust', 'tʰjɑʊ˧˥')),
+    '朝': ('ʈʂʰɑʊ˧˥', ('morning', 'd͡ʐɑʊ˥˥')),
+    '藏': ('tsʰɑŋ˧˥', ('tibet', 'd͡zɑŋ˥˩')),
+    '率': ('ly˥˩', ('lead', 'ʂuaɪ˥˩')),
+    '数': ('ʂu˥˩', ('count', 'ʂu˨˩˦')),
+    '假': ('d͡ʑja˨˩˦', ('holiday', 'd͡ʑja˥˩')),
+    '乐': ('lɤ˥˩', ('music', 'ɥœ˥˩')),
+    '弹': ('dan˥˩', ('play', 'tʰan˧˥')),
+}
+HANT = {'长': '長', '为': '為', '还': '還', '应': '應', '只': None, '干': None, '难': '難', '处': '處', '调': '調', '数': '數',
+        '乐': '樂', '弹': '彈'}
+
+# Russian, the usual reading first: word -> ((sense, reading), (sense, the other reading)). The stress is not written, but
+# vowel reduction tells the readings apart. Most pairs are nouns whose genitive singular (sg) is spelled like the plural (pl).
+# What the other senses mean: WORD_SENSES['ru'] in heteronyms.py.
+RUSSIAN = {
+    'страны': (('sg', 'strɐnɨ'), ('pl', 'stranɨ')),
+    'стороны': (('sg', 'stərɐnɨ'), ('pl', 'storənɨ')),
+    'города': (('sg', 'ɡorədə'), ('pl', 'ɡərɐda')),
+    'войны': (('sg', 'vɐjnɨ'), ('pl', 'vojnɨ')),
+    'воды': (('sg', 'vɐdɨ'), ('pl', 'vodɨ')),
+    'главы': (('sg', 'ɡɫɐvɨ'), ('pl', 'ɡɫavɨ')),
+    'места': (('sg', 'mʲestə'), ('pl', 'mʲɪsta')),
+    'дела': (('sg', 'dʲeɫə'), ('pl', 'dʲɪɫa')),
+    'семьи': (('sg', 'sʲɪmʲji'), ('pl', 'sʲemʲjɪ')),
+    'земли': (('sg', 'zʲɪmlʲi'), ('pl', 'zʲemlʲɪ')),
+    'реки': (('sg', 'rʲɪkʲi'), ('pl', 'rʲekʲɪ')),
+    'головы': (('sg', 'ɡəɫɐvɨ'), ('pl', 'ɡoɫəvɨ')),
+    'тела': (('sg', 'tʲeɫə'), ('pl', 'tʲɪɫa')),
+    'моря': (('sg', 'morʲə'), ('pl', 'mɐrʲa')),
+    'сердца': (('sg', 'sʲert͡sə'), ('pl', 'sʲɪrt͡sa')),
+    'леса': (('sg', 'lʲesə'), ('pl', 'lʲɪsa')),
+    'поля': (('sg', 'polʲə'), ('pl', 'pɐlʲa')),
+    'края': (('sg', 'krajə'), ('pl', 'krɐja')),
+    'поезда': (('sg', 'pojɪzdə'), ('pl', 'pəjɪzda')),
+    'мастера': (('sg', 'masʲtʲɪrə'), ('pl', 'məsʲtʲɪra')),
+    'учителя': (('sg', 'ʊt͡ɕitʲɪlʲə'), ('pl', 'ʊt͡ɕɪtʲɪlʲa')),
+    'острова': (('sg', 'ostrəvə'), ('pl', 'ɐstrɐva')),
+    'берега': (('sg', 'bʲerʲɪɡə'), ('pl', 'bʲɪrʲɪɡa')),
+    'травы': (('sg', 'trɐvɨ'), ('pl', 'travɨ')),
+    'полосы': (('sg', 'pəɫɐsɨ'), ('pl', 'poɫəsɨ')),
+    'директора': (('sg', 'dʲɪrʲektərə'), ('pl', 'dʲɪrʲɪktɐra')),
+    'паспорта': (('sg', 'paspərtə'), ('pl', 'pəspɐrta')),
+    'доктора': (('sg', 'doktərə'), ('pl', 'dəktɐra')),
+    'профессора': (('sg', 'prɐfʲesərə'), ('pl', 'prəfʲɪsɐra')),
+    'души': (('sg', 'dʊʂɨ'), ('pl', 'duʂɨ')),
+    'корпуса': (('sg', 'korpʊsə'), ('pl', 'kərpʊsa')),
+    'цвета': (('sg', 't͡svʲetə'), ('pl', 't͡svʲɪta')),
+    'ордена': (('sg', 'ordʲɪnə'), ('pl', 'ɐrdʲɪna')),
+    'округа': (('sg', 'okrʊɡə'), ('pl', 'ɐkrʊɡa')),
+    'века': (('sg', 'vʲekə'), ('pl', 'vʲɪka')),
+    'села': (('sg', 'sʲɪɫa'), ('pl', 'sʲɵɫə')),
+    'числа': (('sg', 't͡ɕɪsɫa'), ('pl', 't͡ɕisɫə')),
+    'сестры': (('sg', 'sʲɪstrɨ'), ('pl', 'sʲɵstrɨ')),
+    'жены': (('sg', 'ʐɨnɨ'), ('pl', 'ʐonɨ')),
+    'озера': (('sg', 'ozʲɪrə'), ('pl', 'ɐzʲɵrə')),
+    'слова': (('pl', 'sɫɐva'), ('sg', 'sɫovə')),
+    'цены': (('pl', 't͡sɛnɨ'), ('sg', 't͡sɨnɨ')),
+    'права': (('pl', 'prɐva'), ('sg', 'pravə')),
+    'лица': (('pl', 'lʲit͡sə'), ('sg', 'lʲɪt͡sa')),
+    'руки': (('pl', 'rukʲɪ'), ('sg', 'rʊkʲi')),
+    'ноги': (('pl', 'noɡʲɪ'), ('sg', 'nɐɡʲi')),
+    'окна': (('pl', 'oknə'), ('sg', 'ɐkna')),
+    'глаза': (('pl', 'ɡɫɐza'), ('sg', 'ɡɫazə')),
+    'голоса': (('pl', 'ɡəɫɐsa'), ('sg', 'ɡoɫəsə')),
+    'номера': (('pl', 'nəmʲɪra'), ('sg', 'nomʲɪrə')),
+    'письма': (('pl', 'pʲisʲmə'), ('sg', 'pʲɪsʲma')),
+    'стены': (('pl', 'sʲtʲenɨ'), ('sg', 'sʲtʲɪnɨ')),
+    'волны': (('pl', 'voɫnɨ'), ('sg', 'vɐɫnɨ')),
+    'горы': (('pl', 'ɡorɨ'), ('sg', 'ɡɐrɨ')),
+    'войска': (('pl', 'vɐjska'), ('sg', 'vojskə')),
+    'игры': (('pl', 'iɡrɨ'), ('sg', 'ɪɡrɨ')),
+    'грозы': (('pl', 'ɡrozɨ'), ('sg', 'ɡrɐzɨ')),
+    'свечи': (('pl', 'svʲet͡ɕɪ'), ('sg', 'svʲɪt͡ɕi')),
+    'яйца': (('pl', 'jæjt͡sə'), ('sg', 'jɪjt͡sa')),
+    'адреса': (('pl', 'ɐdrʲɪsa'), ('sg', 'adrʲɪsə')),
+    'пятна': (('pl', 'pʲatnə'), ('sg', 'pʲɪtna')),
+    'кольца': (('pl', 'kolʲt͡sə'), ('sg', 'kɐlʲt͡sa')),
+    'доски': (('pl', 'doskʲɪ'), ('sg', 'dɐskʲi')),
+    'сорта': (('pl', 'sɐrta'), ('sg', 'sortə')),
+    'звезды': (('pl', 'zvʲɵzdɨ'), ('sg', 'zvʲɪzdɨ')),
+    'счета': (('pl', 'ɕːɪta'), ('sg', 'ɕːɵtə')),
+    'все': (('all', 'fsʲe'), ('everything', 'fsʲɵ')),
+    'дома': (('default', 'domə'), ('houses', 'dɐma')),
+    'стоит': (('cost', 'stoɪt'), ('stand', 'stɐit')),
+    'стоят': (('stand', 'stɐjat'), ('cost', 'stojət')),
+    'среду': (('wednesday', 'srʲedʊ'), ('environment', 'srʲɪdu')),
+    'вести': (('lead', 'vʲɪsʲtʲi'), ('news', 'vʲesʲtʲɪ')),
+    'связи': (('default', 'svʲɪzʲi'), ('links', 'svʲæzʲɪ')),
+    'начала': (('noun', 'nɐt͡ɕaɫə'), ('verb', 'nət͡ɕɪɫa')),
+    'начало': (('noun', 'nɐt͡ɕaɫə'), ('verb', 'nat͡ɕɪɫə')),
+    'потом': (('then', 'pɐtom'), ('sweat', 'potəm')),
+    'часа': (('number', 't͡ɕɪsa'), ('hour', 't͡ɕasə')),
+    'дорогой': (('dear', 'dərɐɡoj'), ('road', 'dɐroɡəj')),
+    'дороги': (('road', 'dɐroɡʲɪ'), ('dear', 'dorəɡʲɪ')),
+    'белок': (('protein', 'bʲɪɫok'), ('squirrel', 'bʲeɫək')),
+    'белка': (('protein', 'bʲɪɫka'), ('squirrel', 'bʲeɫkə')),
+    'белки': (('protein', 'bʲɪɫkʲi'), ('squirrel', 'bʲeɫkʲɪ')),
+    'полка': (('regiment', 'pɐɫka'), ('shelf', 'poɫkə')),
+    'полки': (('shelf', 'poɫkʲɪ'), ('regiment', 'pɐɫkʲi')),
+    'замок': (('castle', 'zamək'), ('lock', 'zɐmok')),
+    'замка': (('castle', 'zamkə'), ('lock', 'zɐmka')),
+    'замки': (('castle', 'zamkʲɪ'), ('lock', 'zɐmkʲi')),
+    'мука': (('flour', 'mʊka'), ('torment', 'mukə')),
+    'муки': (('flour', 'mʊkʲi'), ('torment', 'mukʲɪ')),
+    'муку': (('flour', 'mʊku'), ('torment', 'mukʊ')),
+    'орган': (('body', 'orɡən'), ('music', 'ɐrɡan')),
+    'атлас': (('maps', 'atɫəs'), ('satin', 'ɐtɫas')),
+    'хлопок': (('cotton', 'xɫopək'), ('clap', 'xɫɐpok')),
+    'духи': (('perfume', 'dʊxʲi'), ('spirits', 'duxʲɪ')),
+    'село': (('village', 'sʲɪɫo'), ('sat', 'sʲeɫə')),
+    'сорок': (('forty', 'sorək'), ('magpies', 'sɐrok')),
+    'плачу': (('pay', 'pɫɐt͡ɕu'), ('cry', 'pɫat͡ɕʊ')),
+    'кружки': (('mug', 'kruʂkʲɪ'), ('circle', 'krʊʂkʲi')),
+    'стрелки': (('arrow', 'strʲeɫkʲɪ'), ('shooter', 'strʲɪɫkʲi')),
+    'трусы': (('pants', 'trʊsɨ'), ('cowards', 'trusɨ')),
+    'целую': (('whole', 't͡sɛɫʊjʊ'), ('kiss', 't͡sɨɫujʊ')),
+    'мою': (('my', 'mɐju'), ('wash', 'mojʊ')),
+}
+
+
+def french(m):
+    """-> the French rows."""
+    words = {w: (d, dict(s)) for w, (d, s) in FRENCH.items()}
+    for w in sorted(m.lexicon.words('fr')):
+        v = [m.vocab.to_ipa(x) for x in m.lexicon.get(w, 'fr')]
+        if len(v) < 2 or w in words:
+            continue
+        if w.endswith('ent'):
+            pair = [(n, x) for n in v for x in v if n == x + 'ɑ̃']          # (adjective, verb)
+        elif w.endswith('tions'):
+            pair = [(n, x) for n in v for x in v if n.endswith('sjɔ̃') and x == n[:-len('sjɔ̃')] + 'tjɔ̃']
+        else:
+            continue
+        if pair:
+            noun, verb = pair[0]
+            words[w] = ('verb' if w in FR_VERB_DEFAULT else 'noun', {'noun': noun, 'verb': verb})
+    rows = []
+    for w, (default, senses) in sorted(words.items()):
+        rows += [f'fr\t{w}\t{s}\t{ipa}' for s, ipa in senses.items()]
+        if default not in ('default', 'noun'):                              # noun is the default when none is named
+            rows.append(f'fr\t{w}\tdefault\t{senses[default]}')
+    return rows
+
 
 VOWELS = set('aeiouæɑɒɔəɛɪʊʌɐɝɚɜᵻy')
 REPL = [('ˈ', ''), ('ˌ', ''), ('ː', ''), ('ˑ', ''), ('ᵻ', 'ɪ'), ('ɐ', 'ə'), ('ʌ', 'ə'), ('ɚ', 'ɝ'), ('ɜ', 'ɝ'),
@@ -159,8 +377,18 @@ def main():
                 rows.append(f'en\t{form}\t{sense}\t{got[sense]}')
     for word, default, (name, other) in MEANING:
         rows += [f'en\t{word}\tdefault\t{default}', f'en\t{word}\t{name}\t{other}']
+    rows += french(m)
+    for word, (default, (name, other)) in URDU.items():
+        rows += [f'ur\t{word}\tdefault\t{default}', f'ur\t{word}\t{name}\t{other}']
+    for word, senses in RUSSIAN.items():
+        rows += [f'ru\t{word}\t{s}\t{ipa}' for s, ipa in senses]
+    for lang, names in (('zh', {}), ('zh-Hant', HANT)):
+        for word, (default, (name, other)) in MANDARIN.items():
+            word = names.get(word, word)
+            if word:
+                rows += [f'{lang}\t{word}\tdefault\t{default}', f'{lang}\t{word}\t{name}\t{other}']
     with open(a.out, 'w', encoding='utf-8') as f:
-        f.write('# English heteronyms: lang, word, sense, ipa. Built by scripts/build_heteronyms.py from eSpeak NG (GPL-3.0-or-later).\n'
+        f.write('# Heteronyms: lang, word, sense, ipa. Built by scripts/build_heteronyms.py; en from eSpeak NG (GPL-3.0-or-later).\n'
                 '# sense: noun, verb, past, default (no cue found; noun when absent). ipa: a lexicon variant (or encoded like a pin).\n')
         f.write('\n'.join(rows) + '\n')
     print(f'{len(rows)} rows -> {a.out}')

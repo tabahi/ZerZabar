@@ -31,7 +31,7 @@ from .g2p_model import PAD, G2PModel
 from .lexicon import Lexicon
 from .pins import Pins
 from .vocab import Vocab
-from .word_rules import WordRules
+from .word_rules import WordRules, capitalized
 
 FORMAT = 'zerzabar-model/1'
 FORMATS = {FORMAT}
@@ -118,7 +118,8 @@ class GroupModel:
                 return {'source': 'spelled', 'norm': norm, 'ids': ids}
         vs = lex(norm)
         if vs:
-            return {'source': 'lexicon', 'norm': norm, 'ids': vs[0], 'variants': vs}
+            ids = capitalized(lang, word, vs) if use_rules else vs[0]
+            return {'source': 'lexicon', 'norm': norm, 'ids': ids, 'variants': vs}
         if use_rules and depth < 4:
             pos = self.rules.possessive(word, lang)
             if pos:

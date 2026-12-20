@@ -10,7 +10,9 @@ DICT_LICENSES.tsv source 'eSpeak NG output'); their words that are in eSpeak NG'
 dictsource/<lang>_list are left out too, since those rows reproduce that GPL-3.0-or-later
 lexicon (as ps's do). So are the train words listed in no_ship.tsv (extra sources with
 ship=False in prepare_dicts.EXTRA_SOURCES: KaamelDict, GPL). Training still uses them. The readings
-of sources/own_readings.tsv replace all of these. Variants keep their file
+of sources/own_readings.tsv replace all of these. Russian words with ё are added in their usual
+spelling with е too (spell_yo_as_ye), and the systematic faults of the German dictionary are repaired
+(preprocessing/german.py). Variants keep their file
 order (the dictionary's first reading first). train.py calls attach() at export.
 
 The fallback model's lexicon has only the languages no group model reads (meta.json
@@ -28,7 +30,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-from training.preprocessing import own_readings     # noqa: E402
+from training.preprocessing import german, own_readings     # noqa: E402
 from zerzabar.group_model import FORMATS, GroupModel         # noqa: E402
 from zerzabar.lang_codes import UND                  # noqa: E402
 from zerzabar.lexicon import LEX_FORMAT, pack       # noqa: E402
@@ -39,6 +41,7 @@ PRE = os.path.join(REPO, 'tmp', 'preprocessed')
 DICT_SPLITS = ('train', 'valid', 'dev', 'test')
 ESPEAK_SRC = os.path.join(REPO, 'tmp', 'espeak-ng', 'src', 'dictsource')
 LICENSES = os.path.join(REPO, 'sources', 'DICT_LICENSES.tsv')
+YO_LANGS = {'ru'}                   # text in these leaves out the dots of ё (spell_yo_as_ye)
 
 
 def espeak_dict_langs():
@@ -73,6 +76,35 @@ def espeak_list_words(lang):
             if line and line[0] not in '$(':
                 words.add(TN.normalize_word(line.split()[0], lang))
     return words
+
+
+def spell_yo_as_ye(entries):
+    """Russian is mostly printed with е for ё, the dictionary spells ё: add идет, with the reading of идёт, in place.
+    A spelling the dictionary has (все, звезды) keeps its own reading. -> number of words added."""
+    new = {}
+    for w in sorted(entries):
+        ye = w.replace('ё', 'е')
+        if ye not in entries:
+            new.setdefault(ye, []).extend(v for v in entries[w] if v not in new.get(ye, []))
+    entries.update(new)
+    return len(new)
+
+
+def repair_german(entries, vocab, encode):
+    """preprocessing.german.repair on every reading, in place. -> number of words changed."""
+    n = 0
+    for w, vs in entries.items():
+        new = []
+        for v in vs:
+            ipa = vocab.to_ipa(v)
+            fixed = german.repair(w, ipa)
+            ids = v if fixed == ipa else encode('de', fixed)
+            if ids not in new:
+                new.append(ids)
+        if new != vs:
+            entries[w] = new
+            n += 1
+    return n
 
 
 def build(vocab, splits=DICT_SPLITS, pre_dir=None):
@@ -120,13 +152,17 @@ def build(vocab, splits=DICT_SPLITS, pre_dir=None):
                     vs = e.setdefault(w, [])
                     if ids not in vs:
                         vs.append(ids)
-    # Our own readings (sources/own_readings.tsv) replace the dictionary's.
     encode = Pins(vocab).encode
+    if 'de' in per_lang:
+        repair_german(per_lang['de'], vocab, encode)
+    # Our own readings (sources/own_readings.tsv) replace the dictionary's.
     for lang, words in own_readings.load().items():
         if lang in langs_in:
             e = per_lang.setdefault(lang, {})
             for w, ipas in words.items():
                 e[w] = [encode(lang, ipa) for ipa in ipas]
+    for lang in YO_LANGS & set(per_lang):
+        spell_yo_as_ye(per_lang[lang])
     langs = {}
     for lang, e in sorted(per_lang.items()):
         langs[lang] = pack(e)

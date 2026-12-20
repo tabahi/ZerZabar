@@ -1,6 +1,6 @@
-"""Score the heteronym readings on tests/data/heteronyms_en.txt (hand-written sentences, the right reading marked).
+"""Score the heteronym readings on tests/data/heteronyms_<lang>.txt (hand-written sentences, the right reading marked).
 
-    python scripts/eval_heteronyms.py [--model PATH] [--auto [--lm FILE.gguf]] [--show N] [--min ACC]
+    python scripts/eval_heteronyms.py [--lang fr] [--model PATH] [--auto [--lm FILE.gguf]] [--show N] [--min ACC]
 
 Each line is `word | sense | sentence` with the target in [brackets]. A sense is a column of mappings/heteronyms.tsv (noun,
 verb, past) or one defined in the file's `#@ word sense ipa` lines. The sentence is split and read as phonemize_words reads
@@ -14,10 +14,10 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-DATA = os.path.join(ROOT, 'tests', 'data', 'heteronyms_en.txt')
+DATA = os.path.join(ROOT, 'tests', 'data', 'heteronyms_{}.txt')
 
 
-def load(path=DATA):
+def load(path=DATA.format('en')):
     """-> (extra senses {(word, sense): ipa}, items [(line no, word, sense, before, target, after)])."""
     extra, items = {}, []
     with open(path, encoding='utf-8') as f:
@@ -36,6 +36,7 @@ def load(path=DATA):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--lang', default='en')
     ap.add_argument('--model', default=None, help='models folder (default: as G2P())')
     ap.add_argument('--show', type=int, default=40, help='failures to list')
     ap.add_argument('--min', type=float, default=0.0, help='fail below this accuracy of `now`')
@@ -44,9 +45,10 @@ def main():
     a = ap.parse_args()
     import zerzabar
     g = zerzabar.G2P(a.model, heteronyms_auto=a.auto, heteronyms_warn=False, heteronyms_model=a.lm)
-    extra, items = load()
-    table = g.heteronyms.table['en']
-    m = g.model('en')
+    lang = a.lang
+    extra, items = load(DATA.format(lang))
+    table = g.heteronyms.table[lang]
+    m = g.model(lang)
     stats = defaultdict(lambda: [0, 0, 0])               # word -> n, first right, now right
     fails, bad = [], 0
     for n, word, sense, before, target, after in items:
@@ -55,15 +57,15 @@ def main():
             print(f'line {n}: no reading for {word} / {sense}')
             bad += 1
             continue
-        if want not in [m.vocab.to_ipa(v) for v in (m.lexicon.get(word, 'en') or [])] and g.heteronyms.ids(m, 'en', word, want) is None:
+        if want not in [m.vocab.to_ipa(v) for v in (m.lexicon.get(word, lang) or [])] and g.heteronyms.ids(m, lang, word, want) is None:
             print(f'line {n}: {want} is neither a lexicon variant nor encodable')
             bad += 1
             continue
-        words = g.split(before + target + after, 'en')
-        idx = len(g.split(before, 'en')) if before.strip() else 0
+        words = g.split(before + target + after, lang)
+        idx = len(g.split(before, lang)) if before.strip() else 0
         assert words[idx].lower() == target.lower(), (n, words, idx)
-        first = g.phonemize_words(words, 'en', rules=False).ipa[idx]
-        r = g.phonemize_words(words, 'en')
+        first = g.phonemize_words(words, lang, rules=False).ipa[idx]
+        r = g.phonemize_words(words, lang)
         now = r.ipa[idx]
         s = stats[word + ' ' + sense]
         s[0] += 1

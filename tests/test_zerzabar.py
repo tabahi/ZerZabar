@@ -243,10 +243,12 @@ def test_heteronym_table():
     h = Heteronyms()
     assert h.table['en']['record'] == {'noun': 'ɹˈɛkɝd', 'verb': 'ɹɪkˈɔɹd'}
     assert h.readings('en', 'learned')[0] == 'ɫɝnd'
-    for word in h.table['en']:
-        described = h.described('en', word)
-        assert all(text for _, text in described), word           # every reading can be put to the model
-        assert len({text for _, text in described}) == len(described), word
+    assert h.readings('fr', 'est') == ['ɛ', 'ɛst'] and h.readings('fr', 'président')[0] == 'pʁezidɑ̃'
+    for lang in h.langs():
+        for word in h.table[lang]:
+            described = h.described(lang, word)
+            assert all(text for _, text in described), word       # every reading can be put to the model
+            assert len({text for _, text in described}) == len(described), word
 
 
 class _Asked:
@@ -279,6 +281,81 @@ def test_heteronyms():
 
 
 @needs_models
+def test_french_heteronyms():
+    import zerzabar
+    off = zerzabar.G2P(heteronyms_warn=False)
+    assert off.phonemize('il est le président', 'fr').ipa[1:] == ['ɛ', 'lə', 'pʁezidɑ̃']
+    assert off.ipa('intentions', 'fr') == 'ɛ̃tɑ̃sjɔ̃'                        # the dictionary had only the verb's
+    assert off.ipa('un', 'fr') == 'œ̃' and off.ipa('fils^2', 'fr') == 'fil'       # fil: not in the dictionary
+    own = zerzabar.G2P(heteronyms_auto=True)
+    own._language_model = model = _Asked()
+    r = own.phonemize('les poules couvent', 'fr').check()
+    assert r.ipa[2] == 'kuv' and r.source[2] == 'context'
+    assert own.phonemize('il n\'y en a plus', 'fr').ipa[-1] == 'ply' and len(model.questions) == 1    # LM_SKIP
+
+
+@needs_models
+def test_urdu_heteronyms():
+    import zerzabar
+    off = zerzabar.G2P(heteronyms_warn=False)
+    assert off.phonemize('حکومت کا دور', 'ur').ipa[1:] == ['kaː', 'dˈɔːr']
+    assert off.ipa('کو', 'ur') == 'kˈoː' and off.ipa('قسم^2', 'ur') == 'qˈʌsəm'
+    assert off.ipa('اس', 'ur') == 'ɪs' and off.ipa('اس^2', 'ur') == 'ʊs'       # two readings, not in the table
+    for word in off.heteronyms.table['ur']:                  # the default is used only for a lexicon word
+        assert off.phonemize(word, 'ur').source == ['lexicon'], word
+    own = zerzabar.G2P(heteronyms_auto=True)
+    own._language_model = model = _Asked()
+    r = own.phonemize('خدا کی قسم', 'ur').check()
+    assert r.ipa[2] == 'qˈʌsəm' and r.source[2] == 'context'
+    assert own.phonemize('اس نے کام کیا', 'ur').ipa[-1] == 'kɪjˈaː' and len(model.questions) == 1    # LM_SKIP
+
+
+@needs_models
+def test_mandarin_readings_and_heteronyms():
+    """Frequent characters had an arbitrary first reading (区 oʊ, 体 bən, 万 mɔ); compounds the dictionary lacked."""
+    import zerzabar
+    off = zerzabar.G2P(heteronyms_warn=False)
+    assert off.phonemize('区 体 万 队 北', 'zh').ipa == ['tɕʰy˥˥', 'tʰi˨˩˦', 'wan˥˩', 'dweɪ˥˩', 'beɪ˨˩˦']
+    assert off.phonemize('區 體 萬 隊', 'zh-Hant').ipa == ['tɕʰy˥˥', 'tʰi˨˩˦', 'wan˥˩', 'dweɪ˥˩']
+    assert off.split('重庆和长沙', 'zh') == ['重庆', '和', '长沙']
+    assert off.ipa('重庆', 'zh') == 'ʈʂʰʊ˧˥ŋtɕʰɪŋ˥˩' and off.ipa('长^2', 'zh') == 'd͡ʐɑŋ˨˩˦'
+    assert off.ipa('著', 'zh-Hant') == 'd͡ʐɤ˧'                # the particle, 着 in simplified characters
+    for lang in ('zh', 'zh-Hant'):
+        for word in off.heteronyms.table[lang]:
+            assert off.phonemize(word, lang).source == ['lexicon'], word
+    own = zerzabar.G2P(heteronyms_auto=True)
+    own._language_model = model = _Asked()
+    own.phonemize('他还了书', 'zh')
+    assert len(model.questions) == 1 and '他[还]了书' in str(model.questions[0])       # shown without spaces
+    own.phonemize('快乐的乐', 'zh')
+    assert len(model.questions) == 1                                                  # LM_SKIP
+
+
+@needs_models
+def test_russian_readings_and_heteronyms():
+    """ё printed as е was read by the network (еще jeɕːe); frequent words had an arbitrary first reading (все, уже, города)."""
+    import zerzabar
+    off = zerzabar.G2P(heteronyms_warn=False)
+    for ye, yo in (('еще', 'ещё'), ('ее', 'её'), ('идет', 'идёт'), ('самолет', 'самолёт'), ('объем', 'объём')):
+        assert off.ipa(ye, 'ru') == off.ipa(yo, 'ru'), ye
+    assert off.phonemize('все уже после', 'ru').ipa == ['fsʲe', 'ʊʐɛ', 'posʲlʲe']
+    assert off.phonemize('центр города', 'ru').ipa[1] == 'ɡorədə' and off.ipa('города^2', 'ru') == 'ɡərɐda'
+    for word in off.heteronyms.table['ru']:
+        assert off.phonemize(word, 'ru').source == ['lexicon'], word
+        assert off.ipa(word, 'ru') == off.heteronyms.readings('ru', word)[0], word
+    own = zerzabar.G2P(heteronyms_auto=True)
+    own._language_model = model = _Asked()
+    r = own.phonemize('эти страны', 'ru').check()
+    assert r.ipa[1] == 'stranɨ' and r.source[1] == 'context' and len(model.questions) == 1
+
+
+def test_yo_spelled_as_ye():
+    from training.lexicon import spell_yo_as_ye
+    words = {'идёт': [[1]], 'всё': [[2]], 'все': [[3]]}
+    assert spell_yo_as_ye(words) == 1 and words == {'идёт': [[1]], 'идет': [[1]], 'всё': [[2]], 'все': [[3]]}
+
+
+@needs_models
 def test_heteronyms_language_model():
     """The real model, where llama-cpp-python is installed and the file is already downloaded."""
     pytest.importorskip('llama_cpp')
@@ -292,6 +369,11 @@ def test_heteronyms_language_model():
     assert own.phonemize('We stayed inside and read books all afternoon', 'en').ipa[4] == 'ɹˈɛd'
     assert own.phonemize('I like to read books', 'en').ipa[3] == 'ɹˈid'
     assert own.phonemize('The wire is made of lead', 'en').ipa[5] == 'ɫˈɛd'
+    assert own.phonemize('Les poules couvent leurs œufs', 'fr').ipa[2] == 'kuv'
+    assert own.phonemize('خدا کی قسم میں سچ بول رہا ہوں', 'ur').ipa[2] == 'qˈʌsəm'
+    assert own.phonemize('Он повесил на дверь замок', 'ru').ipa[4] == 'zɐmok'
+    r = own.phonemize('我借的书已经还了', 'zh')
+    assert r.ipa[r.words.index('还')] == 'xwan˧˥'
 
 
 @needs_models
@@ -390,3 +472,36 @@ def test_marks_that_do_not_apply(g):
     with pytest.warns(MarkWarning, match='table'):
         assert g.phonemize('ci!ao', 'it').words == ['ci!ao']
     assert g.phonemize('Stop! "No".', 'en').words == ['Stop', 'No']
+
+
+def test_german_dictionary_repairs():
+    from training.preprocessing.german import repair
+    for word, was, now in (('seite', 'zˈəiːtə', 'zˈaɪtə'), ('lassen', 'lˈaszən', 'lˈasən'), ('tiefe', 'tˈiːfə', 'tˈiːfə'),
+                           ('stellen', 'ʃtˈɛllən', 'ʃtˈɛlən'), ('mannschaft', 'mˈannstshaft', 'mˈanʃaft'),
+                           ('weitere', 'vˈəiːtɐ̯ə', 'vˈaɪtəɾə'), ('beinhaltet', 'bəʔˈɪnhaltət', 'bəʔˈɪnhaltət'),
+                           ('völlig', 'vˈœllɪç', 'fˈœlɪç'), ('krankheit', 'kɾaŋkˈəiːt', 'kɾaŋkhˈaɪt'),
+                           ('diese', 'dˈiəsə', 'dˈiːsə'), ('steht', 'ʃtˈet', 'ʃtˈeːt'), ('retten', 'ɾkˈɛtən', 'ɾˈɛtən'),
+                           ('kante', 'kˈɑntə', 'kˈɑntə'), ('pulvern', 'pˈʊlvɛɾn', 'pˈʊlvɛɾn')):
+        assert repair(word, was) == now, word
+
+
+@needs_models
+def test_german_readings():
+    import zerzabar
+    g = zerzabar.G2P(heteronyms_warn=False)
+    for word, ipa in (('Polizei', 'poːlitsˈae'), ('zurück', 'tsuːɾˈʏk'), ('Politik', 'poːlitˈiːk'), ('beiden', 'bˈaɪdən'),
+                      ('arbeitet', 'ʔˈaɾbaɪtət'), ('Hintergrund', 'hˈɪntɐɡɾʊnt'), ('jedoch', 'jeːdˈɔx'), ('es', 'ʔɛs')):
+        r = g.phonemize(word, 'de')
+        assert r.ipa == [ipa] and r.source == ['lexicon'], word
+    assert g.phonemize('Der Weg ist weg', 'de').ipa[1::2] == ['veːk', 'vɛk']        # told apart by the capital
+    assert g.variants('Weg', 'de') == g.variants('weg', 'de') == ['vɛk', 'veːk'] and g.ipa('Weg^1', 'de') == 'vɛk'
+
+
+@needs_models
+def test_arabic_readings():
+    """The most frequent words had an arbitrary first reading (من man, هو fahuwa) or a wrong guess of the network."""
+    import zerzabar
+    g = zerzabar.G2P()
+    assert g.phonemize('هو من هذه الدول', 'ar').ipa == ['huwa', 'min', 'haːðihi', 'adduwal']
+    assert g.phonemize('التي كانت إلى حتى', 'ar').ipa == ['allatiː', 'kaːnat', 'ʔilaː', 'ħattaː']
+    assert g.ipa('من^2', 'ar') == 'man'

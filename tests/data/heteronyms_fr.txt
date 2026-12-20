@@ -1,0 +1,173 @@
+# French heteronym sentences: word | sense | sentence, the target in [brackets]. Senses: mappings/heteronyms.tsv.
+# Hand-written for ZerZabar; NOT yet checked by a native reader.
+est | default | Il [est] parti avant midi.
+est | default | La maison [est] très ancienne.
+est | default | Paul [est] là depuis ce matin.
+est | default | Le train en direction de Lyon [est] en retard.
+est | default | Voilà qui [est] bien dit.
+est | default | Tout [est] prêt pour la réunion.
+est | east | La façade [est] du château reçoit le soleil du matin.
+est | east | Ils habitent dans le nord [est] du pays.
+est | east | Prenez la sortie Metz [est] sur l'autoroute.
+est | east | Le quartier [Est] de la ville est en travaux.
+est | east | Le vent souffle plein [est] aujourd'hui.
+est | east | Le village est situé à dix kilomètres [est] de la frontière.
+fils | default | Leur [fils] est parti étudier à Montréal.
+fils | default | Elle a trois [fils] et une fille.
+fils | default | Le père et le [fils] travaillent ensemble.
+fils | default | Mon [fils] aîné vient d'avoir vingt ans.
+fils | thread | Les [fils] électriques pendaient du plafond.
+fils | thread | La couturière a coupé les [fils] qui dépassaient.
+fils | thread | Des [fils] de soie brillaient sur le tissu.
+fils | thread | L'araignée tisse ses [fils] entre les branches.
+fils | thread | Ne touchez pas aux [fils] dénudés de la prise.
+couvent | noun | La jeune femme est entrée au [couvent] à vingt ans.
+couvent | noun | Ce [couvent] du treizième siècle abrite des religieuses.
+couvent | noun | Nous avons visité le [couvent] des dominicains.
+couvent | noun | Les sœurs du [couvent] préparent des confitures.
+couvent | verb | Les poules [couvent] leurs œufs pendant trois semaines.
+couvent | verb | Ces oiseaux [couvent] à tour de rôle.
+couvent | verb | Des braises [couvent] encore sous la cendre.
+couvent | verb | Les tensions qui [couvent] depuis des mois ont éclaté.
+convient | default | Cette date me [convient] parfaitement.
+convient | default | Il [convient] de rappeler les règles de sécurité.
+convient | default | Elle [convient] qu'elle s'est trompée.
+convient | default | Ce modèle ne [convient] pas aux enfants.
+convient | invite | Les mariés vous [convient] à leur réception.
+convient | invite | Les organisateurs [convient] tous les habitants à la fête.
+convient | invite | Ces tableaux nous [convient] au voyage.
+plus | default | Je ne veux [plus] en entendre parler.
+plus | default | C'est la [plus] belle ville du pays.
+plus | default | Il n'y a [plus] de pain à la boulangerie.
+plus | default | Elle est [plus] grande que son frère.
+plus | default | Nous ne sommes [plus] très loin.
+plus | default | Il faut être [plus] prudent sur la route.
+plus | more | Deux [plus] deux font quatre.
+plus | more | J'ai pris un dessert en [plus].
+plus | more | Il travaille beaucoup, mais il dépense encore [plus].
+plus | more | Le loyer coûte mille euros, [plus] les charges.
+plus | more | Si tu en veux [plus], demande à ta mère.
+plus | more | Il y a un [plus] dans cette offre.
+tous | default | [tous] les matins, il court dans le parc.
+tous | default | Elle a lu [tous] ces livres.
+tous | default | [tous] nos magasins seront fermés lundi.
+tous | default | La loi s'applique à [tous] les citoyens.
+tous | pronoun | Ils sont [tous] partis en vacances.
+tous | pronoun | Merci à [tous] et à bientôt.
+tous | pronoun | Nous voulons [tous] la même chose.
+tous | pronoun | [tous] ont voté contre le projet.
+sens | default | Ce mot a plusieurs [sens].
+sens | default | La rue est à [sens] unique.
+sens | default | Elle a un grand [sens] de l'humour.
+sens | default | Cela n'a aucun [sens].
+sens | feel | Je me [sens] un peu fatigué ce soir.
+sens | feel | Tu [sens] cette odeur de brûlé ?
+sens | feel | Je [sens] qu'il va pleuvoir.
+sens | feel | [sens] comme ces fleurs embaument.
+os | default | Le chien ronge un [os] dans le jardin.
+os | default | Il s'est cassé un [os] du poignet.
+os | default | Cet [os] est très fragile.
+os | plural | Le froid me glaçait jusqu'aux [os].
+os | plural | Elle n'a que la peau sur les [os].
+os | plural | Les archéologues ont trouvé des [os] humains.
+as | default | Tu [as] raison sur ce point.
+as | default | Est-ce que tu [as] vu mes clés ?
+as | default | Qu'est-ce que tu [as] fait hier ?
+as | ace | Il a sorti un [as] de sa manche.
+as | ace | Ce pilote est un véritable [as] du volant.
+as | ace | Il me manque un [as] pour gagner la partie.
+vis | default | Je [vis] à Marseille depuis dix ans.
+vis | default | Hier, je [vis] une chose étrange.
+vis | default | Tu [vis] encore chez tes parents ?
+vis | screw | Il manque une [vis] pour monter l'étagère.
+vis | screw | Serrez bien chaque [vis] avec un tournevis.
+vis | screw | La boîte contient des [vis] et des clous.
+lis | default | Je [lis] le journal tous les matins.
+lis | default | Tu [lis] trop vite, je ne comprends rien.
+lis | default | [lis] attentivement la consigne.
+lis | lily | Elle a planté des [lis] blancs devant la fenêtre.
+lis | lily | La fleur de [lis] était le symbole des rois.
+lis | lily | Un bouquet de [lis] parfumait la chambre.
+jet | default | Un [jet] d'eau jaillit au milieu du bassin.
+jet | default | Il a remporté l'épreuve du [jet] de poids.
+jet | default | Le premier [jet] de son roman était très long.
+jet | plane | Le milliardaire voyage en [jet] privé.
+jet | plane | Un [jet] militaire a franchi le mur du son.
+jet | plane | Le [jet] a décollé de Genève à midi.
+cacher | default | Il essaie de [cacher] sa surprise.
+cacher | default | Où vas-tu [cacher] les cadeaux ?
+cacher | default | Je n'ai rien à [cacher].
+cacher | kosher | Ce restaurant sert uniquement de la viande [cacher].
+cacher | kosher | Ils achètent leur vin chez un commerçant [cacher].
+reporter | verb | Le gouvernement veut [reporter] les élections.
+reporter | verb | Nous devons [reporter] la réunion à jeudi.
+reporter | verb | Il a fallu [reporter] le concert à cause de l'orage.
+reporter | noun | Un [reporter] de guerre a témoigné à la télévision.
+reporter | noun | Le [reporter] a interrogé les passants.
+reporter | noun | Elle travaille comme grand [reporter] pour un quotidien.
+supporter | verb | Je ne peux plus [supporter] ce bruit.
+supporter | verb | Le pont doit [supporter] un poids énorme.
+supporter | noun | Un [supporter] du club a envahi le terrain.
+supporter | noun | Ce [supporter] ne rate aucun match de son équipe.
+manager | noun | Le [manager] de l'équipe a annoncé sa démission.
+manager | noun | Elle est devenue [manager] dans une grande banque.
+manager | verb | Il apprend à [manager] une équipe de vingt personnes.
+manager | verb | [manager] à distance demande de la confiance.
+scanner | noun | Le médecin a demandé un [scanner] du cerveau.
+scanner | noun | Les bagages passent au [scanner] de l'aéroport.
+scanner | verb | Pouvez-vous [scanner] ce document et me l'envoyer ?
+scanner | verb | Il suffit de [scanner] le code avec son téléphone.
+président | noun | Le [président] de la République a pris la parole.
+président | noun | Elle a été élue [président] de l'association.
+président | noun | Nous attendons la visite du [président].
+président | verb | Les deux ministres [président] la séance.
+président | verb | Ceux qui [président] ce jury sont sévères.
+résident | noun | Chaque [résident] dispose d'une clé.
+résident | noun | Il est [résident] suisse depuis deux ans.
+résident | verb | Les personnes qui [résident] à l'étranger peuvent voter.
+résident | verb | Ils [résident] dans un quartier calme.
+affluent | noun | La Marne est un [affluent] de la Seine.
+affluent | verb | Les touristes [affluent] chaque été.
+affluent | verb | Les dons [affluent] de tout le pays.
+excellent | noun | Ce gâteau est [excellent].
+excellent | noun | Il a fait un [excellent] travail.
+excellent | verb | Ces artisans [excellent] dans leur métier.
+excellent | verb | Les élèves qui [excellent] en mathématiques sont nombreux.
+content | noun | Il est très [content] de son nouveau vélo.
+content | noun | Je suis [content] pour toi.
+content | verb | Ils [content] leurs aventures au coin du feu.
+content | verb | Les anciens [content] des légendes aux enfants.
+parent | noun | Un [parent] d'élève a écrit au directeur.
+parent | noun | Chaque [parent] doit signer le formulaire.
+parent | verb | Les habitants [parent] leurs maisons de guirlandes.
+parent | verb | Les joueurs [parent] tous les coups.
+violent | noun | Un orage [violent] a frappé la région.
+violent | noun | Il est devenu [violent] après avoir bu.
+violent | verb | Ces entreprises [violent] la loi.
+violent | verb | Les soldats qui [violent] le cessez-le-feu seront jugés.
+évident | noun | C'est [évident] pour tout le monde.
+évident | noun | Le choix n'était pas [évident].
+évident | verb | Les ouvriers [évident] le tronc pour fabriquer une pirogue.
+urgent | noun | J'ai un message [urgent] pour vous.
+urgent | verb | Des bénévoles [urgent] les secours d'intervenir.
+ferment | verb | Les magasins [ferment] à dix-neuf heures.
+ferment | verb | Ils [ferment] la porte à clé.
+ferment | noun | Le [ferment] fait lever la pâte.
+ferment | noun | Cette injustice fut un [ferment] de révolte.
+pressent | verb | Les voyageurs se [pressent] sur le quai.
+pressent | verb | Les vignerons [pressent] le raisin en automne.
+pressent | noun | Il [pressent] un grand malheur.
+pressent | noun | Elle [pressent] que quelque chose ne va pas.
+options | noun | La voiture propose plusieurs [options] payantes.
+options | noun | Quelles sont nos [options] ?
+options | verb | Nous [options] toujours pour le train.
+portions | noun | Les [portions] sont généreuses dans ce restaurant.
+portions | verb | Nous [portions] des manteaux épais cet hiver-là.
+relations | noun | Les [relations] entre les deux pays se sont améliorées.
+relations | verb | Nous [relations] les faits dans notre journal.
+objections | noun | Il n'a soulevé aucune de ces [objections].
+objections | verb | Nous [objections] que le délai était trop court.
+inventions | noun | Ces [inventions] ont changé le monde.
+inventions | verb | Enfants, nous [inventions] des histoires.
+inspections | noun | Les [inspections] sanitaires sont fréquentes.
+inspections | verb | Chaque soir, nous [inspections] les chambres.

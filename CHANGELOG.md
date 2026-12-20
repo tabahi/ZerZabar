@@ -2,23 +2,86 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
-## 0.1.3 (planned): heteronyms beyond English
+## 0.1.3: heteronyms beyond English
 
-Nothing here is built yet.
+Heteronyms in French, Urdu, Mandarin and Russian, and corrected dictionary readings in those languages, German and Arabic.
+The corrected readings are in the model files (Hub tag `v0.1.3`); the networks of German and Arabic are unchanged.
+
+### French
+
+- **Added:** a French heteronym table (*est*, *fils*, *couvent*, *os*, the `-ent` and `-tions` verbs), with
+  `heteronyms_auto` for French. *plus* keeps its usual reading: the model misread it in news text.
+- **Fixed:** common words that were read with the dictionary's first reading, whatever it was: *il est* was `ɛst`,
+  *le président* `pʁezid`, *excellent* `ɛksel`, *options* `ɔptjɔ̃`; and by `sources/own_readings.tsv`, *un* (was `yn`),
+  *porter* (was `pɔʁtɛʁ`), *dos*, *fasse*, *fassent*, *bal*, *toc*, *bof*, *transit*.
+- **Added:** `tests/data/heteronyms_fr.txt`, 171 hand-written sentences (not yet checked by a native reader), and
+  `python scripts/eval_heteronyms.py --lang fr`. First dictionary variant 48%, default readings 51%, with the model 88%.
+- **Fixed:** *intentions*, *éditions*, *exceptions*, *mentions*, *collections*, *transitions*, *attentions*, *connections*
+  (were read as the verb, `-tjɔ̃`), *messieurs*, *fier*; and what the model is told about *pressent*.
+
+### Urdu
+
+- **Added:** an Urdu table of 23 words (کیا، ہوا، رہا، دور، ملک، قسم، چین، بن، بنا ...), with `heteronyms_auto` for Urdu.
+  کیا and سر keep their usual reading: the model misread them.
+- **Fixed:** frequent words with a wrong reading: کا (was `ˈaː`), کو (was `ˈoː`), قسم (was "oath"), چین, پیر, تیر, پھر,
+  ممالک, عمران, سید, محکمہ, چیئرمین, یونیورسٹی and others. اس and ان have a second reading: `اس^2` is `ʊs`.
+- **Changed:** `tests/data/heteronyms_ur.txt` rewritten: 162 hand-written sentences (not yet checked by a reader of Urdu).
+  Default readings 50%, with the model 91%.
+- **Not possible:** میں "in" and "I" read the same; the phoneme set of this script group has no `ɛ̃`.
+
+### Mandarin
+
+- **Fixed:** about 700 frequent characters, simplified and traditional, that were read with an arbitrary first reading: 区 (was
+  `oʊ˥˥`), 体 (`bən˥˩`), 万 (`mɔ˥˩`), 队 (`sweɪ˥˩`), 北, 风, 县, 百. On single characters in unseen news and web text, agreement with
+  pypinyin went from 92.4% to 98.4% (`zh`) and from 90.3% to 99.1% (`zh-Hant`), five characters it misreads or that change by tone rules left out.
+- **Fixed:** words with a Taiwan or wrong reading first in `zh` (研究, 质量, 信息, 期间, 星期), and 中的, 利用, 那些.
+- **Added:** 127 words the dictionary lacked, so they are no longer read character by character: 重庆, 成都, 长江, 反应, 部长, 度假, 各地.
+- **Added:** a table of 21 characters (长, 为, 得, 地, 行, 还, 重, 都 ...; 19 in traditional), with `heteronyms_auto` for `zh` and
+  `zh-Hant`. 乐 and 藏 keep their usual reading: the model misread them in news text.
+- **Added:** `tests/data/heteronyms_zh.txt` (135 hand-written sentences) and `heteronyms_zh-Hant.txt` (70), not yet checked by a
+  native reader. Default readings 53%, with the model 93% and 96%.
+- **Not done:** tone changes of 不 and 一; rare characters; a better word splitter (发展 is still two characters).
+
+### Russian
+
+- **Fixed:** ё printed as е, as nearly all texts do. *еще*, *ее*, *идет*, *самолет* were not in the dictionary, which spells
+  *ещё*, and the network read them without ё (`jeɕːe`, `je`). 13,721 such spellings now have the reading of the ё word.
+  A spelling that is also a word of its own (*все*, *небо*) keeps its reading.
+- **Fixed:** about 340 frequent words with a wrong or rare first reading (*все* was `fsʲɵ`, *уже* `uʐɨ`, *после*, *когда*, *города*,
+  *только*), and about 100 the dictionary lacked and the network stressed wrongly (*которых*, *самые*, *разных*, *первая*), with
+  some abbreviations (*РФ*, *ВСУ*, *МЧС*). About 7% of the words in news text changed their reading.
+- **Added:** a table of 102 words with `heteronyms_auto` for Russian: *замок*, *стоит*, *все* (all, everything), *среду*, and
+  nouns whose genitive singular is spelled like the plural (*страны* `strɐnɨ`, `stranɨ`). *войны*, *воды*, *слова*, *земли*, *села*,
+  *начала* and *часа* keep their usual reading: the model misread them in news text.
+- **Added:** `tests/data/heteronyms_ru.txt`, 367 hand-written sentences (not yet checked by a native reader). Default
+  readings 50%, with the model 87%. On 200 news sentences with a frequent table word, read by eye: 80% and 88%, before the
+  seven words above were left out.
+
+### German
+
+- **Fixed:** faults the German dictionary had in every word of a kind, in about 112,000 of its 278,000 words: *ei* read as two
+  vowels (*Seite* `zˈəiːtə`, *beiden* `bəʔˈiːdən`), doubled consonants (*stellen* `ʃtˈɛllən`), *Mannschaft* `mˈannstshaft`, *weitere*
+  `vˈəiːtɐ̯ə`, *diese* `dˈiəsə`, *steht* with a short vowel, *-stadt* and *-stelle* without `ʃ`. The rules are in `training/preprocessing/german.py`.
+- **Fixed:** about 2,300 frequent words, most of them for their stress: *es* (was the letter name), *wo*, *viele*, *Polizei* (was `pˈoːlitsae`), *zurück*, *Politik*, *Problem*, *arbeitet*,
+  *Projekt*. In news text the stressed syllable agrees with eSpeak NG's in 97% of the words of two or more syllables (was
+  84%), and the sounds with Wiktionary's in 98.5% (was 94.1%).
+- **Added:** *Weg* (way, `veːk`) and *weg* (away, `vɛk`) are told apart by the capital letter. German has no heteronym table.
+
+### Arabic
+
+- **Fixed:** about 700 of the most frequent words, 18% of the words in news text: من (was `man`), إلى (`ʔilan`), هو (`fahuwa`), التي, هذه,
+  كانت, حتى, يكون. Not yet checked by a reader of Arabic. من has a second reading: `من^2` is `man`.
+- **Not done:** vowels that only the sentence decides, case endings; ض is still read as `d`.
+
+### Not in this release
 
 - **Japanese.** The segmenter already gives UniDic's contextual reading of each word, so the work is to check how it handles
   kanji with several readings (生, 行, 人, 日, 方) and to report that reading instead of a context-free dictionary entry.
-- **Mandarin and Cantonese polyphones** (行, 长, 得, 了, 还, 重). To be tried with the language model first; a sense-labeled
-  polyphone set (CPP, g2pM) would need its license checked. Mandarin also needs a better word splitter first: 北京 is read character by
-  character today.
-- **Arabic, Persian, Hebrew, Urdu, Pashto** (unvocalized text). The reading depends on a vowel the spelling omits; this is
+- **Cantonese** characters with several readings: not looked at.
+- **Persian, Hebrew, Pashto** (unvocalized text). The reading depends on a vowel the spelling omits; this is
   diacritization, not the heteronym table, and may stay out of scope.
-- **Other languages with real heteronyms:** Spanish (stress: *para*, *sabia*), French (*les fils*, *couvent*, *est*), German
-  (*modern*, *Montage*, *umfahren*), Dutch, Portuguese (open or closed vowel: *almoço*), Russian (stress: *замок*,
-  *мука*; the dictionary has no stress marks), Korean, Thai, Hindi. Each starts by counting how many words in its
-  dictionary have more than one reading, to see whether it is worth a table.
-- **Shared plumbing:** table rows, sense descriptions and a checked test set per language; a language is added to
-  `heteronyms_auto` once the language model scores well on it.
+- **Others:** Dutch, Italian, Portuguese (open or closed vowel: *almoço*),
+  Korean, Thai, Hindi. Spanish has only 3 dictionary words with more than one reading.
 
 ## 0.1.2: English heteronyms
 

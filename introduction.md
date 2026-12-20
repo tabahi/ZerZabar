@@ -26,19 +26,49 @@
 | `model` | the neural network |
 | `number` | digits read out in words, then each word as above: 1984, 3,5, 21st |
 | `marker`, `inline` | your `word^N` or `[[ipa]]` in the text (`!`, `~` and `=N`, below, leave the source as it was) |
-| `context` | a reading chosen by the neighbouring words: a one-letter Slavic preposition voiced or devoiced by the next word (Russian *к дому* `ɡ`, *в школе* `f`), or an English heteronym read by the language model (below) |
+| `context` | a reading chosen by the neighbouring words: a one-letter Slavic preposition voiced or devoiced by the next word (Russian *к дому* `ɡ`, *в школе* `f`), or a heteronym read by the language model (below) |
 
-A *heteronym* (English *record*, *live*, *object*, *use*, *read*, *lead*; 116 word forms, plurals included) gets its
-usual reading: the noun, or the verb for words used mostly as verbs (*refuse*, *produce*, *learned*). It follows
-`rules=True`, and a pin wins. Only English has a table so far.
+### Heteronyms
+
+A *heteronym* is spelled one way and said differently by meaning: English *record*, *live*, *use*, *read*. The words of
+the heteronym table get their usual reading: in English the noun, or the verb for words used mostly as verbs (*refuse*,
+*produce*, *learned*). The table follows `rules=True`, and a pin wins.
+
+| language | words | examples | default | with the language model |
+|---|---|---|---|---|
+| English | 116 | *record*, *live*, *object*, *read*, *lead*; plurals included | 52% | 99% |
+| French | 68 | *est*, *fils*, *couvent*, *os*; verbs like *ils président*, *nous portions* | 51% | 88% |
+| Urdu | 23 | دور (`dˈɔːr` era, `dˈuːr` far), قسم (type, oath), چین (China, peace) | 50% | 91% |
+| Mandarin | 21 | 长 (`ʈʂʰɑŋ˧˥` long, `d͡ʐɑŋ˨˩˦` elder, grow), 还 (still, return), 行 (go, trade) | 53% | 93% |
+| Mandarin, traditional | 19 | the same characters in `zh-Hant` | 53% | 96% |
+| Russian | 102 | *замок* (`zamək` castle, `zɐmok` lock), *стоит*, *все*; *страны* (of the country, countries) | 50% | 87% |
+
+The last two columns are the heteronyms read right in hand-written test sentences (`tests/data/heteronyms_*.txt`), which
+use the rarer readings much more than ordinary text does: on 200 Russian news sentences the default was right in 80%. The
+sentences in languages other than English have not been checked by a native reader.
+
+- **French:** an elided form (*l'est*) is one word and is not in the table.
+- **Urdu:** اس and ان are not in the table, but `اس^2` gives `ʊs`. میں has one reading: the phoneme set cannot tell "in"
+  from "I".
+- **Mandarin:** the table matters only for a character the splitter leaves on its own: 银行 is a dictionary word.
+- **Russian:** stress is not marked, but the reduced vowels show it. A word with ё is also found when it is spelled with
+  е (*еще*, *идет*).
+- **German** has no table. *Weg* (`veːk`, way) and *weg* (`vɛk`, away) are told apart by the capital letter.
+- **Other languages** have no table yet.
 
 With `G2P(heteronyms_auto=True)` a language model reads the sentence and picks, and the source is `context` when its
 pick is not the dictionary's first. It needs `llama-cpp-python` (see the README for the install) and downloads a 3.5 GB
 model at the first heteronym. It is asked only about words with other words around them, so not in `ipa` with one word.
-It can be wrong. `G2P(heteronyms_model='file.gguf')` uses your own copy of the model. It runs on the [device](#device)
-of `G2P`, if your `llama-cpp-python` was built for that GPU, else on the CPU.
+`G2P(heteronyms_model='file.gguf')` uses your own copy of the model. It runs on the [device](#device) of `G2P`, if your
+`llama-cpp-python` was built for that GPU, else on the CPU.
 
-You can also choose yourself. `word^N` picks the Nth reading of `g.variants(word, lang)`, counting from 1, so a word
+The model can be wrong. Words it misread often keep their usual reading even then: French *plus* (`ply`; `plus^2` gives
+`plys`), Urdu کیا (`kɪjˈaː`, "did"; `کیا^2` for "what") and سر, Mandarin 乐 and 藏, and Russian *войны*, *воды*, *слова*,
+*земли*, *села*, *начала* and *часа*.
+
+### Choosing a reading
+
+`word^N` picks the Nth reading of `g.variants(word, lang)`, counting from 1, so a word
 with three readings takes `^1`, `^2` or `^3`. It works for any word with several readings, not only the heteronyms:
 
 ```python
@@ -119,7 +149,9 @@ Words that no rule or dictionary knows are read by a small character-level Trans
 ## The dictionary
 
 Every model file carries the pronunciation dictionary of its languages as a lookup table, so there is nothing else to
-download. Data that is used for training only, or that cannot be redistributed, is left out of the table. Sources and
+download. Where a source gets common words wrong, the table has corrected readings: hand-written ones
+(`sources/own_readings.tsv`) in Arabic, French, German, Mandarin, Russian, Urdu and others, and repair rules for German.
+Data that is used for training only, or that cannot be redistributed, is left out of the table. Sources and
 licenses are in [NOTICE.md](NOTICE.md).
 
 ## Routing
@@ -187,7 +219,7 @@ back to exactly its layers.
 import zerzabar
 
 g = zerzabar.G2P()                        # models from the Hugging Face Hub, latest
-g = zerzabar.G2P(revision='v0.1.0')       # a tagged revision of the Hub repo
+g = zerzabar.G2P(revision='v0.1.3')       # a tagged revision of the Hub repo
 g = zerzabar.G2P(models_dir='/data/zz')   # a local copy (offline); or set $ZERZABAR_MODELS
 g = zerzabar.G2P(device='cuda:1')         # see Device above; default 'auto'
 

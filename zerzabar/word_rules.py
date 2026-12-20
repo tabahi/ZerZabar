@@ -77,6 +77,16 @@ def clitic(lang, word, phonemes, next_phonemes):
     return new if new != phonemes[0] else None
 
 
+# German words read by their capital letter: lang -> word -> the reading (from 0) of the capitalized noun
+CAPITALIZED = {'de': {'weg': 1}}                # Weg veːk "way", weg vɛk "away"
+
+
+def capitalized(lang, word, variants):
+    """The reading of `word` by its first letter, from the lexicon's `variants`."""
+    n = CAPITALIZED.get(lang, {}).get(word.lower(), 0) if word[:1].isupper() else 0
+    return variants[n] if n < len(variants) else variants[0]
+
+
 ACRONYM = re.compile(r"^([A-Z]{2,})(s|'s)?$")
 
 

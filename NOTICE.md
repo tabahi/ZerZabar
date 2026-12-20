@@ -81,7 +81,7 @@ The English heteronym table (`zerzabar/mappings/heteronyms.tsv`, built by `scrip
 list and its noun, verb and past-participle readings from eSpeak NG's English rules (`dictsource/en_list`,
 GPL-3.0-or-later, [eSpeak NG](https://github.com/espeak-ng/espeak-ng), copyright its contributors), and the cue words in
 `zerzabar/heteronyms.py` follow its `$verbf`, `$nounf` and `$pastf` word classes. They are distributed under the GPL-3.0-or-later
-of this package.
+of this package. The French, Urdu, Mandarin and Russian rows of the table are written for ZerZabar.
 
 Persian training data includes words from [KaamelDict](https://huggingface.co/datasets/MahtaFetrat/KaamelDict)
 (Fetrat Qharabagh et al. 2024), released under the GNU General Public License (version not stated on its card). Only

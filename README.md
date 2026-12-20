@@ -1,6 +1,6 @@
 # ZerZabar (G2P)
 
-**Text to phonemes, in 253 languages.**  It's a _hybrid_ (dictionary + neural) G2P phonemizer.
+**Text to phonemes, in 253 languages.** It's a _hybrid_ (dictionary + neural) G2P phonemizer.
 
 ```python
 import zerzabar
@@ -14,7 +14,7 @@ g.phonemize('xin chào', 'vi').ipa                # ['sin˧˧', 'caw˧˨']
 
 ## Why ZerZabar
 
-The existing tools, mainly espeak-ng, are good at English due to rules and dictionaries that were created after years of work by their contributors, but still struggle with new english words, slangs, or uncommon languages. ZerZabar combines dictionary with a neural model, so that new words and slangs, or mixed-language words can be predicted, while known words are looked up in reliable ditionaries.
+The existing tools, mainly espeak-ng, are good at English thanks to rules and dictionaries built over years of work by their contributors, but still struggle with new English words, slang, and less common languages. ZerZabar combines dictionaries with a neural model: known words are looked up, and new words, slang and mixed-language words are predicted.
 
 - **Dictionary first.** Known words are read from real pronunciation dictionaries. A neural model reads the rest:
   names, rare words, new words.
@@ -25,6 +25,8 @@ The existing tools, mainly espeak-ng, are good at English due to rules and dicti
   forced alignment.
 - **One phoneme set for all languages.** Every phoneme maps to a shared inventory of 270 tokens, the one used by the
   [Bournemouth Forced Aligner](https://github.com/speech-industry/bournemouth-forced-aligner).
+- **Heteronyms.** *I read* or *I have read*: a language model can choose from the sentence, in English, French, Urdu,
+  Mandarin and Russian.
 - **You have the last word.** Pin the pronunciation of any word, and it is used before anything else.
 
 ## Languages
@@ -48,10 +50,10 @@ Any other language gets an approximate reading, flagged as such. See
 **1. Install**
 
 ```sh
-pip install ZerZabar[all]
+pip install "ZerZabar[all]"
 ```
 
-`[all]` includes model download and the word segmenters. `pip install ZerZabar[hub]` is enough for languages written
+`[all]` includes model download and the word segmenters. `pip install "ZerZabar[hub]"` is enough for languages written
 with spaces.
 
 **2. Phonemize**
@@ -108,12 +110,13 @@ To give the sounds yourself, write them in `[[ ]]`: `g.ipa('[[ˈɡɪf]]', 'en')`
 ## Heteronyms
 
 Some words are spelled alike and said differently by meaning: *read*, *record*, *lead*. By default they get their usual
-reading, and a warning says which others there are.
+reading, and a warning says which others there are. German *Weg* (way) and *weg* (away) are told apart by the capital
+letter.
 
-**Automatic (English).** A language model can choose from the sentence instead:
+**Automatic (English, French, Urdu, Mandarin and Russian).** A language model can choose from the sentence instead:
 
 ```sh
-pip install ZerZabar[all]
+pip install "ZerZabar[all]"
 pip install llama-cpp-python huggingface_hub --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 ```
 
@@ -121,11 +124,14 @@ pip install llama-cpp-python huggingface_hub --extra-index-url https://abetlen.g
 g = zerzabar.G2P(heteronyms_auto=True)
 g.phonemize('We stayed inside and read books all afternoon.', 'en').ipa[4]    # 'ɹˈɛd'
 g.phonemize('I like to read books.', 'en').ipa[3]                             # 'ɹˈid'
+g.phonemize('Les poules couvent leurs œufs.', 'fr').ipa[2]                  # 'kuv', not the convent
 ```
 
 The first use downloads [the model](https://huggingface.co/Tabahi/Qwen3.5-4B-Q6_K-quantized) (Qwen3.5-4B, 3.5 GB). It
 needs about 5 GB of memory and takes a few seconds per heteronym on a CPU, much less on a GPU, so it is off by default.
-It can be wrong, and `^N` always wins.
+It can be wrong, and `^N` always wins. See
+[Introduction](https://github.com/tabahi/zerzabar/blob/main/introduction.md#heteronyms) for the words covered and the
+scores per language.
 
 The second install line gets a ready-built CPU package. For an NVIDIA GPU, use the index that matches your CUDA version
 instead (`cu124`, `cu132`, ...):
