@@ -267,7 +267,7 @@ def test_heteronyms():
     """Off by default: the usual reading. Auto: the model is asked about the word in its sentence."""
     import zerzabar
     off = zerzabar.G2P(heteronyms_warn=False)
-    assert off.phonemize('to record', 'en').ipa[1] == 'ɹˈɛkɝd' and off._language_model is None
+    assert off.phonemize('he has read', 'en').ipa[2] == 'ɹˈid' and off._language_model is None
     own = zerzabar.G2P(heteronyms_auto=True)
     own._language_model = model = _Asked()
     r = own.phonemize('He has read it', 'en').check()
@@ -278,6 +278,39 @@ def test_heteronyms():
     assert own.phonemize('to read', 'en', rules=False).ipa[1] == off.ipa('read', 'en', rules=False)
     own.pin('en', 'read', 'ɹˈid')
     assert own.phonemize('he has read', 'en').ipa[2] == 'ɹˈid' and len(model.questions) == 1    # a pin wins
+
+
+@pytest.mark.parametrize('text, word, sense', [
+    ('This subject is hard', 'subject', 'noun'), ('They subject him to tests', 'subject', 'verb'),
+    ('I suspect the butler', 'suspect', 'verb'), ('The suspect ran', 'suspect', 'noun'),
+    ('We record the show', 'record', 'verb'), ('He broke the first record', 'record', 'noun'),
+    ('We will present the plan', 'present', 'verb'), ('At present it works', 'present', 'noun'),
+    ('It took two separate trips', 'separate', None), ('You must separate them', 'separate', 'verb'),
+    ('She objects to it', 'objects', 'verb'), ('The objects fell', 'objects', 'noun'),
+    ('They say that progress is slow', 'progress', 'noun'), ('We progress slowly', 'progress', 'verb'),
+])
+def test_noun_or_verb_by_the_neighbours(g, text, word, sense):
+    """record, subject, estimate ...: by the words around when they settle it, else the default reading, left open."""
+    r = g.phonemize(text, 'en', heteronyms_warn=False)
+    i = r.words.index(word)
+    assert r.ipa[i] == g.heteronyms.table['en'][word][sense or 'noun']
+    assert [h['by'] for h in r.heteronyms if h['word_num'] == i] == ['context' if sense else 'default']
+
+
+@pytest.mark.parametrize('text, word, ipa', [
+    ('We use those forms', 'use', 'jˈuz'), ('You can use my phone', 'use', 'jˈuz'), ('the use of force', 'use', 'jˈus'),
+    ('They make use of it', 'use', 'jˈus'), ('She uses a pen name', 'uses', 'jˈuzəz'), ('It has many uses', 'uses', 'jˈusəz'),
+    ("They saw the farmer's house", 'house', 'hˈaʊs'), ('The hall can house two hundred guests', 'house', 'hˈaʊz'),
+    ('The building houses a small library', 'houses', 'hˈaʊzɪz'), ('They built more houses', 'houses', 'hˈaʊsɪz'),
+    ('Please close the door', 'close', 'kɫˈoʊz'), ('They live close to the school', 'close', 'kɫˈoʊs'),
+    ('Excuse me', 'Excuse', 'ɪkskjˈuz'), ('He has no excuse', 'excuse', 'ɪkskjˈus'), ('I am tired of your excuses', 'excuses', 'ɪkskjˈusɪz'),
+])
+def test_s_or_z_by_the_neighbours(g, text, word, ipa):
+    """use, house, close ...: s as a noun, z as a verb, read from the words around without a model (voicing.py)."""
+    r = g.phonemize(text, 'en', heteronyms_warn=False)
+    i = r.words.index(word)
+    assert r.ipa[i] == ipa
+    assert [h['by'] for h in r.heteronyms if h['word_num'] == i] == ['context']
 
 
 @needs_models
@@ -395,11 +428,11 @@ def test_heteronym_warnings():
     import warnings
     import zerzabar
     own = zerzabar.G2P()
-    with pytest.warns(zerzabar.HeteronymWarning, match=r'record\^2'):
-        assert own.phonemize('to record', 'en').ipa[1] == 'ɹˈɛkɝd'
+    with pytest.warns(zerzabar.HeteronymWarning, match=r'read\^2'):
+        assert own.phonemize('to read', 'en').ipa[1] == 'ɹˈid'
     with warnings.catch_warnings():
         warnings.simplefilter('error')
-        own.phonemize('to record', 'en')                           # once per word
+        own.phonemize('to read', 'en')                             # once per word
         own.phonemize('to object^1', 'en')
         own.ipa('use', 'en', heteronyms_auto=True)                # a word on its own needs no model
         own.phonemize('the live show', 'en', heteronyms_warn=False)

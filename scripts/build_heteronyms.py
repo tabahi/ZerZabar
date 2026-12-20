@@ -38,10 +38,10 @@ content contest contract contrast convert convict coordinate defect degenerate d
 escort estimate exploit extract graduate implant incense increase live moderate object present produce progress project
 protest read rebel recall record refund refuse separate subordinate suspect torment transport update upgrade use wind
 wound learned excuse advocate delegate duplicate insult import reject subject discount decrease impact combine
-lives uses house'''.split()
+lives uses house excuses misuse misuses reuse'''.split()
 
 # Words (and plural forms) read as the verb when no cue is found: the verb is the common reading.
-VERB_DEFAULT = {'refuse', 'produce', 'convert', 'reject', 'combine', 'learned'}
+VERB_DEFAULT = {'refuse', 'produce', 'convert', 'reject', 'combine', 'learned', 'live'}
 
 # Words with a past-participle sense, and the senses of those words that are not eSpeak's.
 PAST_WORDS = {'read', 'wound', 'dove', 'learned', 'content'}
@@ -62,6 +62,10 @@ EXTRA = {
     ('decrease', 'noun'): 'dˈikɹˌis', ('decrease', 'verb'): 'dɪkɹˈis',
     ('impact', 'noun'): 'ˈɪmpækt', ('impact', 'verb'): 'ˌɪmpˈækt',
     ('combine', 'noun'): 'kˈɑmbaɪn', ('combine', 'verb'): 'kəmbˈaɪn',
+    ('excuses', 'noun'): 'ɪkskjˈusɪz', ('excuses', 'verb'): 'ɪkskjˈuzɪz',
+    ('misuse', 'noun'): 'mɪsjˈus', ('misuse', 'verb'): 'mɪsjˈuz',
+    ('misuses', 'noun'): 'mɪsjˈusɪz', ('misuses', 'verb'): 'mɪsjˈuzɪz',
+    ('reuse', 'noun'): 'ɹijˈus', ('reuse', 'verb'): 'ɹijˈuz',
     ('lives', 'noun'): 'ɫˈaɪvz', ('lives', 'verb'): 'ɫˈɪvz',
     ('uses', 'noun'): 'jˈusəz', ('uses', 'verb'): 'jˈuzəz',
     ('house', 'noun'): 'hˈaʊs', ('house', 'verb'): 'hˈaʊz',
@@ -77,7 +81,7 @@ FIX = {
 # Words whose readings differ by meaning, which no cue can tell: (word, default reading, (name, other reading)).
 # Read as the default unless the user picks another (word^2); listing them makes them known heteronyms (warnings).
 MEANING = [('lead', 'ɫˈid', ('metal', 'ɫˈɛd')), ('bass', 'bˈeɪs', ('fish', 'bˈæs')), ('tear', 'tˈɛɹ', ('cry', 'tˈɪɹ')),
-           ('tears', 'tˈɛɹz', ('cry', 'tˈɪɹz')), ('minute', 'mˈɪnət', ('tiny', 'maɪnˈut')),
+           ('tears', 'tˈɪɹz', ('rip', 'tˈɛɹz')), ('minute', 'mˈɪnət', ('tiny', 'maɪnˈut')),
            ('polish', 'pˈɑɫɪʃ', ('nation', 'pˈoʊɫɪʃ')), ('sow', 'sˈoʊ', ('pig', 'sˈaʊ')), ('bow', 'bˈoʊ', ('bend', 'bˈaʊ'))]
 
 # French: word -> (default sense, {sense: reading}). What each sense means: WORD_SENSES['fr'] in heteronyms.py.

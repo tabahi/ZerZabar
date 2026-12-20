@@ -26,17 +26,17 @@
 | `model` | the neural network |
 | `number` | digits read out in words, then each word as above: 1984, 3,5, 21st |
 | `marker`, `inline` | your `word^N` or `[[ipa]]` in the text (`!`, `~` and `=N`, below, leave the source as it was) |
-| `context` | a reading chosen by the neighbouring words: a one-letter Slavic preposition voiced or devoiced by the next word (Russian *к дому* `ɡ`, *в школе* `f`), or a heteronym read by the language model (below) |
+| `context` | a reading chosen by the neighbouring words: a one-letter Slavic preposition voiced or devoiced by the next word (Russian *к дому* `ɡ`, *в школе* `f`), or a heteronym read by its neighbours or by the language model (below) |
 
 ### Heteronyms
 
 A *heteronym* is spelled one way and said differently by meaning: English *record*, *live*, *use*, *read*. The words of
 the heteronym table get their usual reading: in English the noun, or the verb for words used mostly as verbs (*refuse*,
-*produce*, *learned*). The table follows `rules=True`, and a pin wins.
+*produce*, *live*). The table follows `rules=True`, and a pin wins.
 
 | language | words | examples | default | with the language model |
 |---|---|---|---|---|
-| English | 116 | *record*, *live*, *object*, *read*, *lead*; plurals included | 52% | 99% |
+| English | 120 | *record*, *live*, *object*, *read*, *lead*; plurals included | 82% | 99% |
 | French | 68 | *est*, *fils*, *couvent*, *os*; verbs like *ils président*, *nous portions* | 51% | 88% |
 | Urdu | 23 | دور (`dˈɔːr` era, `dˈuːr` far), قسم (type, oath), چین (China, peace) | 50% | 91% |
 | Mandarin | 21 | 长 (`ʈʂʰɑŋ˧˥` long, `d͡ʐɑŋ˨˩˦` elder, grow), 还 (still, return), 行 (go, trade) | 53% | 93% |
@@ -47,6 +47,15 @@ The last two columns are the heteronyms read right in hand-written test sentence
 use the rarer readings much more than ordinary text does: on 200 Russian news sentences the default was right in 80%. The
 sentences in languages other than English have not been checked by a native reader.
 
+- **English s / z:** *use*, *house*, *close*, *excuse*, *abuse*, *misuse*, *reuse* (and *uses*, *houses*, *excuses* ...) end in s
+  as a noun or adjective and in z as a verb. The words around them decide, always and without the language model: *we use*
+  `jˈuz`, *the use of* `jˈus`. On 497 book and news sentences read by hand (*misuse*, *reuse* and *excuses* not among them) this was
+  right in 97%, the language model in 85%, the noun reading alone in 73%. Their source and `by` are `context`.
+- **English nouns and verbs** that differ in stress or a vowel (*record*, *subject*, *suspect*, *project*, *estimate*, *separate*; 91
+  forms) are read by the words around them too when `heteronyms_auto` is off: *we record* `ɹɪkˈɔɹd`, *the record* `ɹˈɛkɝd`. Where those
+  words do not settle it (about a quarter of the time), the word keeps its default reading and `by` is `default`. On 1,039 book and
+  news sentences: 98% right where the rule answered, 93% over all; the default alone 74%, the language model 97%. *read*, *live*, *lead*,
+  *wind* and words like them are not covered.
 - **French:** an elided form (*l'est*) is one word and is not in the table.
 - **Urdu:** اس and ان are not in the table, but `اس^2` gives `ʊs`. میں has one reading: the phoneme set cannot tell "in"
   from "I".

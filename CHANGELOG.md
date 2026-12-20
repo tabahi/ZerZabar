@@ -2,6 +2,20 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
+## 0.1.4: English nouns and verbs
+
+Code and table only: the model files are those of 0.1.3.
+
+- **Fixed:** English *use*, *house*, *close*, *excuse*, *abuse* and their plurals are read with s (noun) or z (verb) by the words
+  around them (`zerzabar/voicing.py`), with or without `heteronyms_auto`. Before, *we use* was read `jˈus`. Right in 97% of 497
+  book and news sentences checked by hand; the default reading 73%, the language model 85%. `by` in `Result.heteronyms` is `context`.
+- **Fixed:** 91 English noun / verb forms that differ in stress or a vowel (*record*, *subject*, *suspect*, *project*, *estimate*, *separate*)
+  are read by the words around them when those settle it; *to record* was read as the noun. Else the default, as before. On 1,039 book
+  and news sentences: 93% right, the default alone 74%. With `heteronyms_auto` the language model (97%) still decides these.
+- **Changed:** the default reading of *live* is now the verb `ɫˈɪv`, of *tears* the ones cried `tˈɪɹz`: in recordings of books these
+  are about nine in ten. `live^1` / `live^2` and `tears^1` / `tears^2` have therefore swapped meaning.
+- **Added:** *excuses*, *misuse*, *misuses* and *reuse* to the English table. *excuses* was always read with z.
+
 ## 0.1.3: heteronyms beyond English
 
 Heteronyms in French, Urdu, Mandarin and Russian, and corrected dictionary readings in those languages, German and Arabic.

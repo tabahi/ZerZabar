@@ -72,6 +72,7 @@ en	increase	noun	ˈɪnkɹˌis
 en	increase	verb	ˌɪnkɹˈis
 en	live	noun	ɫˈaɪv
 en	live	verb	ɫˈɪv
+en	live	default	ɫˈɪv
 en	moderate	noun	mˈɑdɝət
 en	moderate	verb	mˈɑdɝˌeɪt
 en	object	noun	ˈɑbdʒɛkt
@@ -158,6 +159,14 @@ en	uses	noun	jˈusəz
 en	uses	verb	jˈuzəz
 en	house	noun	hˈaʊs
 en	house	verb	hˈaʊz
+en	excuses	noun	ɪkskjˈusɪz
+en	excuses	verb	ɪkskjˈuzɪz
+en	misuse	noun	mɪsjˈus
+en	misuse	verb	mɪsjˈuz
+en	misuses	noun	mɪsjˈusɪz
+en	misuses	verb	mɪsjˈuzɪz
+en	reuse	noun	ɹijˈus
+en	reuse	verb	ɹijˈuz
 en	abuses	noun	əbjˈusɪz
 en	abuses	verb	əbjˈuzɪz
 en	attributes	noun	ˈætɹəbjˌuts
@@ -232,8 +241,8 @@ en	bass	default	bˈeɪs
 en	bass	fish	bˈæs
 en	tear	default	tˈɛɹ
 en	tear	cry	tˈɪɹ
-en	tears	default	tˈɛɹz
-en	tears	cry	tˈɪɹz
+en	tears	default	tˈɪɹz
+en	tears	rip	tˈɛɹz
 en	minute	default	mˈɪnət
 en	minute	tiny	maɪnˈut
 en	polish	default	pˈɑɫɪʃ

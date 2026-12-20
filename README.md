@@ -111,7 +111,9 @@ To give the sounds yourself, write them in `[[ ]]`: `g.ipa('[[ˈɡɪf]]', 'en')`
 
 Some words are spelled alike and said differently by meaning: *read*, *record*, *lead*. By default they get their usual
 reading, and a warning says which others there are. German *Weg* (way) and *weg* (away) are told apart by the capital
-letter.
+letter, and English words that end in s as a noun and z as a verb (*the use*, *we use*; *house*, *close*, *excuse*, *abuse*)
+by the words around them. Nouns and verbs like *record*, *subject* and *estimate* are read by the words around them where those
+settle it.
 
 **Automatic (English, French, Urdu, Mandarin and Russian).** A language model can choose from the sentence instead:
 

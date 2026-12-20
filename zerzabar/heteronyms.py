@@ -3,7 +3,9 @@
 The dictionary lists every reading of such a word, in no useful order. The table `mappings/heteronyms.tsv` (lang,
 word, sense, ipa), built by scripts/build_heteronyms.py from eSpeak NG's English rules (GPL-3.0-or-later; see
 NOTICE.md) and hand-written French, Urdu, Mandarin and Russian lists, says which words these are, and which reading is the usual one. That default is what a heteronym gets:
-you pick another with word^2 in the text.
+you pick another with word^2 in the text. English words that differ in a final s / z (use, house, close, excuse, abuse)
+are read by the words next to them, always, without a model (voicing.py). So are the noun / verb pairs (record, subject,
+estimate) when heteronyms_auto is off and those words settle it; else they get the default.
 
 With heteronyms_auto=True a language model picks the reading from the sentence instead (LM_LANGS). The
 model (Qwen3.5-4B, quantized; 3.5 GB) is downloaded on first use and run by llama-cpp-python:
@@ -24,6 +26,7 @@ import threading
 import warnings
 
 from . import text_normalization as TN
+from . import voicing
 
 TABLE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mappings', 'heteronyms.tsv')
 # the language model of heteronyms_auto: a pinned file, so that a change on the Hub cannot change readings
@@ -51,7 +54,7 @@ WORD_SENSES = {'en': {
     'lead': {'default': 'to guide, or being in front', 'metal': 'the metal'},
     'bass': {'default': 'low musical sound or instrument', 'fish': 'the fish'},
     'tear': {'default': 'to rip, or a rip', 'cry': 'a drop from a crying eye'},
-    'tears': {'default': 'rips', 'cry': 'drops from crying eyes'},
+    'tears': {'default': 'drops from crying eyes', 'rip': 'rips'},
     'minute': {'default': 'sixty seconds', 'tiny': 'extremely small'},
     'polish': {'default': 'to make shiny, or a shining substance', 'nation': 'from Poland'},
     'sow': {'default': 'to plant seeds', 'pig': 'a female pig'},
@@ -268,7 +271,7 @@ class LanguageModel:
 
 
 class Heteronyms:
-    """The table of heteronyms and the cue rules: lang -> word -> {sense: ipa}."""
+    """The table of heteronyms: lang -> word -> {sense: ipa}."""
 
     def __init__(self, path=TABLE_PATH):
         self.table = {}
@@ -324,9 +327,9 @@ class Heteronyms:
 
     def apply(self, model, lang, words, readings, chooser=None):
         """Words and their readings (ipa, source, ph, stress, length, tone) -> (the readings, heteronyms chosen;
-        the indices of the words `chooser` (a LanguageModel) decided). Without one, or for a word on its own, a
-        heteronym gets its default reading. A reading other than the dictionary's first has source 'context' when
-        the model chose it."""
+        the indices of the words that the sentence decided: the rules of voicing.py, or `chooser` (a
+        LanguageModel)). Without either, or for a word on its own, a heteronym gets its default reading. A reading
+        other than the dictionary's first has source 'context' when the sentence decided it."""
         out, asked = list(readings), set()
         table = self.table.get(lang)
         if not table:
@@ -340,7 +343,10 @@ class Heteronyms:
                 continue
             described = self.described(lang, norm)
             ipa, source = described[0][0], 'lexicon'
-            if chooser and lang in LM_LANGS and norm not in LM_SKIP.get(lang, ()) and len(described) > 1 and len(words) > 1:
+            if lang == 'en' and norm in voicing.WORDS and any(words[:i] + words[i + 1:]):
+                ipa, source = table[norm][voicing.sense(words, i)], 'context'      # better than the model at these
+                asked.add(i)
+            elif chooser and lang in LM_LANGS and norm not in LM_SKIP.get(lang, ()) and len(described) > 1 and len(words) > 1:
                 start = max(0, i - WINDOW)
                 sentence = list(words[start:i + WINDOW + 1])
                 sentence[i - start] = f'[{w}]'
@@ -348,6 +354,11 @@ class Heteronyms:
                                                [d for _, d in described])][0]
                 source = 'context'
                 asked.add(i)
+            elif lang == 'en' and {'noun', 'verb'} <= table[norm].keys() and 'past' not in table[norm] and norm not in voicing.BY_EAR:
+                found = voicing.noun_or_verb(words, i) if any(words[:i] + words[i + 1:]) else None
+                if found:
+                    ipa, source = table[norm][found], 'context'
+                    asked.add(i)
             if ipa == r[0]:
                 continue
             ids = self.ids(model, lang, norm, ipa)
