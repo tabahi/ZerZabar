@@ -69,9 +69,10 @@ EXTRA = {
     ('lives', 'noun'): 'ɫˈaɪvz', ('lives', 'verb'): 'ɫˈɪvz',
     ('uses', 'noun'): 'jˈusəz', ('uses', 'verb'): 'jˈuzəz',
     ('house', 'noun'): 'hˈaʊs', ('house', 'verb'): 'hˈaʊz',
-    ('houses', 'noun'): 'hˈaʊsɪz', ('houses', 'verb'): 'hˈaʊzɪz',
     ('learned', 'noun'): 'ɫɝnˈɪd', ('learned', 'verb'): 'ɫɝnd', ('learned', 'past'): 'ɫɝnd',
 }
+# One reading, noun and verb alike, where the lexicon lists another first: word -> ipa.
+ONE_READING = {'houses': 'hˈaʊzɪz'}
 # Matches the matcher gets wrong (checked by eye): (word, sense) -> ipa.
 FIX = {
     ('desert', 'verb'): 'dɪzɝt',
@@ -354,6 +355,9 @@ def main():
     rows, warn = [], []
     plurals = {plural(w) for w in WORDS if w not in ('lives', 'uses', 'learned', 'read', 'wound', 'dove', 'content')}
     for form in WORDS + sorted(plurals - set(WORDS)):
+        if form in ONE_READING:
+            rows.append(f'en\t{form}\tdefault\t{ONE_READING[form]}')
+            continue
         lex = m.lexicon.get(form, 'en')
         variants = [m.vocab.to_ipa(v) for v in lex] if lex else []
         got = {}

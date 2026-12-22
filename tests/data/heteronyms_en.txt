@@ -216,10 +216,6 @@ house | noun | Our [house] has three bedrooms.
 house | verb | The museum will [house] the whole collection.
 house | verb | The new hotel can [house] two hundred guests.
 house | verb | Several families [house] refugees in spare rooms.
-houses | noun | The [houses] on this street are old.
-houses | noun | Rows of brick [houses] lined the hill.
-houses | verb | The building [houses] a small library.
-houses | verb | The college [houses] all first-year students.
 learned | past | I [learned] to swim at the age of six.
 learned | past | She [learned] the news from a friend.
 learned | past | We [learned] a lot from the trip.

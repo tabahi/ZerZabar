@@ -301,7 +301,6 @@ def test_noun_or_verb_by_the_neighbours(g, text, word, sense):
     ('We use those forms', 'use', 'jˈuz'), ('You can use my phone', 'use', 'jˈuz'), ('the use of force', 'use', 'jˈus'),
     ('They make use of it', 'use', 'jˈus'), ('She uses a pen name', 'uses', 'jˈuzəz'), ('It has many uses', 'uses', 'jˈusəz'),
     ("They saw the farmer's house", 'house', 'hˈaʊs'), ('The hall can house two hundred guests', 'house', 'hˈaʊz'),
-    ('The building houses a small library', 'houses', 'hˈaʊzɪz'), ('They built more houses', 'houses', 'hˈaʊsɪz'),
     ('Please close the door', 'close', 'kɫˈoʊz'), ('They live close to the school', 'close', 'kɫˈoʊs'),
     ('Excuse me', 'Excuse', 'ɪkskjˈuz'), ('He has no excuse', 'excuse', 'ɪkskjˈus'), ('I am tired of your excuses', 'excuses', 'ɪkskjˈusɪz'),
 ])
@@ -311,6 +310,15 @@ def test_s_or_z_by_the_neighbours(g, text, word, ipa):
     i = r.words.index(word)
     assert r.ipa[i] == ipa
     assert [h['by'] for h in r.heteronyms if h['word_num'] == i] == ['context']
+
+
+@needs_models
+def test_houses_has_one_reading(g):
+    """The plural noun and the verb are both said with z, so it is no heteronym; the lexicon lists s first."""
+    for text in ('The building houses a small library', 'They built more houses', 'houses'):
+        r = g.phonemize(text, 'en', heteronyms_warn=False)
+        assert r.ipa[r.words.index('houses')] == 'hˈaʊzɪz'
+        assert not r.heteronyms
 
 
 @needs_models

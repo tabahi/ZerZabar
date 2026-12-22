@@ -59,6 +59,7 @@ WORD_SENSES = {'en': {
     'polish': {'default': 'to make shiny, or a shining substance', 'nation': 'from Poland'},
     'sow': {'default': 'to plant seeds', 'pig': 'a female pig'},
     'bow': {'default': "a knot, a ribbon or an archer's weapon", 'bend': 'to bend forward, or the front of a ship'},
+    'houses': {'default': 'the plural of "house", or the verb'},
 }, 'fr': {
     'est': {'default': '"is" (a form of the verb "être")', 'east': '"east", the direction or region'},
     'fils': {'default': 'son or sons', 'thread': 'threads or wires (plural of "fil")'},

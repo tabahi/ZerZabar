@@ -28,7 +28,7 @@ BEFORE_USE = _s("""drug land water energy substance alcohol tobacco cannabis mar
     excessive increased increasing limited mixed residential recreational human own own's make made makes making""")
 ADVERBS = _s('not never always often also still just only ever even later soon sometimes usually really actually now then to-day')
 SHUTTING = _s('door doors eyes shop shops store stores bank banks poll polls gate gates school schools market markets')
-WORDS = _s('use uses house houses close excuse excuses abuse abuses misuse misuses reuse')
+WORDS = _s('use uses house close excuse excuses abuse abuses misuse misuses reuse')
 
 
 def sense(words, i):
@@ -62,14 +62,10 @@ def sense(words, i):
             return 'verb'
         return 'verb' if nxt in DETERMINERS | OBJECTS and not noun_before and nxt != 'both' else 'noun'
 
-    if word in ('house', 'houses'):
-        if word == 'house':
-            if words[i][:1].isupper() and i:       # the House, the White House
-                return 'noun'
-            return 'verb' if (prev == 'to' and prev2 not in ('house', 'from') or prev in MODALS) and nxt else 'noun'
-        opens = nxt == 'more' and nxt2 == 'than' and (at(i + 3)[:1].isdigit() or at(i + 3) in ('a', 'one')) or \
-            nxt == 'at' and nxt2 == 'least' or nxt in ('a', 'an', 'the', 'over', 'about', 'some', 'its', 'their', 'one', 'both') or nxt[:1].isdigit()
-        return 'verb' if opens and prev and (prev == 'which' or not noun_before) and prev not in QUANTITIES else 'noun'
+    if word == 'house':
+        if words[i][:1].isupper() and i:           # the House, the White House
+            return 'noun'
+        return 'verb' if (prev == 'to' and prev2 not in ('house', 'from') or prev in MODALS) and nxt else 'noun'
 
     if word in ('uses', 'excuses', 'abuses', 'misuses'):
         if prev in ('he', 'she', 'it', 'who'):

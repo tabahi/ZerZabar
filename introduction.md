@@ -47,7 +47,7 @@ The last two columns are the heteronyms read right in hand-written test sentence
 use the rarer readings much more than ordinary text does: on 200 Russian news sentences the default was right in 80%. The
 sentences in languages other than English have not been checked by a native reader.
 
-- **English s / z:** *use*, *house*, *close*, *excuse*, *abuse*, *misuse*, *reuse* (and *uses*, *houses*, *excuses* ...) end in s
+- **English s / z:** *use*, *house*, *close*, *excuse*, *abuse*, *misuse*, *reuse* (and *uses*, *excuses* ...; not *houses*, which has z either way) end in s
   as a noun or adjective and in z as a verb. The words around them decide, always and without the language model: *we use*
   `jˈuz`, *the use of* `jˈus`. On 497 book and news sentences read by hand (*misuse*, *reuse* and *excuses* not among them) this was
   right in 97%, the language model in 85%, the noun reading alone in 73%. Their source and `by` are `context`.

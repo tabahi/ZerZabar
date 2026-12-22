@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
+## 0.1.5 (not yet released)
+
+Code and table only: the model files are those of 0.1.3.
+
+- **Fixed:** English *houses* is read `hˈaʊzɪz`, noun or verb. 0.1.4 read the plural noun with s. It is no longer a heteronym.
+
 ## 0.1.4: English nouns and verbs
 
 Code and table only: the model files are those of 0.1.3.

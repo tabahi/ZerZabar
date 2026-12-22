@@ -115,15 +115,17 @@ letter, and English words that end in s as a noun and z as a verb (*the use*, *w
 by the words around them. Nouns and verbs like *record*, *subject* and *estimate* are read by the words around them where those
 settle it.
 
-**Automatic (English, French, Urdu, Mandarin and Russian).** A language model can choose from the sentence instead:
+**Experimental: Automatic (English, French, Urdu, Mandarin and Russian).** A language model can choose from the sentence instead:
 
 ```sh
 pip install "ZerZabar[all]"
 pip install llama-cpp-python huggingface_hub --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 ```
 
+
+
 ```python
-g = zerzabar.G2P(heteronyms_auto=True)
+g = zerzabar.G2P(heteronyms_auto=True) # default: heteronyms_auto=False
 g.phonemize('We stayed inside and read books all afternoon.', 'en').ipa[4]    # 'ɹˈɛd'
 g.phonemize('I like to read books.', 'en').ipa[3]                             # 'ɹˈid'
 g.phonemize('Les poules couvent leurs œufs.', 'fr').ipa[2]                  # 'kuv', not the convent
@@ -144,6 +146,8 @@ pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-c
 
 Without an extra index, pip compiles the package and needs a C++ compiler. See
 [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) if a ready-built one does not run on your machine.
+
+**Future upgrades:** This LLM based `heteronyms_auto=True` feature is planned to be removed by v0.2.0. This will be replaced by a simpler LLM-feature classifiers for a few chosen languages, and it won't require complicated setups as it does now. For now, treat it as an experimental feature.
 
 ## Marking stress, length and tone
 
