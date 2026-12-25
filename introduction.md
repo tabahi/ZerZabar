@@ -245,6 +245,8 @@ g = zerzabar.G2P()                        # models from the Hugging Face Hub, la
 g = zerzabar.G2P(revision='v0.1.3')       # a tagged revision of the Hub repo
 g = zerzabar.G2P(models_dir='/data/zz')   # a local copy (offline); or set $ZERZABAR_MODELS
 g = zerzabar.G2P(device='cuda:1')         # see Device above; default 'auto'
+g = zerzabar.G2P(hf_token='hf_...')       # a Hub read token: higher rate limit, no Hub warning
+g = zerzabar.G2P(offline=True)            # the Hub cache only, never the network
 
 g.phonemize('hello world', 'en')          # text -> Result
 g.phonemize_words(['hello'], 'en')        # words you split yourself -> Result
@@ -293,6 +295,43 @@ Files are 3–100 MB; all 13 together are 530 MB.
 
 A local models folder has the same layout as the Hub repo: one subfolder per group, and the manifest
 (`python -m zerzabar.models DIR --write` makes one).
+
+### Offline and Hub tokens
+
+`G2P(models_dir=...)` or `$ZERZABAR_MODELS` needs no Hub at all. Using the Hub cache instead:
+
+```python
+g = zerzabar.G2P(offline=True)            # every Hub file from the cache ($HF_HOME) only
+```
+
+Nothing is fetched, and a file that is not cached raises `FileNotFoundError` naming it. This covers the models and,
+with `heteronyms_auto=True`, its language model too. Warm the cache with one online run first.
+
+The Hub's rate limit for callers who send no token is low, and it answers them with
+`Warning: You are sending unauthenticated requests to the HF Hub`. A read token (free, from
+[huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)) raises the limit and stops the warning:
+
+```python
+g = zerzabar.G2P(hf_token='hf_...')       # or export HF_TOKEN=hf_...
+```
+
+`offline=True` silences it as well, since it makes no request.
+
+### Checking a language without loading anything
+
+`supports()`, `resolve()`, `langs` and `lang_info()` only need the manifest. `zerzabar.Languages` has those methods and
+nothing else: it reads no model file and does not import torch, so it starts in milliseconds.
+
+```python
+from zerzabar import Languages
+
+L = Languages()                           # same arguments: models_dir, revision, fallback, offline, hf_token
+L.supports('pt-BR')                       # True
+L.resolve('en-US')                        # 'en'
+L.langs                                   # every supported code
+```
+
+`G2P` is a `Languages`, so a G2P instance answers all of these too — use `Languages` when there is no text to read.
 
 ## Transcript files
 

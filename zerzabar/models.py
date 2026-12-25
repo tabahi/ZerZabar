@@ -27,6 +27,11 @@ source checkout its tmp/checkpoints/. With none of these, the models come from t
 Hugging Face Hub repo Tabahi/ZerZabar (pip install ZerZabar[hub]): its manifest.json
 first, then each model file the first time a language needs it, into the Hub cache
 ($HF_HOME). `revision` pins a release tag; $ZERZABAR_REVISION sets it too.
+
+`hf_token` is a Hub read token, for the rate limit the Hub gives unauthenticated
+callers (whose warning it also silences); $HF_TOKEN does the same. `offline` True
+takes every Hub file from the cache only, never the network, and raises
+FileNotFoundError for one that is not there. A models directory needs neither.
 """
 import json
 import os
@@ -117,22 +122,32 @@ def load_manifest(models_dir):
     return scan(models_dir)
 
 
-def _hub_download(repo, filename, revision):
+def _hub_download(repo, filename, revision, token=None, offline=False):
+    """A file of the Hub repo -> its path in the cache. `offline`: take it from the cache
+    only, never the network; `token`: a Hub read token (else $HF_TOKEN, else none)."""
     try:
         from huggingface_hub import hf_hub_download
     except ImportError:
         raise FileNotFoundError(
             f'no models directory (pass models_dir or set ${ENV}), and huggingface_hub is not installed '
             f'to download them from {repo}: pip install ZerZabar[hub]') from None
-    return hf_hub_download(repo, filename, revision=revision)
+    try:
+        return hf_hub_download(repo, filename, revision=revision, token=token, local_files_only=offline)
+    except Exception as e:
+        if not offline:
+            raise
+        raise FileNotFoundError(
+            f'offline=True and {repo}/{filename} is not in the Hub cache ($HF_HOME): download it once '
+            f'online, or pass models_dir (${ENV}) with a local copy of the models') from e
 
 
 class Registry:
     """lang -> model file, for a models directory or the Hub repo."""
 
-    def __init__(self, models_dir=None, repo=HUB_REPO, revision=None):
+    def __init__(self, models_dir=None, repo=HUB_REPO, revision=None, offline=False, hf_token=None):
         models_dir = models_dir or default_dir()
         self.repo = self.revision = None
+        self.offline, self.hf_token = bool(offline), hf_token
         if models_dir:
             if not os.path.isdir(models_dir):
                 raise FileNotFoundError(f'{models_dir}: no such models directory')
@@ -140,16 +155,17 @@ class Registry:
             self.manifest = load_manifest(models_dir)
         else:                                  # the Hub: the manifest now, model files on demand
             self.repo, self.revision = repo, revision or os.environ.get(ENV_REVISION) or None
-            path = _hub_download(self.repo, MANIFEST, self.revision)
+            path = self._download(MANIFEST)
             self.dir = os.path.dirname(path)
             with open(path, encoding='utf-8') as f:
                 self.manifest = json.load(f)
             if self.manifest.get('format') != MANIFEST_FORMAT:
                 raise ValueError(f'{repo}/{MANIFEST}: not a {MANIFEST_FORMAT} file')
-            try:                               # nothing is read from it: the Hub counts downloads by this file
-                _hub_download(self.repo, 'config.json', self.revision)
-            except Exception:                  # releases up to v0.1.1 don't have it
-                pass
+            if not self.offline:
+                try:                           # nothing is read from it: the Hub counts downloads by this file
+                    self._download('config.json')
+                except Exception:              # releases up to v0.1.1 don't have it
+                    pass
         self.by_lang = {}                      # lang -> (group, relative file)
         for group, g in self.manifest['groups'].items():
             for lang in g['langs']:
@@ -160,6 +176,9 @@ class Registry:
                 if normalize_iso(lang) not in DROPPED_ISO:
                     self.by_lang.setdefault(lang, ('fallback', self.fallback['model']))
 
+    def _download(self, filename):
+        return _hub_download(self.repo, filename, self.revision, self.hf_token, self.offline)
+
     @property
     def langs(self):
         return sorted(l for l in self.by_lang if l != UND)
@@ -168,7 +187,7 @@ class Registry:
         """lang (a code the registry knows) -> (group, absolute path)."""
         group, rel = self.by_lang[lang]
         if self.repo:
-            return group, _hub_download(self.repo, rel, self.revision)
+            return group, self._download(rel)
         return group, os.path.join(self.dir, rel)
 
     def files(self):

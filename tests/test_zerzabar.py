@@ -149,13 +149,82 @@ def test_fallback_readings(g):
         g.unpin('ro', 'Ziua')
 
 
-def test_manifest_without_fallback(tmp_path):
-    from zerzabar.models import MANIFEST, MANIFEST_FORMAT, Registry
+def _manifest_dir(tmp_path):
+    """A models directory with a manifest but no model files: enough for Languages."""
+    from zerzabar.models import MANIFEST, MANIFEST_FORMAT
     (tmp_path / MANIFEST).write_text(json.dumps({
         'format': MANIFEST_FORMAT, 'fallback': None,
         'groups': {'latin': {'default': 'latin/x.pt', 'langs': ['en'], 'finetunes': {}}}}))
-    r = Registry(str(tmp_path))                        # the v0.1.0 manifest
+    return str(tmp_path)
+
+
+def test_manifest_without_fallback(tmp_path):
+    from zerzabar.models import Registry
+    r = Registry(_manifest_dir(tmp_path))              # the v0.1.0 manifest
     assert r.langs == ['en'] and r.fallback is None and r.files() == ['latin/x.pt']
+
+
+def test_languages_without_models(tmp_path):
+    """Languages answers supports() and resolve() from the manifest alone, and imports no torch."""
+    import subprocess
+    code = ('import sys, zerzabar\n'
+            'L = zerzabar.Languages()\n'
+            'print(L.supports("en"), L.supports("en-US"), L.supports("xx"), L.resolve("eng"), '
+            'L.langs, "torch" in sys.modules)')
+    out = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True,
+                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         env={**os.environ, 'ZERZABAR_MODELS': _manifest_dir(tmp_path)})
+    assert out.stdout.strip() == "True True False en ['en'] False", out.stderr
+
+
+@needs_models
+def test_g2p_is_a_languages(g):
+    """G2P keeps every Languages method, on the same instance."""
+    from zerzabar.languages import Languages
+    assert isinstance(g, Languages)
+    assert g.supports('en') and g.resolve('en-US') == 'en' and g.lang_info('en')['lang'] == 'en'
+
+
+def _hub_spy(monkeypatch, tmp_path, missing=()):
+    """Make the Hub the only source and record every download asked for."""
+    hub = pytest.importorskip('huggingface_hub')
+    from zerzabar.models import MANIFEST
+    import zerzabar.models as models
+    monkeypatch.setattr(models, 'default_dir', lambda: None)
+    calls = []
+
+    def fake(repo, filename, **kw):
+        calls.append({'repo': repo, 'file': filename, **kw})
+        if filename in missing:
+            raise FileNotFoundError(f'{filename} is not cached')
+        return _manifest_dir(tmp_path) + '/' + MANIFEST if filename == MANIFEST else str(tmp_path / filename)
+
+    monkeypatch.setattr(hub, 'hf_hub_download', fake)
+    return calls
+
+
+def test_hub_token_and_offline_reach_every_download(monkeypatch, tmp_path):
+    from zerzabar.models import Registry
+    calls = _hub_spy(monkeypatch, tmp_path)
+    r = Registry(hf_token='t0ken', offline=True)
+    r.model_for('en')
+    assert [c['file'] for c in calls] == ['manifest.json', 'latin/x.pt']   # no config.json: that is a network ping
+    assert all(c['token'] == 't0ken' and c['local_files_only'] is True for c in calls)
+
+
+def test_hub_without_offline_sends_no_local_files_only(monkeypatch, tmp_path):
+    from zerzabar.models import Registry
+    calls = _hub_spy(monkeypatch, tmp_path)
+    Registry()
+    assert [c['file'] for c in calls] == ['manifest.json', 'config.json']
+    assert all(c['token'] is None and c['local_files_only'] is False for c in calls)
+
+
+def test_offline_says_what_is_missing(monkeypatch, tmp_path):
+    from zerzabar.models import Registry
+    _hub_spy(monkeypatch, tmp_path, missing=('manifest.json',))
+    with pytest.raises(FileNotFoundError, match='offline=True'):
+        Registry(offline=True)
 
 
 @needs_models

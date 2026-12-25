@@ -45,6 +45,15 @@ Any other language gets an approximate reading, flagged as such. See
 [language groups](https://github.com/tabahi/zerzabar/blob/main/docs/lang-groups.md) for the codes and
 [accuracy](https://github.com/tabahi/zerzabar/blob/main/docs/ACCURACY.md) for scores per language.
 
+To ask what is supported without loading a model, `zerzabar.Languages` has `supports()`, `resolve()`, `langs` and
+`lang_info()` and nothing else — it reads no model file and imports no torch:
+
+```python
+from zerzabar import Languages
+
+Languages().supports('pt-BR')            # True
+```
+
 ## Getting started
 
 **1. Install**
@@ -60,7 +69,10 @@ Khmer, and `[auto]`, which picks the reading of [heteronyms](#heteronyms) from t
 
 **2. Phonemize**
 
-Models are fetched from [Hugging Face](https://huggingface.co/Tabahi/ZerZabar) the first time you use a language.
+Models are fetched from [Hugging Face](https://huggingface.co/Tabahi/ZerZabar) the first time you use a language. Pass
+`hf_token='hf_...'` (or set `$HF_TOKEN`) for a higher rate limit and no unauthenticated-request warning, and
+`offline=True` to use the cache only. See
+[Offline and Hub tokens](https://github.com/tabahi/zerzabar/blob/main/introduction.md#offline-and-hub-tokens).
 
 ```python
 import zerzabar

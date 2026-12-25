@@ -34,6 +34,10 @@ A language no group model has is read by the fallback model (models.py), if ther
 one: with its own tag if it was trained on (Arabic, Romanian, ...), else as 'und', a
 guess from the spelling alone; Result.approximate is then True. fallback=False turns
 the 'und' readings off: such a language raises UnsupportedLanguageError.
+
+Which language goes where is languages.Languages, a base class of G2P: supports(),
+resolve(), langs and lang_info() need the manifest only. To ask just those, make a
+Languages instead of a G2P: it loads no model file and imports no torch.
 """
 import re
 import warnings
@@ -49,9 +53,9 @@ from . import word_segmentation as WS
 from .align import Aligner
 from .group_model import GroupModel
 from .heteronyms import BrokenWords, Heteronyms, resolve_device
+from .languages import Languages
 from .readings import ReadingPicker
 from .ipa import N_LENGTHS, N_STRESS, N_TONES, TONE_VOCAB
-from .models import Registry
 from .pins import PinError, read_pin_file
 from .word_rules import CLITICS, clitic
 
@@ -147,12 +151,12 @@ class Result:
 _EMPTY = ('', '', (), (), (), ())
 
 
-class G2P:
+class G2P(Languages):
     DEFAULT_CACHE_SIZE = 500_000
 
     def __init__(self, models_dir=None, device='auto', pins=(), cache_size=DEFAULT_CACHE_SIZE,
                  batch_size=256, decoder='ar', revision=None, fallback=True,
-                 heteronyms_auto=False, heteronyms_warn=True):
+                 heteronyms_auto=False, heteronyms_warn=True, offline=False, hf_token=None):
         """device: where every model runs, the heteronym language model too. 'auto' (default) = the GPU (CUDA,
         else MPS) if there is one, else the CPU; or 'cpu', 'cuda', 'cuda:1', 'mps'.
         models_dir: a local models folder, else the Hub (see models.py; `revision`
@@ -161,9 +165,14 @@ class G2P:
         language no model knows as 'und' (see above) instead of raising.
         heteronyms_auto: pick the reading of each heteronym from its sentence, by classifiers on a small language
         model's vectors (needs transformers and downloads 1.5 GB on first use, 4 GB for Urdu and Russian, see readings.py). heteronyms_warn: with auto off, warn (HeteronymWarning) once per heteronym read by default.
-        Both are defaults that phonemize, phonemize_words and ipa can override."""
-        self.fallback = fallback
-        self.registry = Registry(models_dir, revision=revision)
+        Both are defaults that phonemize, phonemize_words and ipa can override.
+        offline: take every Hub file (models, and the heteronyms_auto language model) from the cache
+        only, never the network, and raise FileNotFoundError for one that is not there. A models_dir
+        of its own needs no Hub at all. hf_token: a Hub read token, for the rate limit the Hub gives
+        unauthenticated callers, and to silence its warning; $HF_TOKEN does the same.
+        To ask what a language resolves to without any of this, see languages.Languages.
+        """
+        super().__init__(models_dir, revision=revision, fallback=fallback, offline=offline, hf_token=hf_token)
         self.device = resolve_device(device)
         self.batch_size = batch_size
         self.decoder = decoder
@@ -184,80 +193,7 @@ class G2P:
             self.load_pins(p)
 
     # -- languages ---------------------------------------------------------
-
-    @property
-    def langs(self):
-        """Every language with a model (BCP 47 codes)."""
-        return self.registry.langs
-
-    def resolve(self, lang):
-        """A BCP 47 code -> the code the models use ('en-US' -> 'en', 'ron' -> 'ro'), or
-        'und' for a language only the fallback model can try, or UnsupportedLanguageError."""
-        if not lang:
-            raise UnsupportedLanguageError('no language given')
-        if LC.normalize_iso(lang) in LC.DROPPED_ISO:
-            raise UnsupportedLanguageError(f'{lang!r}: no longer supported')
-        if lang in self.registry.by_lang and (lang != LC.UND or self.fallback):
-            return lang
-        try:
-            canon = LC.tag_to_bcp47(LC.bcp47_to_tag(lang))
-        except UnsupportedLanguageError:
-            canon = None
-        if canon in self.registry.by_lang:
-            return canon
-        m = re.fullmatch(r'([a-z]{2,3})(-[a-z0-9]{1,8})*', lang.strip().lower())
-        base = m and LC.ISO_639_1.get(m.group(1), m.group(1))
-        if base in LC.ANY_REGION and base in self.registry.by_lang:
-            return base
-        code = self._fallback_code(lang)
-        if code:
-            return code
-        try:
-            group = LC.lang_group(lang)
-        except UnsupportedLanguageError:
-            group = None
-        why = (f'its group ({group}) has no model' if group and group not in self.registry.manifest['groups']
-               else 'no model reads it')
-        base = lang.strip().lower().split('-')[0]
-        if base in LC.TAG_TO_ISO:                # 'ger' -> de
-            base = LC.tag_to_bcp47(base).split('-')[0]
-        base = LC.ISO_639_1.get(base, base)
-        near = [l for l in self.langs if l.split('-')[0] == base]
-        raise UnsupportedLanguageError(f'{lang!r}: {why}. ' + (f'Use one of: {", ".join(near)}' if near else
-                                       f'{len(self.langs)} languages have a model: see G2P().langs'))
-
-    def _fallback_code(self, lang):
-        """The code the fallback model reads `lang` with: its own, 'und', or None if it should
-        not read it: no fallback model, not a language code ('english'), an unknown variant of a
-        language that has a group model ('en-AU': use 'en'), a language written in Han characters."""
-        fb = self.registry.fallback
-        m = re.fullmatch(r'([a-z]{2,3})(-[a-z0-9]{1,8})*', lang.strip().lower())
-        if not fb or not m:
-            return None
-        key = lang.strip().lower()
-        base = LC.SCRIPT_ISO.get(key, m.group(1))
-        if key in LC.TAG_TO_ISO or base in LC.TAG_TO_ISO:     # dictionary tags and ISO 639-2/B: ger, bur
-            code = LC.tag_to_bcp47(key if key in LC.TAG_TO_ISO else base)
-        else:
-            code = LC.ISO_639_1.get(base, base)
-        code = LC.FALLBACK_ALIASES.get(code, code)
-        if self.registry.by_lang.get(code, ('fallback',))[0] != 'fallback' or base in LC.HAN_ISO:
-            return None
-        try:                                     # 'cmn-TW', 'hr-BA': a bridged code with a group model
-            if self.registry.by_lang[LC.tag_to_bcp47(LC.bcp47_to_tag(base))][0] != 'fallback':
-                return None
-        except (KeyError, UnsupportedLanguageError):
-            pass
-        if code in fb['langs']:
-            return code
-        return LC.UND if self.fallback else None
-
-    def supports(self, lang):
-        """True if a model was trained on `lang` (not merely read as 'und')."""
-        try:
-            return self.resolve(lang) != LC.UND
-        except UnsupportedLanguageError:
-            return False
+    # langs, resolve, supports and lang_info come from Languages (languages.py).
 
     def model(self, lang):
         """The GroupModel that reads `lang`, loaded on first use."""
@@ -279,14 +215,6 @@ class G2P:
             self._models[rel] = m
             self.stats['models_loaded'] += 1
         return m
-
-    def lang_info(self, lang):
-        lang = self.resolve(lang)
-        group, rel = self.registry.by_lang[lang]
-        return {'lang': lang, 'group': group, 'model': rel.rsplit('/', 1)[-1].rsplit('.', 1)[0],
-                'tonal': LC.is_tonal(lang),
-                'needs_word_segmentation': LC.needs_word_segmentation(lang),
-                'word_segmenter': WS.segmenter_name(lang), 'approximate': lang == LC.UND}
 
     # -- pins ------------------------------------------------------------------
 
@@ -446,7 +374,8 @@ class G2P:
     def _chooser(self):
         """The classifiers of heteronyms_auto; their language model is loaded when the first question comes."""
         if self._picker is None:
-            self._picker = ReadingPicker(device=self.device)
+            self._picker = ReadingPicker(device=self.device, hf_token=self.registry.hf_token,
+                                         offline=self.registry.offline)
         return self._picker
 
     def _words(self, words, lang, opts, auto=None, warn=None):

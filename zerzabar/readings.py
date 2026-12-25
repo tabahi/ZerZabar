@@ -6,6 +6,7 @@ and the vector taken from the second copy, since the model reads left to right a
 
 The classifiers are in mappings/heteronyms_auto.npz (built by scripts/train_heteronyms.py), which also names the models,
 their revision and layer. A model comes from the Hugging Face Hub at the first heteronym of its languages. Needs `pip install transformers`.
+G2P passes its `hf_token` (a Hub read token) and `offline` (the cache only, never the network) on to that download.
 """
 import json
 import os
@@ -34,7 +35,7 @@ def prompt(lang, words, i, copies):
 class WordVectors:
     """The language model, cut off after `layer` layers: text -> the vector of a word in it."""
 
-    def __init__(self, model, layer, revision=None, device='cpu'):
+    def __init__(self, model, layer, revision=None, device='cpu', hf_token=None, offline=False):
         try:
             import torch
             from transformers import AutoModel, AutoTokenizer
@@ -42,14 +43,21 @@ class WordVectors:
         except ImportError as e:
             raise ImportError(f'heteronyms_auto needs {e.name}: {INSTALL}') from None
         self._torch, self.device = torch, device
+        hub = {'revision': revision, 'token': hf_token, 'local_files_only': bool(offline)}
         verbosity = logging.get_verbosity()
         logging.set_verbosity_error()               # it lists the layers left out
         try:
-            self.tokenizer = AutoTokenizer.from_pretrained(model, revision=revision)
+            self.tokenizer = AutoTokenizer.from_pretrained(model, **hub)
             # bfloat16 on CUDA only: slow on many CPUs, missing on some Macs. Hidden state `layer` is the output of `layer` layers.
             self.model = AutoModel.from_pretrained(
-                model, revision=revision, num_hidden_layers=layer,
+                model, num_hidden_layers=layer, **hub,
                 torch_dtype=torch.bfloat16 if str(device).startswith('cuda') else torch.float32).to(device).eval()
+        except OSError as e:
+            if not offline:
+                raise
+            raise FileNotFoundError(
+                f'offline=True and the heteronyms_auto model {model} is not in the Hub cache ($HF_HOME): '
+                f'load it once online, or use heteronyms_auto=False') from e
         finally:
             logging.set_verbosity(verbosity)
         self.model.norm = torch.nn.Identity()       # the raw state, not the one normalized for the last layer
@@ -72,7 +80,8 @@ class WordVectors:
 class ReadingPicker:
     """The classifiers. pick() -> the IPA of the reading the sentence wants."""
 
-    def __init__(self, path=None, device='cpu'):
+    def __init__(self, path=None, device='cpu', hf_token=None, offline=False):
+        self.hf_token, self.offline = hf_token, bool(offline)
         with np.load(path or PATH) as f:
             self.meta = json.loads(str(f['meta']))
             # one set per language model: a language uses the one that reads it well
@@ -98,7 +107,8 @@ class ReadingPicker:
             x = self._cache.get(key)
             if x is None:
                 if k not in self._vectors:
-                    self._vectors[k] = WordVectors(e['model'], e['layer'], e['revision'], self.device)
+                    self._vectors[k] = WordVectors(e['model'], e['layer'], e['revision'], self.device,
+                                                   self.hf_token, self.offline)
                 x = self._cache[key] = self._vectors[k]([key[1:]])[0]
                 if len(self._cache) > 10_000:
                     self._cache.popitem(last=False)

@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
+##  0.1.6 Unreleased
+
+- **Added:** `G2P(offline=True)` takes every Hugging Face Hub file from the cache (`$HF_HOME`) only and never the network: the models, and with
+  `heteronyms_auto=True` its language model. A file that is not cached raises `FileNotFoundError` naming it. A `models_dir` needs no Hub anyway.
+- **Added:** `G2P(hf_token='hf_...')`, a Hub read token, for the rate limit the Hub gives callers who send none — and to stop its
+  `Warning: You are sending unauthenticated requests to the HF Hub`. `$HF_TOKEN` does the same; `offline=True` also silences it, making no request.
+- **Added:** `zerzabar.Languages`, the language questions without the models: `supports()`, `resolve()`, `langs` and `lang_info()` from the manifest
+  alone, loading no model file and importing no torch. `G2P` is a `Languages`, so those methods are unchanged on it.
+
 ## 0.1.5 `heteronyms_auto` now uses classifiers
 
 Code and table only: the model files are those of 0.1.3.
