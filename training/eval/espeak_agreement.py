@@ -33,6 +33,7 @@ sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, 'training', 'preprocessing'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from label_rules import fix_ipa                                   # noqa: E402
 from prepare_dicts import label                                   # noqa: E402
 from baseline_charsiu import read_split, score, write_report      # noqa: E402
 from zerzabar.ipa import IPA_VOWELS                     # noqa: E402
@@ -104,7 +105,7 @@ def main():
         with open(os.path.join(out_dir, split, bcp + '.tsv'), 'w', encoding='utf-8') as f:
             f.write('word\tipa\tph\tok_ph\tedits\tref\n')
             for w, ipa in zip(wl, ipas):
-                lab, _ = label(ipa, tag, lg, keep_unk=True)
+                lab, _ = label(fix_ipa(w, ipa, tag), tag, lg, keep_unk=True)
                 pred = None if lab is None else lab[:3]
                 r = score(pred, words[w])
                 for k, v in r.items():

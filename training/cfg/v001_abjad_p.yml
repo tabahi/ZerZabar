@@ -6,7 +6,7 @@ lang_group: abjad
 seed: 0
 
 checkpoint_dir: tmp/checkpoints/abjad   # <name>-best-step=N.ckpt, <name>-last.ckpt, <name>.pt (model file)
-init_from: tmp/checkpoints/abjad/v001_abjad_o.pt             # a .ckpt or model .pt to start from: its weights, a fresh optimizer and step 0.
+init_from: tmp/checkpoints/abjad/crap/v001_abjad_o.pt             # a .ckpt or model .pt to start from: its weights, a fresh optimizer and step 0.
                             # Layers whose shape differs (another group's vocabulary) stay newly initialized.
                             # Not the same as --resume, which continues this run from <name>-last.ckpt.
 

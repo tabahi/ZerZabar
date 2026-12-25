@@ -30,7 +30,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-from training.preprocessing import german, own_readings     # noqa: E402
+from training.preprocessing import german, label_rules, own_readings     # noqa: E402
 from zerzabar.group_model import FORMATS, GroupModel         # noqa: E402
 from zerzabar.lang_codes import UND                  # noqa: E402
 from zerzabar.lexicon import LEX_FORMAT, pack       # noqa: E402
@@ -160,7 +160,7 @@ def build(vocab, splits=DICT_SPLITS, pre_dir=None):
         if lang in langs_in:
             e = per_lang.setdefault(lang, {})
             for w, ipas in words.items():
-                e[w] = [encode(lang, ipa) for ipa in ipas]
+                e[w] = [encode(lang, label_rules.fix_ipa(w, ipa, lang)) for ipa in ipas]
     for lang in YO_LANGS & set(per_lang):
         spell_yo_as_ye(per_lang[lang])
     langs = {}

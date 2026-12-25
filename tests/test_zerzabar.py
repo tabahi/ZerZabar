@@ -23,6 +23,58 @@ needs_models = pytest.mark.skipif(not default_dir(), reason='no models directory
 
 # -- no models needed ------------------------------------------------------------
 
+# The token lists that released models were trained on: gold, and each language group's local one.
+# (length, sha1 of the tokens). New tokens go at the END of a list, which passes; a token moved,
+# renamed or dropped changes what every index after it means, for models and .gs.json files alike.
+# After a release with new tokens, freeze the longer list here.
+FROZEN_TOKENS = {
+    'gold': (270, '9438371ed6dd'),
+    'latin': (208, '9bdab6f4a8c9'), 'vietnamese': (45, '2269cd7189e5'), 'cyrillic': (127, '1a6d8ffa7638'),
+    'other_alphabetic': (104, 'f5b819acbd16'), 'abjad': (90, '4fe834c1c431'), 'brahmic': (96, '19c5aae7ac72'),
+    'cjk': (54, '22cb4f0171a0'), 'thai_khmer': (38, '415df685d165'), 'japanese': (28, 'bbf1f67959e7'),
+    'burmese': (4, '6b60fa288710'),
+}
+
+
+@pytest.mark.parametrize('name', FROZEN_TOKENS)
+def test_released_tokens_keep_their_index(name):
+    import hashlib
+    from zerzabar import lang_group_inventory as LGI, phoneme_inventory_gold as PI
+    tokens = PI.TOKENS if name == 'gold' else LGI.tokens(name)
+    n, digest = FROZEN_TOKENS[name]
+    assert hashlib.sha1('\n'.join(tokens[:n]).encode('utf-8')).hexdigest()[:12] == digest
+
+
+@pytest.mark.parametrize('lang, word, ipa, want', [
+    ('ur', 'پہاڑی', 'pəhˈaːr.i', 'pəhˈaːɽi'), ('ur', 'پڑھانا', 'pər.hˈaːnaː', 'pəɽhˈaːnaː'), ('sd', 'ڏيندڙ', 'ɖeːndˈʌr.', 'ɖeːndˈʌɽ'),
+    ('ur', 'ح', 'bar.ˈiːheː', 'bar.ˈiːheː'), ('hi', 'x', 'r.a', 'r.a'),                      # no ڑ: a syllable break
+    ('ur', 'نہیں', 'nahˈiːn', 'nahˈĩː'), ('ur', 'ہوں', 'huːn', 'hũː'), ('ur', 'ہوں\u200c', 'huːn', 'hũː'), ('ur', 'ہوں’', 'huːn', 'hũː'), ('ur', 'خواں', 'xʋˈaːn', 'xʋˈãː'),
+    ('ur', 'زمین', 'zəmˈiːn', 'zəmˈiːn'), ('ur', 'مزدورں', 'mˌəzdˈuːrən', 'mˌəzdˈuːrən'),      # ن; no nasal ə
+    ('ur', 'پھر', 'phˈɪr', 'pʰˈɪr'), ('ur', 'سمتھ', 'sˈɪmthh', 'sˈɪmtʰ'), ('ur', 'بدحال', 'bˌədhˈaːl', 'bˌədhˈaːl'),      # ھ, not ح
+    ('ur', 'بچھڑے', 'bˈɪchr.eː', 'bˈɪcʰɽeː'), ('ur', 'صرف', 'ʂˈɪrf', 'sˈɪrf'), ('ur', 'ظلم', 'ʐˈʊlm', 'zˈʊlm'), ('sd', 'صرف', 'ʂˈɪrf', 'ʂˈɪrf'), ('ar', 'ذ', 'ð', 'ð'),
+])
+def test_urdu_and_sindhi_label_rules(lang, word, ipa, want):
+    from training.preprocessing.label_rules import fix_ipa
+    assert fix_ipa(word, ipa, lang) == want
+
+
+def test_token_tables_agree():
+    """A token added to one table and forgotten in another."""
+    from zerzabar import lang_group_inventory as LGI, phoneme_features as PF, phoneme_inventory_gold as PI
+    from zerzabar.ipa import TONE_VOCAB
+    assert len(set(PI.TOKENS)) == PI.N_TOKENS == LGI.load()['gold']['n_tokens']
+    assert set(PI.PHONEMES) <= set(PF.FEATURES)                       # else its class is 'other'
+    assert not set(PI.PHONEMES) & set(PI.BACKOFF)
+    assert (PF.N_GROUPS, len(TONE_VOCAB)) == (15, 22)
+    for group in LGI.list_all_lang_groups:
+        rec = LGI.inventory(group)
+        assert rec['tokens'] == [PI.TOKENS[i] for i in rec['gold_index']]
+        assert rec['n_tokens'] == len(rec['tokens'])
+        unk = rec['tokens'].index(PI.UNK)
+        local = {t: i for i, t in enumerate(rec['tokens'])}
+        assert rec['gold_to_local'] == [local.get(t, unk) for t in PI.TOKENS]
+
+
 def test_light_import():
     import subprocess
     code = 'import sys, zerzabar.lang_codes, zerzabar.word_segmentation; print("torch" in sys.modules)'

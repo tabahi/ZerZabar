@@ -253,7 +253,7 @@ def read_extra(path, tag, lang_group, fmt='wikipron'):
         if not word or TN.has_digit(word):
             continue
         c['variants_in'] += 1
-        lab, why = label(ipa, tag, lang_group)
+        lab, why = label(label_rules.fix_ipa(word, ipa, tag), tag, lang_group)
         if lab is None:
             c['drop_' + why[0]] += 1
             continue
@@ -334,7 +334,7 @@ def process_file(args):
                 if not ipa:
                     continue
                 c['variants_in'] += 1
-                lab, why = label(ipa, tag, lang_group)
+                lab, why = label(label_rules.fix_ipa(word, ipa, tag), tag, lang_group)
                 if lab is None:
                     c['drop_' + why[0]] += 1
                     bad[why[1]] += 1
@@ -539,7 +539,7 @@ def main():
     tag_of = {b: t for t, b in tags.items()}
     for bcp in sorted(counts):
         counts[bcp]['own_readings'] = own_readings.apply(
-            splits_out, bcp, lambda ipa: label(ipa, tag_of.get(bcp, bcp), lg),
+            splits_out, bcp, lambda word, ipa: label(label_rules.fix_ipa(word, ipa, bcp), tag_of.get(bcp, bcp), lg),
             add_to='espeak' if bcp in model_only else 'train')
 
     for split, per_lang in splits_out.items():

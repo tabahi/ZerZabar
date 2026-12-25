@@ -10,7 +10,7 @@ and zerzabar/pins.py for fixing the reading of a word.
 The top-level names load on first use, so `from zerzabar import lang_codes` (a
 dataset loader labelling clips) does not import torch.
 """
-__version__ = '0.1.6'
+__version__ = '0.1.7'
 
 __all__ = ['G2P', 'Languages', 'Result', 'UnsupportedLanguageError', 'PinError', 'HeteronymWarning',
            'MarkWarning', '__version__']

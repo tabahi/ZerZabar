@@ -6120,3 +6120,18 @@ de	engagements	ʔɛŋɑɡemˈɛnts
 de	aufweist	ʔˈaofvaɪst
 de	isolation	ʔizolɑtsĭˈoːn
 de	überdurchschnittlich	yːbɐdˈʊʁçʃnɪtlɪç
+# ur, 2026-12-25: readings the maintainer corrected by ear while training the Urdu voice (urduTTS, pins_ur.tsv). ختم only: the pattern sounded wrong on شکل and اصل.
+ur	ختم	xˈʌtəm
+ur	خواہش	xˈaːhɪʃ
+ur	پھول	pʰˈuːl
+ur	بھیگ	bʰˈiːɡ
+ur	چھٹی	cʰˈʊʈi
+ur	دھلے	dʰˈʊleː
+ur	کھلیں	kʰˈʊlẽː
+ur	بک	bˈʊk
+ur	کھینچی	kʰˈẽːci
+ur	دیے	dˈiːeː
+ur	پینسٹھ	pˈẽːsəʈʰ
+ur	آرہا	ˈaːrʌhaː
+# ur, 2026-12-25: the network reads it jˈɔn, and it is not in the shipped dictionary.
+ur	یوں	jˈũː

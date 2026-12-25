@@ -459,10 +459,14 @@ def rollup(langs, include_excluded=False):
 # has one).
 #
 # Deterministic: ties break on gold index, and the list is emitted in gold
-# index order, so it depends on the counts and COVERAGE and nothing else.
+# index order (then APPENDED), so it depends on the counts and COVERAGE and nothing else.
 # ---------------------------------------------------------------------------
 
 COVERAGE = 0.999
+
+# Tokens added to a group's list after its models were released, in the order they were added. They stay at the
+# end, out of gold order: every index before them keeps its meaning.
+APPENDED = {'abjad': ['ɽ', 'ĩ', 'ũ']}                      # 2026-12-25, for Urdu and Sindhi
 
 
 def pick(counts, coverage):
@@ -497,7 +501,8 @@ def select(langs, lang_groups, coverage=COVERAGE):
                 if s:
                     for t in pick(s['gold'], coverage):
                         by[t].append(f'{code}:{src}')
-        phonemes = sorted(by, key=PI.TOKEN_INDEX.get)
+        added = APPENDED.get(g, [])
+        phonemes = sorted(set(by) - set(added), key=PI.TOKEN_INDEX.get) + added
         tokens = list(PI.SPECIAL_TOKENS) + phonemes
         local = {t: i for i, t in enumerate(tokens)}
         unk = local[PI.UNK]

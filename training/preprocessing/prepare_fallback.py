@@ -234,7 +234,7 @@ def main():
         report.append((lang, role, ' '.join(files), len(words), c, bad))
 
     for lang in new:
-        own_readings.apply({'all': new}, lang, label_gold, add_to='all')
+        own_readings.apply({'all': new}, lang, lambda word, ipa: label_gold(ipa), add_to='all')
     splits = {s: {} for s in ('train', 'valid', 'test')}
     for lang, words in new.items():
         if lang in held_langs:

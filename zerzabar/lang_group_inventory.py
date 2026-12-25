@@ -6,7 +6,8 @@ a SUBSET of the 270 gold tokens (see mappings/lang_group_inventories.json,
 built by scripts/create_phoneme_inventories.py). The .gs.json files keep gold
 indices only; the conversion happens here, at load time, so the lists can be
 regenerated -- a different coverage target, a language added to EXCLUDED_ISO --
-without rewriting any .gs.json.
+without rewriting any .gs.json. A list is in gold order, except tokens added after
+models were released: those are at the end (abjad: ɽ ĩ ũ).
 
 "Language group" (lang_group) is never shortened to "group" in this repo:
 "phoneme group" (phg, phoneme_features.GROUPS) is the other meaning.

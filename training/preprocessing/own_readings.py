@@ -26,13 +26,13 @@ def load(path=PATH):
 
 def apply(splits, lang, label, add_to='train'):
     """Replace the readings in {split: {lang: {word: [label, ...]}}}, in place, in whichever
-    split has the word; a word no split has goes to `add_to`. label(ipa) -> (label, reason).
+    split has the word; a word no split has goes to `add_to`. label(word, ipa) -> (label, reason).
     -> number of words."""
     words = load().get(lang, {})
     for w, ipas in words.items():
         labs = []
         for ipa in ipas:
-            lab, why = label(ipa)
+            lab, why = label(w, ipa)
             if lab is None:
                 raise SystemExit(f'{PATH}: {lang} {w} {ipa}: {why}')
             labs.append(lab)

@@ -5,6 +5,25 @@ lists of local tokens and their layers. Used by prepare_dicts for every split, s
 train, valid and test follow one convention. Pins (model/pins.py) are not changed:
 a pin is the user's own choice.
 
+`fix_ipa` runs before the label is made, on the IPA string, where that string still says
+something the label no longer does (the dot of eSpeak NG's r.). Every reader of Urdu and
+Sindhi IPA calls it: the dictionaries, the eSpeak NG rows, sources/own_readings.tsv, the
+lexicon of a model file.
+
+Urdu and Sindhi (eSpeak NG output):
+
+    r. in a word spelled with ڑ (ur) or ڙ (sd)   -> ɽ   eSpeak's name for the sound; "." is a syllable
+                                                        break elsewhere (ipa.BOUNDARIES), which left r.
+                                                        ڑھ is ɽ h, two tokens
+
+Urdu only:
+
+    final ں, read as i u e o a + n               -> ĩ ũ ẽ õ ã, no n; length and stress stay. Other vowels
+                                                        (ə, ʌ) and consonants before the n: left as they are
+    a stop + h, spelled with ھ (پھر phˈɪr)       -> pʰ bʰ tʰ ... one token, as in most words; with ہ or ح
+                                                        (بدحال) it is two sounds and stays
+    ʂ (ص)  ʐ ð (ظ ذ)                             -> s  z   one sound each in Urdu
+
 pt-BR (Wiktionary por-bz) lists several regional readings per word, while test
 words usually keep one of them at random: acabar a k a b a ʁ / ɹ / ɻ / χ,
 abacate ...t e / t i / t͡ʃ i. The rule writes every word in one reference accent
@@ -21,6 +40,34 @@ variants collapse:
     s, z before a consonant / end ʃ ʒ -> s z
     l, ɫ before a consonant / end -> w
 """
+
+import re
+
+RETROFLEX_R = {'urd': 'ڑ', 'ur': 'ڑ', 'snd': 'ڙ', 'sd': 'ڙ'}      # dictionary tag or BCP 47 code -> letter
+URDU = frozenset({'urd', 'ur'})
+NASAL = {'i': 'ĩ', 'u': 'ũ', 'e': 'ẽ', 'o': 'õ', 'a': 'ã'}
+_FINAL_N = re.compile('(?<![\u0361\u035c])([iueoa])([ːˑ]?)n$')     # not the second half of a diphthong
+_TRAILING = re.compile(r'[\W_]+$')                                 # a quote or an invisible joiner after the word
+_ASPIRATES = [(letter + 'ھ', stop, re.compile(f'{stop}(?:ʰ|hh?)'))
+              for letter, stop in zip('پبتٹچجدڈکگ', 'pbtʈcɟdɖkɡ')]
+_URDU_MERGE = str.maketrans({'ʂ': 's', 'ʐ': 'z', 'ð': 'z'})
+
+
+def fix_ipa(word, ipa, tag):
+    """The IPA of `word` after the rules above (the same string for any other language)."""
+    letter = RETROFLEX_R.get(tag)
+    if letter and letter in word:
+        ipa = ipa.replace('r.', 'ɽ')
+    if tag in URDU:
+        ipa = ipa.strip().translate(_URDU_MERGE)
+        for spelled, stop, sound in _ASPIRATES:
+            n = word.count(spelled)
+            if n and len(sound.findall(ipa)) == n:               # else a stop + ہ is in the word too: unclear which
+                ipa = sound.sub(stop + 'ʰ', ipa)
+        if _TRAILING.sub('', word).endswith('ں'):
+            ipa = _FINAL_N.sub(lambda m: NASAL[m.group(1)] + m.group(2), ipa)
+    return ipa
+
 
 PT_BR_VOWELS = frozenset('a e i o u ɐ ɛ ɔ ɪ ʊ ã ẽ ĩ õ ũ ɐ̃'.split())
 PT_BR_RHOTICS = frozenset('ʁ h χ x ɦ ɹ ɻ r'.split())

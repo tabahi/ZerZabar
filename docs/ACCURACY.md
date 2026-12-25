@@ -15,12 +15,12 @@ Note that these scores do not reflect the actual performance of Zerzabar. Zerzab
 | group | lang | words | sounds | full | CharsiuG2P | model |
 |---|---|---:|---:|---:|---:|---|
 | abjad | ar | 317 | 60.9 | 60.6 | – | `v001_abjad_p` |
-| abjad | fa | 498 | 75.1 | 75.1 | 59.2 | `v001_abjad_o` |
-| abjad | ps | 500 | 98.0 | 98.0 | – | `v001_abjad_o` |
-| abjad | sd | 499 | 99.2 | 99.2 | 97.0 | `v001_abjad_o` |
-| abjad | syc | 447 | 13.2 | 13.2 | 15.7 | `v001_abjad_o` |
-| abjad | ug | 500 | 99.8 | 99.8 | 99.6 | `v001_abjad_o` |
-| abjad | ur | 497 | 92.0 | 90.9 | 81.9 | `v001_abjad_o` |
+| abjad | fa | 498 | 75.5 | 75.5 | 59.2 | `v001_abjad_s` |
+| abjad | ps | 500 | 98.0 | 98.0 | – | `v001_abjad_s` |
+| abjad | sd | 499 | 99.0 | 99.0 | 97.0 | `v001_abjad_s` |
+| abjad | syc | 447 | 13.9 | 13.9 | 15.7 | `v001_abjad_s` |
+| abjad | ug | 500 | 99.8 | 99.8 | 99.6 | `v001_abjad_s` |
+| abjad | ur | 498 | 90.6 | 90.0 | 81.9 | `v001_abjad_s` |
 | brahmic | hi | 495 | 87.7 | 87.7 | 84.4 | `v001_brahmic_a` |
 | brahmic | or | 500 | 99.4 | 99.4 | 99.0 | `v001_brahmic_a` |
 | brahmic | sa | 483 | 81.8 | 80.1 | 81.4 | `v001_brahmic_a` |

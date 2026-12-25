@@ -82,12 +82,28 @@ def write_report(path, cfg, tallies, split, step, n_params):
     print('wrote', path)
 
 
-def init_weights(model, path, vocab):
+OUTPUT_ROWS = ('tgt_emb.weight', 'out.weight', 'out.bias', 'ctc_out.weight', 'ctc_out.bias')     # one row per output id
+
+
+def add_output_rows(sd, old, new, like):
+    """The state dict of a model whose output vocabulary `old` was extended at the end (`new`): its rows stay, and each
+    added token starts as a copy of the token `like` names for it (cfg.init_new_tokens: {ɽ: r})."""
+    if new[:len(old)] != old:
+        raise SystemExit('init_new_tokens: the output vocabulary is not the old one with tokens added at the end')
+    rows = list(range(len(old))) + [old.index(like[t]) for t in new[len(old):]]
+    return {k: v[rows] if k in OUTPUT_ROWS else v for k, v in sd.items()}
+
+
+def init_weights(model, path, vocab, like=None):
     """Copy weights from a Lightning .ckpt or a model .pt into `model`, tensor by
     tensor where names and shapes match; everything else keeps its new init."""
     b = torch.load(path, map_location='cpu', weights_only=False)
     if b.get('format') in FORMATS:
         sd, other_hash = b['state_dict'], b['vocab'].get('hash')   # float16 in model files: own.update casts
+        if like and b['vocab']['output'] != vocab.out_tokens:
+            if b['vocab']['input'] != vocab.in_tokens:
+                raise SystemExit(f'{path}: another input vocabulary')
+            sd, other_hash = add_output_rows(sd, b['vocab']['output'], vocab.out_tokens, like), None
     else:
         pre = 'ema_model.' if any(k.startswith('ema_model.') for k in b['state_dict']) else 'model.'
         sd = {k[len(pre):]: v for k, v in b['state_dict'].items() if k.startswith(pre)}
@@ -129,7 +145,7 @@ def main():
     lit = G2PLit(cfg, dm.vocab)
     lit.evalsets = dm.evalsets
     if cfg.init_from and not a.resume:
-        init_weights(lit.model, cfg.init_from, dm.vocab)
+        init_weights(lit.model, cfg.init_from, dm.vocab, cfg.get('init_new_tokens'))
         if lit.ema_decay:
             lit.ema_model.load_state_dict(lit.model.state_dict())
     n_params = lit.model.n_params()

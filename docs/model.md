@@ -81,7 +81,7 @@ All models share the architecture and differ in width and vocabulary.
 | thai_khmer | 128 | 4 | 512 | 75 | 46 | 1.7M |
 | vietnamese | 128 | 4 | 512 | 103 | 59 | 1.7M |
 | japanese | 256 | 4 | 1024 | 5,483 | 31 | 7.9M |
-| abjad, and its Arabic fine-tune | 384 | 6 | 1536 | 135 | 93 | 14.8M |
+| abjad, and its Arabic fine-tune | 384 | 6 | 1536 | 135 | 96 (the Arabic fine-tune: 93) | 14.8M |
 | brahmic | 384 | 6 | 1536 | 178 | 99 | 14.8M |
 | cyrillic, and its Russian fine-tune | 384 | 6 | 1536 | 106 | 130 | 14.8M |
 | other_alphabetic | 384 | 6 | 1536 | 1,965 | 107 | 15.5M |

@@ -8490,7 +8490,7 @@
     "ur"
    ],
    "excluded_langs": [],
-   "n_tokens": 90,
+   "n_tokens": 93,
    "tokens": [
     "<blank>",
     "SIL",
@@ -8581,7 +8581,10 @@
     "ɡʰ",
     "ɟʰ",
     "ɖʰ",
-    "ʌ̃"
+    "ʌ̃",
+    "ɽ",
+    "ĩ",
+    "ũ"
    ],
    "gold_index": [
     0,
@@ -8673,7 +8676,10 @@
     246,
     250,
     251,
-    263
+    263,
+    154,
+    167,
+    204
    ],
    "gold_to_local": [
     0,
@@ -8830,7 +8836,7 @@
     3,
     75,
     76,
-    3,
+    90,
     3,
     3,
     3,
@@ -8843,7 +8849,7 @@
     3,
     3,
     3,
-    3,
+    91,
     3,
     3,
     3,
@@ -8880,7 +8886,7 @@
     3,
     3,
     3,
-    3,
+    92,
     82,
     3,
     3,
@@ -9600,7 +9606,18 @@
     ],
     "ʌ̃": [
      "sd:fleurs"
-    ]
+    ],
+    "ɽ": [],
+    "ĩ": [],
+    "ũ": []
+   },
+   "appended": {
+    "tokens": [
+     "ɽ",
+     "ĩ",
+     "ũ"
+    ],
+    "note": "Added 2026-12-25 for Urdu and Sindhi, after models with the first 90 tokens were released: at the end, out of gold order, so that those keep their index."
    }
   },
   "brahmic": {

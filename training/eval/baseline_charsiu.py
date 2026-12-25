@@ -33,6 +33,7 @@ sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, 'training', 'preprocessing'))
 
 import json                                                     # noqa: E402
+from label_rules import fix_ipa                                 # noqa: E402
 from prepare_dicts import label                                 # noqa: E402
 
 
@@ -117,7 +118,7 @@ def main():
             with open(os.path.join(out_dir, split, bcp + '.tsv'), 'w', encoding='utf-8') as f:
                 f.write('word\tipa\tph\tstress\tlength\tok_ph\tok_ph_st\tok_all\tedits\n')
                 for w, ipa in zip(wl, ipas):
-                    lab, _ = label(ipa or '', tag, lg, keep_unk=True)
+                    lab, _ = label(fix_ipa(w, ipa or '', tag), tag, lg, keep_unk=True)   # the references went through it too
                     pred = None if lab is None else lab[:3]
                     r = score(pred, words[w])
                     for k, v in r.items():

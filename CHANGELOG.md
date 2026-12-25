@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
+## 0.1.7 Unreleased
+
+- **Added:** three tokens at the end of the abjad group's list: `ɽ` (90), `ĩ` (91), `ũ` (92). Tokens 0 to 89, the other groups and the 270 gold
+  tokens are unchanged. An aligner trained on 90 abjad tokens does not fit the new list; BFA refuses it.
+- **Changed:** Urdu and Sindhi: ڑ and ڙ are `ɽ`, not `r` (لڑکی `lˈʌɽkˌiː`). Urdu only: a final ں makes the vowel nasal instead of adding `n` (نہیں `nahˈĩː`),
+  ص is `s`, ظ and ذ are `z`, and an aspirate that eSpeak NG split is one sound (بھولی `bʰˈuːli`, was `bhˈuːli`). Needs the new abjad model, `v001_abjad_s`.
+- **Added:** 12 Urdu readings corrected by ear (ختم, خواہش, پھول, ...) and یوں, in `sources/own_readings.tsv`.
+- **Changed:** the abjad model is retrained from the last one. On the corrected test words Urdu goes from 84.9% to 90.3% right and Sindhi from 94.6% to 99.0%
+  (network alone); Persian, Pashto, Syriac and Uyghur stay within a point. Arabic keeps its own model.
+
 ##  0.1.6 Unreleased
 
 - **Added:** `G2P(offline=True)` takes every Hugging Face Hub file from the cache (`$HF_HOME`) only and never the network: the models, and with
