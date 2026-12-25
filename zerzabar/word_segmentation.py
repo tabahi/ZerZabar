@@ -11,7 +11,6 @@ everything that turns text into words should call it.
     lang       backend                                package
     th         newmm + TCC repair + ๆ expansion       pythainlp
     km         CRF segmenter + ៗ expansion            khmer-nltk
-    my         syllable-based segmenter               pyidaungsu
     ja         UniDic morphemes, fed as katakana      fugashi, unidic-lite
     zh         longest match on sources/base_dicts/zho-{s,t}.tsv   (none)
     yue        HKCanCor-trained segmenter             pycantonese
@@ -26,7 +25,7 @@ installed" would give the same corpus different labels on different machines.
 
 The backends were chosen by running the model, not by counting how many
 segmented words are keys of sources/base_dicts/<tag>.tsv. That count rewards splitting
-into the model's training words, and for Thai, Khmer and Burmese those splits
+into the model's training words, and for Thai and Khmer those splits
 change the pronunciation: the whole word is read correctly, its pieces are
 not (see each section below). The test sets were FLEURS dev for Thai, and a
 dozen everyday and news sentences per language, written for this purpose,
@@ -48,14 +47,10 @@ DICTS_DIR = os.path.join(_REPO_ROOT, 'sources', 'base_dicts')
 # ---------------------------------------------------------------------------
 
 # Characters that join a word besides letters and digits: apostrophes and the
-# internal hyphen, and four Burmese symbols that Unicode files as punctuation
-# (Po) but that are words read aloud, each with its own sources/base_dicts/bur.tsv entry:
-# ၌ n̥aɪʔ (locative), ၍ jwḛ (conjunctive), ၎ ləɡáʊɴ, ၏ ʔḭ (genitive). ၏ is
-# common in formal text (မြန်မာနိုင်ငံ၏ "of Myanmar"); treated as punctuation,
-# it was silently deleted. They occur in no other script. Also ZWNJ (U+200C),
+# internal hyphen. Also ZWNJ (U+200C),
 # which joins the parts of one Persian word (می‌خواهم) and is in 371 entries of
 # sources/base_dicts/fas.tsv: as a separator it cut those words in two.
-_WORD_EXTRA = frozenset("'’-၌၍၎၏\u200c")
+_WORD_EXTRA = frozenset("'’-\u200c")
 
 # Combining marks are word characters. This is not a detail: Python's `\w`
 # follows str.isalnum(), which is False for every category Mn/Mc mark, so a
@@ -168,9 +163,9 @@ def _expand_repeat(mark):
     return post
 
 
-# Khmer coeng and the Burmese virama join the next consonant into a stack, so
+# Khmer coeng joins the next consonant into a stack, so
 # a boundary right after one is inside a syllable.
-_STACKERS = frozenset('្္')
+_STACKERS = frozenset('្')
 
 
 def _merge_broken_syllables(tokens):
@@ -258,48 +253,6 @@ def _load_khmer(tag):
 
     def seg(chunk):
         return _merge_broken_syllables(word_tokenize(chunk, return_tokens=True))
-
-    return seg
-
-
-# ---------------------------------------------------------------------------
-# Burmese
-#
-# pyidaungsu's word tokenizer (0.8 ms per sentence). Its words are often longer
-# than sources/base_dicts/bur.tsv entries (4.6k), and for 10 of 16 such words the whole
-# differs from its dictionary parts. The whole is right: Burmese voices the
-# onset of a syllable joined to the one before it, and reduces a bound first
-# syllable to ə. Both only happen inside the unit the model is given:
-#
-#   ထမင်းစား  whole tʰəmɪ́ɴzá   parts tʰəmɪ́ɴ sá     (voicing, s -> z)
-#   ကောင်းတယ်  whole káʊɴdɛ̀     parts káʊɴ tɛ̀       (voicing, t -> d)
-#   အသစ်       whole ʔəθɪʔ     parts ʔa̰ θɪʔ        (reduction)
-#
-# So its tokens are used whole. The suffix symbols ၏ ၍ ၌ come out as tokens of
-# their own, and the model reads them alone as noise (၏ kʰɛ̝, ၍ kwḛ, ၌ la̰).
-# They are joined to the preceding word, as in their dictionary entries
-# (သွား၍, ကြိုဆိုပါ၏): သွား၍ gives the correct θwájwḛ, and နိုင်ငံ၏ gives
-# nàɪɴŋàɴjɛ̰, with ၏ read as the colloquial genitive jɛ̰. ၎ begins a word and
-# is left alone.
-#
-# Burmese remains in lang_codes.EXCLUDED_ISO: its tone is written with
-# diacritics, so the tone layer stays empty.
-# ---------------------------------------------------------------------------
-
-_MY_SUFFIXES = frozenset('၏၍၌')
-
-
-def _load_burmese(tag):
-    from pyidaungsu import tokenize
-
-    def seg(chunk):
-        out = []
-        for t in _merge_broken_syllables(tokenize(chunk, form='word')):
-            if out and t in _MY_SUFFIXES:
-                out[-1] += t
-            else:
-                out.append(t)
-        return out
 
     return seg
 
@@ -474,7 +427,6 @@ def _load_mandarin(tag):
 _BACKENDS = {
     'tha': ('pythainlp', _load_thai),
     'khm': ('khmer-nltk', _load_khmer),
-    'mya': ('pyidaungsu', _load_burmese),
     'jpn': ('fugashi unidic-lite', _load_japanese),
     'yue': ('pycantonese', _load_cantonese),
     'zho': (None, _load_mandarin),

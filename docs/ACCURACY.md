@@ -203,7 +203,6 @@ Note that these scores do not reflect the actual performance of Zerzabar. Zerzab
 | fallback | mqs | 17 | 100.0 | 100.0 | – | `v001_fallback_all_c` |
 | fallback | mr | 54 | 83.3 | 81.5 | – | `v001_fallback_all_c` |
 | fallback | mww | 8 | 100.0 | 100.0 | – | `v001_fallback_all_c` |
-| fallback | my | 288 | 72.2 | 72.2 | – | `v001_fallback_all_c` |
 | fallback | nap | 33 | 48.5 | 45.5 | – | `v001_fallback_all_c` |
 | fallback | nci | 69 | 47.8 | 37.7 | – | `v001_fallback_all_c` |
 | fallback | nds | 16 | 31.2 | 18.8 | – | `v001_fallback_all_c` |

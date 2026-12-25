@@ -98,7 +98,7 @@ YEAR_LANGS = {'en', 'de', 'nl', 'da', 'nb'}
 # Languages whose decimal separator is '.'; everywhere else it is ','.
 DECIMAL_POINT = {'en', 'ja', 'ko', 'zh', 'zh-Hant', 'yue', 'nan', 'th', 'hi',
                  'ta', 'or', 'sa', 'ur', 'sd', 'ms', 'tl', 'sw', 'ga', 'mt',
-                 'mi', 'cy', 'my', 'ug', 'fa', 'am', 'he',
+                 'mi', 'cy', 'ug', 'fa', 'am', 'he',
                  'bn', 'kn', 'te'}
 
 # Ordinal written as "9." (followed by a word).
@@ -204,7 +204,6 @@ DIGITS = {
     'zh': '零 一 二 三 四 五 六 七 八 九',
     'zh-Hant': '零 一 二 三 四 五 六 七 八 九',
     'yue': '零 一 二 三 四 五 六 七 八 九',
-    'my': 'သုည တစ် နှစ် သုံး လေး ငါး ခြောက် ခုနစ် ရှစ် ကိုး',
 }
 DIGITS = {k: unicodedata.normalize('NFC', v.lower()).split(' ') for k, v in DIGITS.items()}
 

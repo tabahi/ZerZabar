@@ -66,8 +66,26 @@ jobs:
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "$(ls dist/*.whl)[hub]"
+      # GitHub's runners share IP addresses, and the Hub limits downloads without a login per address (error 429). So the
+      # models are kept between runs (used as they are if the Hub refuses), and a refused download is tried again later.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: hf-models-1
+      - name: Download the models
+        working-directory: ${{ runner.temp }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}      # optional: a read token has a limit of its own
+        run: |
+          for wait in 120 300 0; do
+            python -c "import zerzabar; zerzabar.G2P().ipa('hello', 'en')" && exit 0
+            sleep $wait
+          done
+          exit 1
       - name: Smoke test
         working-directory: ${{ runner.temp }}      # away from the source tree: the installed package is tested
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python - <<'EOF'
           import zerzabar

@@ -112,11 +112,11 @@ def _needs_fallback(g):
 
 @needs_models
 @pytest.mark.parametrize('code, want', [
-    ('ro', 'ro'), ('ron', 'ro'), ('ro-MD', 'ro'), ('ar-EG', 'ar'), ('ara', 'ar'), ('ar-SA', 'ar'), ('iw', 'he'), ('my', 'my'),   # own tag
+    ('ro', 'ro'), ('ron', 'ro'), ('ro-MD', 'ro'), ('ar-EG', 'ar'), ('ara', 'ar'), ('ar-SA', 'ar'), ('iw', 'he'),   # own tag
     ('xx', 'und'), ('tlh', 'und'), ('und', 'und'), ('pa-Arab', 'und'),                          # unknown language
     # a group model has the language (variant or code unknown), Han script, or no language code: not a guess
     ('en-AU', None), ('zh-TW', None), ('cmn-TW', None), ('hr-BA', None), ('ger', None), ('cze', None),
-    ('nan', None), ('wuu', None), ('english', None), ('', None),
+    ('nan', None), ('wuu', None), ('my', None), ('my-MM', None), ('bur', None), ('mya', None), ('english', None), ('', None),
 ])
 def test_fallback_codes(g, code, want):
     import zerzabar
@@ -197,6 +197,22 @@ def test_srt(g):
     seg = out['segments'][0]
     assert out['lang'] == 'en' and seg['phonemes'][0] == seg['phonemes'][-1] == 'SIL'
     assert sum(seg['gold_ph_count']) == len(seg['gold_ph'])
+    assert out['tonal'] is False
+    with open(src, 'w') as f:
+        json.dump({'lang': 'zh', 'segments': [{'start': 0, 'end': 1, 'text': '你好'}]}, f)
+    out = phonemize_srt(g, src, dst)
+    assert out['tonal'] is True and any(out['segments'][0]['tone'])
+
+
+@needs_models
+def test_tonal(g):
+    """`tonal` is True for exactly the languages whose dictionary writes the tones of its words."""
+    import numpy as np
+    for lang in g.langs:
+        m = g.model(lang)
+        ids = m.lexicon._table(lang)['\0arrays'][1]
+        toned = [i for i, t in m.vocab.marker_tone.items() if m.vocab.tone_vocab[t]]
+        assert g.lang_info(lang)['tonal'] == (np.isin(ids, toned).sum() >= m.lexicon.size(lang)), lang
 
 
 def test_numbers_fallback_languages():
@@ -238,41 +254,49 @@ def test_preposition_voicing(g):
 
 
 def test_heteronym_table():
-    """The table and its descriptions need no model."""
+    """The table, the senses as the teacher of heteronyms_auto is told them, and its classifiers need no model."""
+    from heteronym_teacher import described
     from zerzabar.heteronyms import Heteronyms
+    from zerzabar.readings import ReadingPicker
     h = Heteronyms()
     assert h.table['en']['record'] == {'noun': 'ɹˈɛkɝd', 'verb': 'ɹɪkˈɔɹd'}
     assert h.readings('en', 'learned')[0] == 'ɫɝnd'
     assert h.readings('fr', 'est') == ['ɛ', 'ɛst'] and h.readings('fr', 'président')[0] == 'pʁezidɑ̃'
     for lang in h.langs():
         for word in h.table[lang]:
-            described = h.described(lang, word)
-            assert all(text for _, text in described), word       # every reading can be put to the model
-            assert len({text for _, text in described}) == len(described), word
+            senses = described(h, lang, word)
+            assert all(text for _, text in senses), word          # every reading can be put to the teacher
+            assert len({text for _, text in senses}) == len(senses), word
+    picker = ReadingPicker()
+    for lang, words in picker.words.items():
+        for word, (first, ipas) in words.items():                 # the classifiers know the readings of the table
+            assert sorted(ipas) == sorted(h.readings(lang, word)), word
+            assert first + len(ipas) - 1 <= len(picker.bias[picker.meta['uses'][lang]]), word
 
 
 class _Asked:
-    """Stands in for the language model: answers with the second reading and keeps the questions."""
+    """Stands in for the classifiers of heteronyms_auto: picks the second reading and keeps the questions."""
 
-    def __init__(self):
-        self.questions = []
+    def __init__(self, g2p):
+        from zerzabar.readings import ReadingPicker
+        self.readings, self.knows, self.questions = g2p.heteronyms.readings, ReadingPicker().knows, []
 
-    def choose(self, lang, sentence, word, descriptions):
-        self.questions.append((sentence, word, len(descriptions)))
-        return 1
+    def pick(self, lang, words, i, norm):
+        self.questions.append((list(words), i))
+        return self.readings(lang, norm)[1]
 
 
 @needs_models
 def test_heteronyms():
-    """Off by default: the usual reading. Auto: the model is asked about the word in its sentence."""
+    """Off by default: the usual reading. Auto: the classifiers are asked about the word in its sentence."""
     import zerzabar
     off = zerzabar.G2P(heteronyms_warn=False)
-    assert off.phonemize('he has read', 'en').ipa[2] == 'ɹˈid' and off._language_model is None
+    assert off.phonemize('he has read', 'en').ipa[2] == 'ɹˈid' and off._picker is None
     own = zerzabar.G2P(heteronyms_auto=True)
-    own._language_model = model = _Asked()
+    own._picker = model = _Asked(own)
     r = own.phonemize('He has read it', 'en').check()
     assert r.ipa[2] == 'ɹˈɛd' and r.source[2] == 'context'
-    assert model.questions == [('He has [read] it', 'read', 2)]
+    assert model.questions == [(['He', 'has', 'read', 'it'], 2)]
     assert [(h['reading'], h['by']) for h in r.heteronyms] == [(2, 'context')]
     assert own.ipa('read', 'en') == 'ɹˈid' and len(model.questions) == 1        # a word on its own is not asked
     assert own.phonemize('to read', 'en', rules=False).ipa[1] == off.ipa('read', 'en', rules=False)
@@ -329,10 +353,10 @@ def test_french_heteronyms():
     assert off.ipa('intentions', 'fr') == 'ɛ̃tɑ̃sjɔ̃'                        # the dictionary had only the verb's
     assert off.ipa('un', 'fr') == 'œ̃' and off.ipa('fils^2', 'fr') == 'fil'       # fil: not in the dictionary
     own = zerzabar.G2P(heteronyms_auto=True)
-    own._language_model = model = _Asked()
+    own._picker = model = _Asked(own)
     r = own.phonemize('les poules couvent', 'fr').check()
     assert r.ipa[2] == 'kuv' and r.source[2] == 'context'
-    assert own.phonemize('il n\'y en a plus', 'fr').ipa[-1] == 'ply' and len(model.questions) == 1    # LM_SKIP
+    assert own.phonemize('c\'est évident', 'fr').ipa[-1] == 'evidɑ̃' and len(model.questions) == 1    # not covered
 
 
 @needs_models
@@ -344,11 +368,12 @@ def test_urdu_heteronyms():
     assert off.ipa('اس', 'ur') == 'ɪs' and off.ipa('اس^2', 'ur') == 'ʊs'       # two readings, not in the table
     for word in off.heteronyms.table['ur']:                  # the default is used only for a lexicon word
         assert off.phonemize(word, 'ur').source == ['lexicon'], word
+    assert off.variants('میل', 'ur') == ['mˈeːl', 'mˈiːl', 'mˈɛːl']
     own = zerzabar.G2P(heteronyms_auto=True)
-    own._language_model = model = _Asked()
+    own._picker = model = _Asked(own)
     r = own.phonemize('خدا کی قسم', 'ur').check()
     assert r.ipa[2] == 'qˈʌsəm' and r.source[2] == 'context'
-    assert own.phonemize('اس نے کام کیا', 'ur').ipa[-1] == 'kɪjˈaː' and len(model.questions) == 1    # LM_SKIP
+    assert own.phonemize('یہ کیا ہے', 'ur').ipa[1] == 'kjˈaː' and len(model.questions) == 2
 
 
 @needs_models
@@ -365,11 +390,19 @@ def test_mandarin_readings_and_heteronyms():
         for word in off.heteronyms.table[lang]:
             assert off.phonemize(word, lang).source == ['lexicon'], word
     own = zerzabar.G2P(heteronyms_auto=True)
-    own._language_model = model = _Asked()
+    own._picker = model = _Asked(own)
     own.phonemize('他还了书', 'zh')
-    assert len(model.questions) == 1 and '他[还]了书' in str(model.questions[0])       # shown without spaces
-    own.phonemize('快乐的乐', 'zh')
-    assert len(model.questions) == 1                                                  # LM_SKIP
+    assert len(model.questions) == 1
+    for text, ipa in (('快乐的乐', 'lɤ˥˩'), ('音乐的乐', 'ɥœ˥˩'), ('银行的行', 'xɑŋ˧˥'), ('行走的行', 'ɕɪŋ˧˥'), ('长大的长', 'd͡ʐɑŋ˨˩˦'),
+                      ('重复的重', 'ʈʂʰʊŋ˧˥'), ('子弹的弹', 'dan˥˩'), ('首都的都', 'du˥˥')):       # named by the word before, with or without a model
+        assert off.phonemize(text, 'zh').ipa[-1] == own.phonemize(text, 'zh').ipa[-1] == ipa, text
+    assert off.phonemize('音樂的樂', 'zh-Hant').ipa[-1] == 'ɥœ˥˩'
+    assert off.phonemize('音乐的乐，不是快乐的乐', 'zh').ipa[2] == 'ɥœ˥˩'
+    assert off.phonemize('首都的都是外地人', 'zh').ipa[2] == 'doʊ˥˥'
+    assert off.phonemize('消费增长的长效机制', 'zh').ipa[-3] == 'ʈʂʰɑŋ˧˥'
+    assert len(model.questions) == 1
+    own.phonemize('快乐', 'zh')
+    assert len(model.questions) == 1                                                  # a dictionary word: nothing to choose
 
 
 @needs_models
@@ -385,7 +418,7 @@ def test_russian_readings_and_heteronyms():
         assert off.phonemize(word, 'ru').source == ['lexicon'], word
         assert off.ipa(word, 'ru') == off.heteronyms.readings('ru', word)[0], word
     own = zerzabar.G2P(heteronyms_auto=True)
-    own._language_model = model = _Asked()
+    own._picker = model = _Asked(own)
     r = own.phonemize('эти страны', 'ru').check()
     assert r.ipa[1] == 'stranɨ' and r.source[1] == 'context' and len(model.questions) == 1
 
@@ -396,25 +429,64 @@ def test_yo_spelled_as_ye():
     assert spell_yo_as_ye(words) == 1 and words == {'идёт': [[1]], 'идет': [[1]], 'всё': [[2]], 'все': [[3]]}
 
 
-@needs_models
-def test_heteronyms_language_model():
-    """The real model, where llama-cpp-python is installed and the file is already downloaded."""
-    pytest.importorskip('llama_cpp')
+def test_heteronym_prompt():
+    """What the model of heteronyms_auto reads: the sentence twice, the word found in the second copy."""
+    from zerzabar.readings import prompt
+    for lang, words, i in (('en', ['We', 'read', '', 'read', 'it'], 3), ('zh', ['我', '还', '了'], 1), ('en', ['a'] * 80 + ['read'], 80)):
+        text, start, end = prompt(lang, words, i, 2)
+        one = text.split('\n')[0]
+        assert text == one + '\n' + one and text[start:end] == words[i] and start > len(one)
+    assert prompt('en', ['We', 'read', '', 'read', 'it'], 3, 1) == ('We read read it', 8, 12)
+    assert prompt('zh', ['我', '还', '了'], 1, 1) == ('我还了', 1, 2)
+    assert prompt('fr', ['je', 'lis'], 1, 2) == prompt('fr', ['Je', 'lis'], 1, 2) == ('Je lis\nJe lis', 10, 13)
+
+
+@pytest.fixture(scope='module')
+def auto():
+    """The real model of heteronyms_auto, where transformers is installed and the model is already downloaded."""
+    pytest.importorskip('transformers')
     hub = pytest.importorskip('huggingface_hub')
-    from zerzabar import heteronyms as H
-    path = os.environ.get('ZERZABAR_LM') or hub.try_to_load_from_cache(H.LM_REPO, H.LM_FILE, revision=H.LM_REVISION)
-    if not isinstance(path, str):
-        pytest.skip('the language model is not downloaded')
+    from zerzabar.readings import ReadingPicker
+    for e in ReadingPicker().meta['encoders']:
+        if not any(isinstance(hub.try_to_load_from_cache(e['model'], f, revision=e['revision']), str)
+                   for f in ('model.safetensors', 'model.safetensors.index.json')):
+            pytest.skip(f"{e['model']} is not downloaded")
     import zerzabar
-    own = zerzabar.G2P(heteronyms_auto=True, heteronyms_model=path)
-    assert own.phonemize('We stayed inside and read books all afternoon', 'en').ipa[4] == 'ɹˈɛd'
-    assert own.phonemize('I like to read books', 'en').ipa[3] == 'ɹˈid'
-    assert own.phonemize('The wire is made of lead', 'en').ipa[5] == 'ɫˈɛd'
-    assert own.phonemize('Les poules couvent leurs œufs', 'fr').ipa[2] == 'kuv'
-    assert own.phonemize('خدا کی قسم میں سچ بول رہا ہوں', 'ur').ipa[2] == 'qˈʌsəm'
-    assert own.phonemize('Он повесил на дверь замок', 'ru').ipa[4] == 'zɐmok'
-    r = own.phonemize('我借的书已经还了', 'zh')
-    assert r.ipa[r.words.index('还')] == 'xwan˧˥'
+    return zerzabar.G2P(heteronyms_auto=True)
+
+
+@needs_models
+@pytest.mark.parametrize('lang, text, word, ipa', [
+    ('en', 'We stayed inside and read books all afternoon', 'read', 'ɹˈɛd'), ('en', 'I like to read books', 'read', 'ɹˈid'),
+    ('en', 'The wire is made of lead', 'lead', 'ɫˈɛd'), ('en', 'They record the show every week', 'record', 'ɹɪkˈɔɹd'),
+    ('en', 'The painting is full of minute brushstrokes', 'minute', 'maɪnˈut'), ('en', 'Wait a minute please', 'minute', 'mˈɪnət'),
+    ('en', 'The sow lay on her side to nurse', 'sow', 'sˈaʊ'), ('ur', 'جوتے اتار کر پیر دھو لو', 'پیر', 'pˈɛːr'),
+    ('fr', 'Les poules couvent leurs œufs', 'couvent', 'kuv'), ('ur', 'خدا کی قسم میں سچ بول رہا ہوں', 'قسم', 'qˈʌsəm'),
+    ('ur', 'یہ معاہدہ ایک اہم سنگ میل ہے', 'میل', 'mˈiːl'), ('ur', 'ڈاکٹر نے کان کا میل صاف کیا', 'میل', 'mˈɛːl'),
+    ('ur', 'انہوں نے نئے منصوبے کا اعلان کیا', 'کیا', 'kɪjˈaː'), ('ur', 'آپ کا نام کیا ہے', 'کیا', 'kjˈaː'),
+    ('fr', 'il n\'y en a plus', 'plus', 'ply'), ('fr', 'Tu dois manger plus', 'plus', 'plys'),
+    ('fr', 'Nous portions les valises', 'portions', 'pɔʁtjɔ̃'), ('fr', 'Un bouquet de lis blancs', 'lis', 'lis'),
+    ('ru', 'Он отошёл от окна', 'окна', 'ɐkna'), ('ru', 'Закрой окна на ночь', 'окна', 'oknə'), ('ru', 'Я мою посуду', 'мою', 'mojʊ'),
+    ('zh', '国王决定迁都到南方', '都', 'du˥˥'), ('zh', '孩子们都睡了', '都', 'doʊ˥˥'), ('zh', '他整天乐呵呵的', '乐', 'lɤ˥˩'), ('zh-Hant', '農民在地裡種菜', '地', 'di˥˩'),
+    ('ru', 'Он повесил на дверь замок', 'замок', 'zɐmok'), ('zh', '我借的书已经还了', '还', 'xwan˧˥'),
+])
+def test_heteronyms_auto(auto, lang, text, word, ipa):
+    r = auto.phonemize(text, lang).check()
+    i = r.words.index(word)
+    assert r.ipa[i] == ipa
+    assert [h['by'] for h in r.heteronyms if h['word_num'] == i] == ['context']
+
+
+@needs_models
+def test_words_written_in_pieces(g):
+    """ملا قات is ملاقات, not the heteronym ملا; only spaces may be between the pieces, and a list of words is kept as given."""
+    assert g.split('وزیر سے ملا قات کی', 'ur') == ['وزیر', 'سے', 'ملاقات', 'کی']
+    assert g.split('ملا ز مین', 'ur') == ['ملازمین'] and g.split('بنا ئے گئے', 'ur') == ['بنائے', 'گئے']
+    r = g.phonemize('وزیر سے ملا قات کی', 'ur').check()
+    assert r.ipa[2] == g.ipa('ملاقات', 'ur') and not r.heteronyms
+    assert g.split('مشرف کا دور، ان کے', 'ur') == ['مشرف', 'کا', 'دور', 'ان', 'کے']
+    assert g.split('وہ مجھے ملا', 'ur') == ['وہ', 'مجھے', 'ملا'] and g.split('ہاتھ یا سر', 'ur') == ['ہاتھ', 'یا', 'سر']
+    assert g.phonemize_words(['ملا', 'قات'], 'ur').words == ['ملا', 'قات']
 
 
 @needs_models

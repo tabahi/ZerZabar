@@ -80,8 +80,7 @@ ISO_DEFAULT_TAG, ISO_BRIDGE = _lc.ISO_DEFAULT_TAG, _lc.ISO_BRIDGE
 SUPPORTED_ISO = _lc.SUPPORTED_ISO
 BCP47_TO_TAG, TAG_TO_BCP47, BCP47_SUFFIXES = (
     _lc.BCP47_TO_TAG, _lc.TAG_TO_BCP47, _lc.BCP47_SUFFIXES)
-TONAL_ISO, TONE_LETTER_ISO = _lc.TONAL_ISO, _lc.TONE_LETTER_ISO
-TONE_DIACRITIC_ISO, PITCH_ACCENT_ISO = _lc.TONE_DIACRITIC_ISO, _lc.PITCH_ACCENT_ISO
+TONAL_ISO, PITCH_ACCENT_ISO = _lc.TONAL_ISO, _lc.PITCH_ACCENT_ISO
 NEEDS_WORD_SEGMENTATION_ISO = _lc.NEEDS_WORD_SEGMENTATION_ISO
 tag_to_iso, bcp47_to_tag = _lc.tag_to_iso, _lc.bcp47_to_tag
 tag_to_bcp47 = _lc.tag_to_bcp47
@@ -268,14 +267,9 @@ class goldG2P:
         """What a reader needs to know about the language itself, so that a
         .gs.json can be interpreted without consulting lang_codes:
 
-            tonal                    lexical tone, as written in the training
-                                     dictionary (lang_codes.TONAL_ISO)
-            tone_layer               the tone reaches `tone`. False for a
-                                     non-tonal language, and for Burmese, whose
-                                     tone is a vowel diacritic (unless
-                                     `tone_diacritics` is set): `tone` is then
-                                     all 0 by construction and should be masked,
-                                     not learned as "no tone"
+            tonal                    the dictionary has tones
+                                     (lang_codes.TONAL_ISO). If False,
+                                     mask `tone`: its 0 is not "no tone"
             needs_word_segmentation  the script does not put spaces between
                                      words (lang_codes.NEEDS_WORD_SEGMENTATION_ISO)
             word_segmenter           the segmenter that produced `words`, with
@@ -285,7 +279,6 @@ class goldG2P:
                                      "words" are whole clauses
         """
         return {'tonal': _lc.is_tonal(tag),
-                'tone_layer': _lc.is_tonal(tag, diacritic_tone=self.tone_diacritics),
                 'needs_word_segmentation': _lc.needs_word_segmentation(tag),
                 'word_segmenter': _ws.segmenter_name(tag)}
 
@@ -472,7 +465,7 @@ class goldG2P:
         Returns a dict. Scope (see `scope`):
             lang      the BCP 47 code used (the instance default if not given)
             g2p_lang  the CharsiuG2P tag it resolved to
-            tonal, tone_layer, needs_word_segmentation, word_segmenter
+            tonal, needs_word_segmentation, word_segmenter
                       (see `lang_flags`)
             n_tones, n_stresses, n_lengths, n_gold_ph, n_gold_phg
         One entry per phoneme, all the same length:
@@ -549,7 +542,7 @@ class goldG2P:
         several gold units; `gold_ph_count` (per phoneme) says how many.
 
             {"audio_path", "lang", "g2p_lang",
-             "tonal", "tone_layer", "needs_word_segmentation", "word_segmenter",
+             "tonal", "needs_word_segmentation", "word_segmenter",
              "n_tones", "n_stresses", "n_lengths", "n_gold_ph", "n_gold_phg",
              "segments": [{"start","end","text","words",
                            "phonemes","tone","stress","length","word_num",

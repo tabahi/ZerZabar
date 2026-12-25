@@ -5,7 +5,7 @@
 - **Spaced scripts** are split at spaces and punctuation. Apostrophes and hyphens belong to a word only inside it:
   `'don't'` gives *don't*, and French and Italian *l'homme*, *dell'anno* stay whole.
 - **Unspaced scripts** are split with a segmenter: pythainlp (Thai), fugashi with UniDic (Japanese), pycantonese
-  (Cantonese), khmer-nltk (Khmer), pyidaungsu (Burmese), and longest match on the dictionary (Mandarin). Japanese words
+  (Cantonese), khmer-nltk (Khmer), and longest match on the dictionary (Mandarin). Japanese words
   come back as their katakana readings (東京 → トーキョー), which is what the model reads. Some fallback languages written
   without spaces, such as Lao and Tibetan, have no segmenter: pass their words to `phonemize_words`.
 - **Numbers** are read out in the language: cardinals, ordinals, years, decimals, percentages. Many fallback languages
@@ -26,7 +26,7 @@
 | `model` | the neural network |
 | `number` | digits read out in words, then each word as above: 1984, 3,5, 21st |
 | `marker`, `inline` | your `word^N` or `[[ipa]]` in the text (`!`, `~` and `=N`, below, leave the source as it was) |
-| `context` | a reading chosen by the neighbouring words: a one-letter Slavic preposition voiced or devoiced by the next word (Russian *к дому* `ɡ`, *в школе* `f`), or a heteronym read by its neighbours or by the language model (below) |
+| `context` | a reading chosen by the neighbouring words: a one-letter Slavic preposition voiced or devoiced by the next word (Russian *к дому* `ɡ`, *в школе* `f`), or a heteronym read by its neighbours or by `heteronyms_auto` (below) |
 
 ### Heteronyms
 
@@ -34,46 +34,60 @@ A *heteronym* is spelled one way and said differently by meaning: English *recor
 the heteronym table get their usual reading: in English the noun, or the verb for words used mostly as verbs (*refuse*,
 *produce*, *live*). The table follows `rules=True`, and a pin wins.
 
-| language | words | examples | default | with the language model |
+| language | words | examples | default | `heteronyms_auto` |
 |---|---|---|---|---|
-| English | 120 | *record*, *live*, *object*, *read*, *lead*; plurals included | 82% | 99% |
-| French | 68 | *est*, *fils*, *couvent*, *os*; verbs like *ils président*, *nous portions* | 51% | 88% |
-| Urdu | 23 | دور (`dˈɔːr` era, `dˈuːr` far), قسم (type, oath), چین (China, peace) | 50% | 91% |
-| Mandarin | 21 | 长 (`ʈʂʰɑŋ˧˥` long, `d͡ʐɑŋ˨˩˦` elder, grow), 还 (still, return), 行 (go, trade) | 53% | 93% |
-| Mandarin, traditional | 19 | the same characters in `zh-Hant` | 53% | 96% |
-| Russian | 102 | *замок* (`zamək` castle, `zɐmok` lock), *стоит*, *все*; *страны* (of the country, countries) | 50% | 87% |
+| English | 120 | *record*, *live*, *object*, *read*, *lead*; plurals included | 83% | 99% |
+| French | 68 | *est*, *fils*, *couvent*, *os*; verbs like *ils président*, *nous portions* | 51% | 94% |
+| Urdu | 23 | دور (`dˈɔːr` era, `dˈuːr` far), قسم (type, oath), چین (China, peace) | 50% | 94% |
+| Mandarin | 21 | 长 (`ʈʂʰɑŋ˧˥` long, `d͡ʐɑŋ˨˩˦` elder, grow), 还 (still, return), 行 (go, trade) | 53% | 99% |
+| Mandarin, traditional | 19 | the same characters in `zh-Hant` | 53% | 99% |
+| Russian | 102 | *замок* (`zamək` castle, `zɐmok` lock), *стоит*, *все*; *страны* (of the country, countries) | 50% | 98% |
 
 The last two columns are the heteronyms read right in hand-written test sentences (`tests/data/heteronyms_*.txt`), which
 use the rarer readings much more than ordinary text does: on 200 Russian news sentences the default was right in 80%. The
 sentences in languages other than English have not been checked by a native reader.
 
 - **English s / z:** *use*, *house*, *close*, *excuse*, *abuse*, *misuse*, *reuse* (and *uses*, *excuses* ...; not *houses*, which has z either way) end in s
-  as a noun or adjective and in z as a verb. The words around them decide, always and without the language model: *we use*
+  as a noun or adjective and in z as a verb. The words around them decide, always, with or without `heteronyms_auto`: *we use*
   `jˈuz`, *the use of* `jˈus`. On 497 book and news sentences read by hand (*misuse*, *reuse* and *excuses* not among them) this was
-  right in 97%, the language model in 85%, the noun reading alone in 73%. Their source and `by` are `context`.
+  right in 97%, the noun reading alone in 73%. Their source and `by` are `context`.
 - **English nouns and verbs** that differ in stress or a vowel (*record*, *subject*, *suspect*, *project*, *estimate*, *separate*; 91
   forms) are read by the words around them too when `heteronyms_auto` is off: *we record* `ɹɪkˈɔɹd`, *the record* `ɹˈɛkɝd`. Where those
   words do not settle it (about a quarter of the time), the word keeps its default reading and `by` is `default`. On 1,039 book and
-  news sentences: 98% right where the rule answered, 93% over all; the default alone 74%, the language model 97%. *read*, *live*, *lead*,
+  news sentences: 98% right where the rule answered, 93% over all; the default alone 74%, `heteronyms_auto` 98%. *read*, *live*, *lead*,
   *wind* and words like them are not covered.
 - **French:** an elided form (*l'est*) is one word and is not in the table.
-- **Urdu:** اس and ان are not in the table, but `اس^2` gives `ʊs`. میں has one reading: the phoneme set cannot tell "in"
+- **Urdu:** a word written in pieces is joined first when one piece looks like a heteronym (ملا قات, *meeting*, is not ملا).
+  اس and ان are not in the table, but `اس^2` gives `ʊs`. میں has one reading: the phoneme set cannot tell "in"
   from "I".
 - **Mandarin:** the table matters only for a character the splitter leaves on its own: 银行 is a dictionary word.
+  A character named by a word that has it is read as in that word: 银行的行, 快乐的乐.
 - **Russian:** stress is not marked, but the reduced vowels show it. A word with ё is also found when it is spelled with
   е (*еще*, *идет*).
 - **German** has no table. *Weg* (`veːk`, way) and *weg* (`vɛk`, away) are told apart by the capital letter.
 - **Other languages** have no table yet.
 
-With `G2P(heteronyms_auto=True)` a language model reads the sentence and picks, and the source is `context` when its
-pick is not the dictionary's first. It needs `llama-cpp-python` (see the README for the install) and downloads a 3.5 GB
-model at the first heteronym. It is asked only about words with other words around them, so not in `ipa` with one word.
-`G2P(heteronyms_model='file.gguf')` uses your own copy of the model. It runs on the [device](#device) of `G2P`, if your
-`llama-cpp-python` was built for that GPU, else on the CPU.
+With `G2P(heteronyms_auto=True)` the whole sentence decides, and the source is `context` when the pick is not the
+dictionary's first. A small language model (Qwen3-0.6B; for Urdu and Russian Qwen3-1.7B) reads the sentence, and logistic regressions on its vector of the
+word pick the reading; they come with the package (`mappings/heteronyms_auto.npz`). It needs `transformers`
+(`pip install "ZerZabar[auto]"`) and downloads 1.5 GB at the first heteronym (4 GB for Urdu and Russian). It is asked only about words with other words
+around them, so not in `ipa` with one word. It runs on the [device](#device) of `G2P`.
 
-The model can be wrong. Words it misread often keep their usual reading even then: French *plus* (`ply`; `plus^2` gives
-`plys`), Urdu کیا (`kɪjˈaː`, "did"; `کیا^2` for "what") and سر, Mandarin 乐 and 藏, and Russian *войны*, *воды*, *слова*,
-*земли*, *села*, *начала* and *часа*.
+The classifiers were trained on sentences of the Leipzig corpora (news and web text) whose readings a larger model
+(Qwen3.5-4B) had labelled. In the languages other than English, fixed phrases and grammar (Russian *от окна* is singular, French *nous portions* a verb) were put
+above its labels, and sentences with the rarer readings were searched for. For these languages, *minute* and *sow*, everyday sentences were written as well. On sentences kept out of training they agree with it this often:
+
+| | English | French | Urdu | Mandarin | traditional | Russian |
+|---|---|---|---|---|---|---|
+| default | 75% | 93% | 92% | 83% | 74% | 83% |
+| `heteronyms_auto` | 95% | 99% | 98% | 95% | 93% | 98% |
+
+For Russian this leaves out the 7% of sentences whose label the grammar rules made doubtful. On 79 other Russian news sentences, about half with
+the rarer reading and marked by Claude, not by a native reader, 92% were right. The same check on unseen Mandarin sentences
+gave 55 of 60, and 48 of 53 in traditional characters: most of the mistakes are a rarer reading picked where the usual one is meant.
+
+They can be wrong, most of all for a reading that such text hardly ever has: French *est* (east). Words they
+read no better than the default keep it, and `by` is then `default`: French *évident*; Russian *муку*; English *subordinates*.
 
 ### Choosing a reading
 
@@ -147,8 +161,7 @@ g.phonemize(text, 'en', rules=False, pins=False)
 | `'cuda'`, `'cuda:1'` | that NVIDIA GPU |
 | `'mps'` | Apple's GPU |
 
-The language model is run by `llama-cpp-python`, which uses a GPU only if it was built for it; a CPU build warns and
-runs on the CPU. MPS has not been tested.
+MPS has not been tested.
 
 ## The neural model
 
@@ -214,7 +227,8 @@ word_num   0   0   0   0   0   1   1   1   1
 | `gold_unmapped` | – | phonemes with no gold token |
 | `lang`, `group`, `model` | – | the language and the model that read it |
 | `approximate` | – | True if the language has no model and the fallback model guessed |
-| `tonal`, `needs_word_segmentation`, `word_segmenter` | – | about the language and how its text was split |
+| `tonal` | – | True if the language's dictionary has tones. If False, `tone` says nothing: mask it in training |
+| `needs_word_segmentation`, `word_segmenter` | – | how the text was split |
 | `n_tones`, `n_stresses`, `n_lengths`, `n_gold_ph`, `n_gold_phg` | – | the size of each index space |
 
 `r.to_dict()` gives a plain dict for JSON, and `r.check()` raises if the layers are not aligned.

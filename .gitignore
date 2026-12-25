@@ -149,6 +149,7 @@ state.md
 !/sources/DICT_LICENSES.tsv
 !/sources/PROVENANCE.tsv
 !/sources/own_readings.tsv
+!/sources/heteronym_sentences.tsv
 !/sources/REMOVED.md
 !/sources/readme.md
 /training_data.tar.xz.tmp

@@ -1,11 +1,11 @@
 """Score the heteronym readings on tests/data/heteronyms_<lang>.txt (hand-written sentences, the right reading marked).
 
-    python scripts/eval_heteronyms.py [--lang fr] [--model PATH] [--auto [--lm FILE.gguf]] [--show N] [--min ACC]
+    python scripts/eval_heteronyms.py [--lang fr] [--model PATH] [--auto] [--show N] [--min ACC]
 
 Each line is `word | sense | sentence` with the target in [brackets]. A sense is a column of mappings/heteronyms.tsv (noun,
 verb, past) or one defined in the file's `#@ word sense ipa` lines. The sentence is split and read as phonemize_words reads
 it; the target's IPA is compared with the sense's. Two readings are scored: `first`, the dictionary's first variant (what
-every word got before 0.1.2: rules=False), and `now`: the default reading, or with --auto the language model's. Exit status 1 if `now` is below --min.
+every word got before 0.1.2: rules=False), and `now`: the default reading, or with --auto the one heteronyms_auto picks. Exit status 1 if `now` is below --min.
 """
 import argparse
 import os
@@ -40,11 +40,10 @@ def main():
     ap.add_argument('--model', default=None, help='models folder (default: as G2P())')
     ap.add_argument('--show', type=int, default=40, help='failures to list')
     ap.add_argument('--min', type=float, default=0.0, help='fail below this accuracy of `now`')
-    ap.add_argument('--auto', action='store_true', help='score heteronyms_auto (needs llama-cpp-python)')
-    ap.add_argument('--lm', help='the GGUF file to use (default: downloaded)')
+    ap.add_argument('--auto', action='store_true', help='score heteronyms_auto (needs transformers)')
     a = ap.parse_args()
     import zerzabar
-    g = zerzabar.G2P(a.model, heteronyms_auto=a.auto, heteronyms_warn=False, heteronyms_model=a.lm)
+    g = zerzabar.G2P(a.model, heteronyms_auto=a.auto, heteronyms_warn=False)
     lang = a.lang
     extra, items = load(DATA.format(lang))
     table = g.heteronyms.table[lang]

@@ -1,4 +1,4 @@
-"""ZerZabar: grapheme-to-phoneme for 253 languages, with stress, length and tone.
+"""ZerZabar: grapheme-to-phoneme for 252 languages, with stress, length and tone.
 
     import zerzabar
     g = zerzabar.G2P()
@@ -10,7 +10,7 @@ and zerzabar/pins.py for fixing the reading of a word.
 The top-level names load on first use, so `from zerzabar import lang_codes` (a
 dataset loader labelling clips) does not import torch.
 """
-__version__ = '0.1.4'
+__version__ = '0.1.5'
 
 __all__ = ['G2P', 'Result', 'UnsupportedLanguageError', 'PinError', 'HeteronymWarning', 'MarkWarning', '__version__']
 

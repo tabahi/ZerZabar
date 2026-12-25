@@ -1,6 +1,6 @@
 # ZerZabar (G2P)
 
-**Text to phonemes, in 253 languages.** It's a _hybrid_ (dictionary + neural) G2P phonemizer.
+**Text to phonemes, in 252 languages.** It's a _hybrid_ (dictionary + neural) G2P phonemizer.
 
 ```python
 import zerzabar
@@ -25,7 +25,7 @@ The existing tools, mainly espeak-ng, are good at English thanks to rules and di
   forced alignment.
 - **One phoneme set for all languages.** Every phoneme maps to a shared inventory of 270 tokens, the one used by the
   [Bournemouth Forced Aligner](https://github.com/speech-industry/bournemouth-forced-aligner).
-- **Heteronyms.** *I read* or *I have read*: a language model can choose from the sentence, in English, French, Urdu,
+- **Heteronyms.** *I read* or *I have read*: the sentence can decide (`heteronyms_auto`), in English, French, Urdu,
   Mandarin and Russian.
 - **You have the last word.** Pin the pronunciation of any word, and it is used before anything else.
 
@@ -39,7 +39,7 @@ The existing tools, mainly espeak-ng, are good at English thanks to rules and di
 | Indic | Hindi, Tamil, Odia, Sanskrit |
 | East and Southeast Asian | Mandarin, Cantonese, Japanese, Korean, Thai, Vietnamese |
 | Other scripts | Greek, Ancient Greek, Armenian, Georgian, Amharic |
-| And 161 more | Romanian, Bengali, Hebrew, Burmese, Khmer, Telugu, Marathi, Nepali, Hausa, Zulu, Yiddish ... |
+| And 160 more | Romanian, Bengali, Hebrew, Khmer, Telugu, Marathi, Nepali, Hausa, Zulu, Yiddish ... |
 
 Any other language gets an approximate reading, flagged as such. See
 [language groups](https://github.com/tabahi/zerzabar/blob/main/docs/lang-groups.md) for the codes and
@@ -53,8 +53,10 @@ Any other language gets an approximate reading, flagged as such. See
 pip install "ZerZabar[all]"
 ```
 
-`[all]` includes model download and the word segmenters. `pip install "ZerZabar[hub]"` is enough for languages written
-with spaces.
+`[all]` includes model download and the word segmenters for Thai, Japanese and Cantonese. `pip install "ZerZabar[hub]"` is
+enough for Mandarin and for languages written with spaces. Two extras are not in `[all]`: `[km]`, the word segmenter for
+Khmer, and `[auto]`, which picks the reading of [heteronyms](#heteronyms) from the sentence. For everything:
+`pip install "ZerZabar[all,auto,km]"`.
 
 **2. Phonemize**
 
@@ -115,39 +117,25 @@ letter, and English words that end in s as a noun and z as a verb (*the use*, *w
 by the words around them. Nouns and verbs like *record*, *subject* and *estimate* are read by the words around them where those
 settle it.
 
-**Experimental: Automatic (English, French, Urdu, Mandarin and Russian).** A language model can choose from the sentence instead:
+**Automatic (English, French, Urdu, Mandarin and Russian).** Or let the whole sentence decide:
 
 ```sh
-pip install "ZerZabar[all]"
-pip install llama-cpp-python huggingface_hub --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+pip install "ZerZabar[all,auto]"
 ```
 
-
-
 ```python
-g = zerzabar.G2P(heteronyms_auto=True) # default: heteronyms_auto=False
+g = zerzabar.G2P(heteronyms_auto=True)    # off by default
 g.phonemize('We stayed inside and read books all afternoon.', 'en').ipa[4]    # 'ɹˈɛd'
 g.phonemize('I like to read books.', 'en').ipa[3]                             # 'ɹˈid'
 g.phonemize('Les poules couvent leurs œufs.', 'fr').ipa[2]                  # 'kuv', not the convent
 ```
 
-The first use downloads [the model](https://huggingface.co/Tabahi/Qwen3.5-4B-Q6_K-quantized) (Qwen3.5-4B, 3.5 GB). It
-needs about 5 GB of memory and takes a few seconds per heteronym on a CPU, much less on a GPU, so it is off by default.
-It can be wrong, and `^N` always wins. See
+A small language model ([Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), 1.5 GB, downloaded on first use) reads the
+sentence, and classifiers that come with ZerZabar pick the reading from it. It runs on the GPU if there is one; on a CPU it takes
+about 0.2 seconds per heteronym and 3 GB of memory. Urdu and Russian use
+a larger one ([Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), 4 GB; 0.4 seconds and 8 GB of memory on a CPU). It can be wrong, and `^N` always wins. See
 [Introduction](https://github.com/tabahi/zerzabar/blob/main/introduction.md#heteronyms) for the words covered and the
 scores per language.
-
-The second install line gets a ready-built CPU package. For an NVIDIA GPU, use the index that matches your CUDA version
-instead (`cu124`, `cu132`, ...):
-
-```sh
-pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu132
-```
-
-Without an extra index, pip compiles the package and needs a C++ compiler. See
-[llama-cpp-python](https://github.com/abetlen/llama-cpp-python) if a ready-built one does not run on your machine.
-
-**Future upgrades:** This LLM based `heteronyms_auto=True` feature is planned to be removed by v0.2.0. This will be replaced by a simpler LLM-feature classifiers for a few chosen languages, and it won't require complicated setups as it does now. For now, treat it as an experimental feature.
 
 ## Marking stress, length and tone
 
@@ -178,6 +166,7 @@ The marks change `r.stress`, `r.length` and `r.tone` too. See
 
 - [Introduction](https://github.com/tabahi/zerzabar/blob/main/introduction.md): how it works, the output format, the API, pins
 - [Neural model](https://github.com/tabahi/zerzabar/blob/main/docs/model.md): architecture, encoding, sizes, decoding
+- [Heteronyms](https://github.com/tabahi/zerzabar/blob/main/docs/heteronyms.md): manual and automatic mode
 - [Language groups](https://github.com/tabahi/zerzabar/blob/main/docs/lang-groups.md): which model reads which language
 - [Gold inventory](https://github.com/tabahi/zerzabar/blob/main/docs/gold-inventory.md): all 270 phoneme tokens
 - [Accuracy](https://github.com/tabahi/zerzabar/blob/main/docs/ACCURACY.md): test scores for every language

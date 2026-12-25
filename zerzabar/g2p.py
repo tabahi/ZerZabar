@@ -48,7 +48,8 @@ from . import text_normalization as TN
 from . import word_segmentation as WS
 from .align import Aligner
 from .group_model import GroupModel
-from .heteronyms import Heteronyms, LanguageModel, resolve_device
+from .heteronyms import BrokenWords, Heteronyms, resolve_device
+from .readings import ReadingPicker
 from .ipa import N_LENGTHS, N_STRESS, N_TONES, TONE_VOCAB
 from .models import Registry
 from .pins import PinError, read_pin_file
@@ -93,6 +94,7 @@ class Result:
     About the language and the index spaces:
         approximate: the language is unknown to every model, read as 'und' (a rough guess)
         lang, group, model, tonal, needs_word_segmentation, word_segmenter,
+        tonal: the language's dictionary has tones. If False, `tone` says nothing: mask it in training
         n_tones, n_stresses, n_lengths, n_gold_ph, n_gold_phg
     """
     lang: str
@@ -150,22 +152,19 @@ class G2P:
 
     def __init__(self, models_dir=None, device='auto', pins=(), cache_size=DEFAULT_CACHE_SIZE,
                  batch_size=256, decoder='ar', revision=None, fallback=True,
-                 heteronyms_auto=False, heteronyms_warn=True, heteronyms_model=None):
+                 heteronyms_auto=False, heteronyms_warn=True):
         """device: where every model runs, the heteronym language model too. 'auto' (default) = the GPU (CUDA,
         else MPS) if there is one, else the CPU; or 'cpu', 'cuda', 'cuda:1', 'mps'.
         models_dir: a local models folder, else the Hub (see models.py; `revision`
         pins a Hub release). pins: pin files (pins.py) to load now. cache_size: word
         readings kept (least recently used dropped), 0 = no limit. fallback: read a
         language no model knows as 'und' (see above) instead of raising.
-        heteronyms_auto: let a language model read each heteronym from its sentence (English;
-        it needs llama-cpp-python and downloads 3.5 GB on first use, see heteronyms.py). heteronyms_warn:
-        with auto off, warn (HeteronymWarning) once per heteronym read by default.
-        Both are defaults that phonemize, phonemize_words and ipa can override.
-        heteronyms_model: a GGUF file to use instead of the download."""
+        heteronyms_auto: pick the reading of each heteronym from its sentence, by classifiers on a small language
+        model's vectors (needs transformers and downloads 1.5 GB on first use, 4 GB for Urdu and Russian, see readings.py). heteronyms_warn: with auto off, warn (HeteronymWarning) once per heteronym read by default.
+        Both are defaults that phonemize, phonemize_words and ipa can override."""
         self.fallback = fallback
         self.registry = Registry(models_dir, revision=revision)
-        self.device = resolve_device(device)    # of the phoneme models
-        self._requested_device = str(device)    # of the language model: 'auto' goes by what llama.cpp can use
+        self.device = resolve_device(device)
         self.batch_size = batch_size
         self.decoder = decoder
         self.cache_size = cache_size
@@ -173,10 +172,10 @@ class G2P:
         self.stats = Counter()
         self._models = {}                       # manifest file name -> GroupModel
         self.heteronyms = Heteronyms()
+        self._broken = BrokenWords()
         self.heteronyms_auto = heteronyms_auto
         self.heteronyms_warn = heteronyms_warn
-        self.heteronyms_model = heteronyms_model
-        self._language_model = None             # loaded at the first heteronym it has to decide
+        self._picker = None                     # of heteronyms_auto, made when it is first used
         self._warned = set()                    # (lang, word) already warned about
         self._aligners = {}                     # lang -> Aligner, or None without a table
         self._tones = {}                        # lang -> the tone values its dictionary uses
@@ -196,6 +195,8 @@ class G2P:
         'und' for a language only the fallback model can try, or UnsupportedLanguageError."""
         if not lang:
             raise UnsupportedLanguageError('no language given')
+        if LC.normalize_iso(lang) in LC.DROPPED_ISO:
+            raise UnsupportedLanguageError(f'{lang!r}: no longer supported')
         if lang in self.registry.by_lang and (lang != LC.UND or self.fallback):
             return lang
         try:
@@ -443,15 +444,10 @@ class G2P:
         return (vocab.to_ipa(ids), source, tuple(ph), tuple(st), tuple(ln), tuple(tn))
 
     def _chooser(self):
-        """The language model of heteronyms_auto, loaded when the first question comes."""
-        g2p = self
-
-        class Lazy:
-            def choose(self, *question):
-                if g2p._language_model is None:
-                    g2p._language_model = LanguageModel(g2p.heteronyms_model, g2p._requested_device)
-                return g2p._language_model.choose(*question)
-        return Lazy()
+        """The classifiers of heteronyms_auto; their language model is loaded when the first question comes."""
+        if self._picker is None:
+            self._picker = ReadingPicker(device=self.device)
+        return self._picker
 
     def _words(self, words, lang, opts, auto=None, warn=None):
         """Words of one language, markup and all -> (their readings, the heteronym report)."""
@@ -553,6 +549,7 @@ class G2P:
 
     def _segment(self, text, lang):
         """Text -> words, each keeping its !, ~ and =N marks."""
+        text = self._broken.join(text, lang)
         if not any(c in text for c in '!~='):
             return WS.segment(text, lang, lower=False)
         bare, marks = MK.extract(text, self.tones(lang) if '=' in text else ())

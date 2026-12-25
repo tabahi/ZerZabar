@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ZerZabar"
 dynamic = ["version"]
-description = "Grapheme-to-phoneme for 253 languages: phonemes with stress, length and tone, dictionary first"
+description = "Grapheme-to-phoneme for 252 languages: phonemes with stress, length and tone, dictionary first"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "NOTICE.md"]
@@ -30,11 +30,9 @@ th = ["pythainlp"]
 ja = ["fugashi", "unidic-lite"]
 yue = ["pycantonese"]
 km = ["khmer-nltk"]
-my = ["pyidaungsu"]
 hub = ["huggingface_hub"]          # download models from the Hugging Face Hub
 features = ["panphon"]            # phoneme_features: rebuilding the feature table
-# heteronyms_auto. Prebuilt llama-cpp-python wheels are not on PyPI: see the README for the extra index.
-auto = ["llama-cpp-python>=0.3.37", "huggingface_hub"]
+auto = ["transformers>=4.51", "huggingface_hub"]          # heteronyms_auto (readings.py)
 all = ["pythainlp", "fugashi", "unidic-lite", "pycantonese", "huggingface_hub"]
 
 [project.urls]
@@ -49,4 +47,4 @@ packages = ["zerzabar"]
 version = { attr = "zerzabar.__version__" }
 
 [tool.setuptools.package-data]
-zerzabar = ["mappings/*.json", "mappings/*.tsv"]
+zerzabar = ["mappings/*.json", "mappings/*.tsv", "mappings/*.npz"]

@@ -47,7 +47,7 @@ DEFAULT_DICTS = os.path.join(ROOT, 'sources', 'base_dicts')
 
 # Tone is written three different ways across the corpus; all three are counted
 # separately because they do not reach the `tone` layer equally (see
-# lang_codes.TONE_LETTER_ISO vs TONE_DIACRITIC_ISO).
+# lang_codes.TONAL_ISO).
 TONE_LETTERS = set('˥˦˧˨˩')            # ˥˦˧˨˩
 CHAO_DIGITS = set('⁰¹²³⁴⁵')       # ⁰¹²³⁴⁵ (nan)
 TONE_DIACRITICS = set('́̀̂̌̄')         # ́  ̀  ̂  ̌  ̄

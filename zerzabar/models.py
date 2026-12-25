@@ -31,7 +31,7 @@ first, then each model file the first time a language needs it, into the Hub cac
 import json
 import os
 
-from .lang_codes import UND
+from .lang_codes import DROPPED_ISO, UND, normalize_iso
 
 MANIFEST = 'manifest.json'
 MANIFEST_FORMAT = 'zerzabar-manifest/1'
@@ -157,7 +157,8 @@ class Registry:
         self.fallback = self.manifest.get('fallback')
         if self.fallback:
             for lang in [*self.fallback['langs'], UND]:
-                self.by_lang.setdefault(lang, ('fallback', self.fallback['model']))
+                if normalize_iso(lang) not in DROPPED_ISO:
+                    self.by_lang.setdefault(lang, ('fallback', self.fallback['model']))
 
     @property
     def langs(self):

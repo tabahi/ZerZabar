@@ -109,7 +109,7 @@ FRENCH = {
 FR_VERB_DEFAULT = {'coïncident', 'convergent', 'divergent', 'ferment', 'pressent'}
 
 
-# Urdu: word -> (usual reading, (sense, the other reading)). What each means: WORD_SENSES['ur'] in heteronyms.py.
+# Urdu: word -> (usual reading, (sense, another reading), ...). What each means: WORD_SENSES['ur'] in heteronyms.py.
 # میں (in / I) is missing: the abjad group has no token for the ɛ̃ of "I". اس and ان (this / that) are missing: the
 # sentence rarely tells.
 URDU = {
@@ -124,7 +124,7 @@ URDU = {
     'عالم': ('ˈaːləm', ('scholar', 'ˈaːlɪm')),
     'سر': ('sˈʌr', ('note', 'sˈʊr')),
     'ملا': ('mˈɪlaː', ('cleric', 'mˈʊlːaː')),
-    'میل': ('mˈeːl', ('mile', 'mˈiːl')),
+    'میل': ('mˈeːl', ('mile', 'mˈiːl'), ('dirt', 'mˈɛːl')),
     'پیر': ('pˈiːr', ('foot', 'pˈɛːr')),
     'پل': ('pˈʊl', ('moment', 'pˈʌl')),
     'بل': ('bˈɪl', ('twist', 'bˈʌl')),
@@ -386,8 +386,8 @@ def main():
     for word, default, (name, other) in MEANING:
         rows += [f'en\t{word}\tdefault\t{default}', f'en\t{word}\t{name}\t{other}']
     rows += french(m)
-    for word, (default, (name, other)) in URDU.items():
-        rows += [f'ur\t{word}\tdefault\t{default}', f'ur\t{word}\t{name}\t{other}']
+    for word, (default, *others) in URDU.items():
+        rows += [f'ur\t{word}\tdefault\t{default}', *(f'ur\t{word}\t{name}\t{ipa}' for name, ipa in others)]
     for word, senses in RUSSIAN.items():
         rows += [f'ru\t{word}\t{s}\t{ipa}' for s, ipa in senses]
     for lang, names in (('zh', {}), ('zh-Hant', HANT)):

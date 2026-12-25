@@ -363,36 +363,33 @@ def lang_is_supported(lang):
 # ---------------------------------------------------------------------------
 # Tone
 #
-# Measured over the CharsiuG2P training dictionaries themselves
-# (CharsiuG2P/dicts/<tag>.tsv), not taken from a typology reference, because
-# what matters downstream is whether the model *emits* tone for a language --
-# not whether linguists call it tonal.
+# Measured over the dictionaries themselves, not taken from a typology
+# reference: a language is here if its dictionary writes the tone of its words,
+# so that the `tone` layer is filled. Anywhere else the layer says nothing, and
+# a model must not learn its 0 as "no tone". Western Apache, Navajo, Punjabi and
+# Middle Korean are left out: only some of their words have a tone written.
 # ---------------------------------------------------------------------------
 
-# Tone written with modifier tone letters (U+02E5..U+02E9, e.g. saː˩˩˦) or, for
-# Min Nan, superscript Chao digits (kʰuan²¹⁻⁵³). 100% of the entries in each of
-# these dictionaries carry a mark, and `decompose_ipa` routes them to the `tone`
-# layer, so for these languages the tone head actually fires.
-TONE_LETTER_ISO = frozenset({
-    'nan',   # Chinese, Min Nan   (44,588 entries, Chao digits)
-    'tha',   # Thai               (13,608)
-    'vie',   # Vietnamese         (70,901)
-    'yue',   # Chinese, Cantonese (56,189)
-    'zho',   # Chinese, Mandarin  (93,018 across zho-s + zho-t)
+TONAL_ISO = frozenset({
+    'nan',   # Chinese, Min Nan (Chao digits; no model reads it)
+    'tha',   # Thai
+    'vie',   # Vietnamese
+    'yue',   # Chinese, Cantonese
+    'zho',   # Chinese, Mandarin
+    # Read by the fallback model:
+    'blt',   # Tai Dam
+    'bod',   # Tibetan
+    'cnk',   # Khumi Chin
+    'dng',   # Dungan
+    'khb',   # Lue
+    'lao',   # Lao
+    'lim',   # Limburgish
+    'mww',   # Hmong Daw
+    'nmy',   # Namuyi
+    'shn',   # Shan
+    'zha',   # Zhuang
+    'zom',   # Zou
 })
-
-# Tonal, but the corpus writes the tone as a combining diacritic on the vowel
-# (Burmese ka̰kṵθàɴpʰəjá: creaky, low, high). 83.9% of the 4,631 'bur' entries
-# carry one. By default `decompose_ipa` treats these as vowel quality and keeps
-# them in the segment, so the tone layer stays empty and the inventory gains
-# 'à'/'á'-style classes instead. Pass tone_diacritics=True to route them to the
-# tone layer -- and note that doing so also reinterprets the languages in
-# PITCH_ACCENT_ISO below, which is usually not what you want.
-TONE_DIACRITIC_ISO = frozenset({
-    'mya',   # Burmese
-})
-
-TONAL_ISO = TONE_LETTER_ISO | TONE_DIACRITIC_ISO
 
 # NOT tone. These mark pitch accent or stress with the same acute/grave/
 # circumflex/caron diacritics, which is why they are listed explicitly: a naive
@@ -490,15 +487,9 @@ def normalize_iso(lang):
     return iso3
 
 
-def is_tonal(lang, diacritic_tone=True):
-    """True if `lang` (tag or ISO 639-3) has lexical tone.
-
-    diacritic_tone=False restricts the answer to the languages whose tone
-    actually reaches the `tone` layer under the default settings, i.e. it
-    excludes Burmese.
-    """
-    iso = normalize_iso(lang)
-    return iso in (TONAL_ISO if diacritic_tone else TONE_LETTER_ISO)
+def is_tonal(lang):
+    """True if the `tone` layer of `lang` (tag, BCP 47 or ISO 639-3) is filled."""
+    return normalize_iso(lang) in TONAL_ISO
 
 
 def needs_word_segmentation(lang):
@@ -554,8 +545,8 @@ LANG_GROUPS = {
     'cjk': 'Han script. Needs word segmentation AND carries lexical tone.',
     'thai_khmer': 'Thai and Khmer script. Needs word segmentation; Thai is tonal.',
     'japanese': 'Mixed kanji/kana. Needs word segmentation; no tone.',
-    'burmese': 'Myanmar script. Needs word segmentation; tone written as '
-               'diacritics, so it does not reach the tone layer.',
+    'burmese': 'Myanmar script. Needs word segmentation; no longer '
+               'supported (DROPPED_ISO).',
 }
 
 LANG_GROUP_MEMBERS = {
@@ -616,14 +607,17 @@ ISO_TO_LANG_GROUP = {iso: g for g, members in LANG_GROUP_MEMBERS.items()
 EXCLUDED_ISO = {
     'khm': 'left out for now to focus on the major languages (it is '
            'word-segmented, with khmer-nltk)',
-    'mya': 'left out for now to focus on the major languages; also, its tone '
-           'is written as diacritics, so the tone layer stays empty (it is '
-           'word-segmented, with pyidaungsu)',
+    'mya': 'no longer supported (DROPPED_ISO)',
     'nan': 'no maintained segmenter, and 70% of its entries are two-character '
            'words carrying tone sandhi that per-character input cannot produce',
     'tts': 'the dictionary is a romanisation, not IPA, so the model returns '
            'romanisation at inference; segmentation will not fix it',
 }
+
+
+# Languages the released fallback model has a tag for but G2P no longer reads:
+# asking for one is an UnsupportedLanguageError, not a guess as 'und'.
+DROPPED_ISO = frozenset({'mya'})     # Burmese
 
 
 def lang_group(lang):

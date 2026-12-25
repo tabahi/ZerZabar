@@ -23,7 +23,7 @@ used automatically for `en`, `ru` and `ar`.
 
 ## The fallback model
 
-161 more languages have a dictionary but no group model, among them Bengali, Burmese, Hebrew, Khmer, Romanian, Telugu
+160 more languages have a dictionary but no group model, among them Bengali, Hebrew, Khmer, Romanian, Telugu
 and Yiddish. One 28M model reads all of them, in whatever script they use. It also makes a rough guess at languages
 it was never trained on. The full list, with accuracy, is in [ACCURACY.md](ACCURACY.md).
 

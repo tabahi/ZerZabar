@@ -44,5 +44,5 @@ for lang, text in SENTENCES:
     for i, (w, ipa, src) in enumerate(zip(d.words, d.ipa, d.source)):
         tones = [TONE_VOCAB[t] for t, n in zip(d.tone, d.word_num) if n == i and t]
         print('   %-12s %-26s %-8s tones %s' % (w, ipa, src, tones))
-        if is_tonal(lang, diacritic_tone=False):
+        if is_tonal(lang):
             assert tones, 'every %s word should carry a tone' % lang

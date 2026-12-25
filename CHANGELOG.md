@@ -2,11 +2,23 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
-## 0.1.5 (not yet released)
+## 0.1.5 `heteronyms_auto` now uses classifiers
 
 Code and table only: the model files are those of 0.1.3.
 
 - **Fixed:** English *houses* is read `hˈaʊzɪz`, noun or verb. 0.1.4 read the plural noun with s. It is no longer a heteronym.
+- **Added:** Urdu words written in pieces are joined when one piece would be taken for a heteronym (ملا قات is read as ملاقات): the 94 in
+  `mappings/broken_words.tsv`. In text only; a list of words is kept as given.
+- **Added:** a Mandarin character named by a word that has it is read as in that word (银行的行 `xɑŋ˧˥`, 快乐的乐 `lɤ˥˩`), with or without `heteronyms_auto`.
+- **Added:** a third reading of Urdu میل: `mˈɛːl`, dirt or earwax, besides mail (`mˈeːl`) and mile (`mˈiːl`).
+- **Changed:** `heteronyms_auto=True` no longer asks Qwen3.5-4B through llama-cpp-python. A small model (Qwen3-0.6B, 1.5 GB; for Urdu and Russian Qwen3-1.7B, 4 GB; by
+  `transformers`: `pip install "ZerZabar[auto]"`) reads the sentence and classifiers in the package pick the reading (`readings.py`). About 0.2
+  seconds per heteronym on a CPU, before several. Right in 98% of 1,039 English book and news sentences (before 97%). On the hand-written
+  test sentences, full of rare readings, 99% in English (as before), 94% in Urdu (before 91%), 94% in French (88%), 98% in Russian (87%), 99% in Mandarin (93%) and in traditional Mandarin (96%); the default there 50 to 53%.
+- **Fixed:** `tonal` was False for twelve fallback languages whose dictionaries have tones: Dungan, Hmong Daw, Khumi Chin, Lao,
+  Limburgish, Lue, Namuyi, Shan, Tai Dam, Tibetan, Zhuang and Zou. It now says for every language whether `tone` is filled.
+- **Removed:** Burmese (`my`). It raises `UnsupportedLanguageError`. `lang_codes.is_tonal` no longer takes `diacritic_tone`.
+- **Removed:** `G2P(heteronyms_model=...)`, the GGUF file of the old way.
 
 ## 0.1.4: English nouns and verbs
 
