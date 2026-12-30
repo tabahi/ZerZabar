@@ -2,7 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
-## 0.1.7 Unreleased
+## 0.1.8 Unreleased
+
+- **Changed:** `ɚ` in IPA you write yourself (pins, `[[ipa]]`, BFA's IPA input) is read as `ɝ` in the latin group, which has no `ɚ`. It was refused, or
+  became `<unk>`. The token lists, the models and the readings of ordinary text are unchanged.
+- **Added:** [phoneme guides](docs/phoneme-guides/README.md), moved here from BFA, and the scripts that generate them.
+
+## 0.1.7
 
 - **Added:** three tokens at the end of the abjad group's list: `ɽ` (90), `ĩ` (91), `ũ` (92). Tokens 0 to 89, the other groups and the 270 gold
   tokens are unchanged. An aligner trained on 90 abjad tokens does not fit the new list; BFA refuses it.

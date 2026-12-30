@@ -491,6 +491,18 @@ def covered(counts, keep):
     return round(hit / total, 6) if total else None
 
 
+# A gold token that a list lacks -> the token that stands for it there, if the list has that one. ɚ (butter) and ɝ (bird)
+# are the same English sound, unstressed and stressed; the dictionaries write ɝ for both, and stress is its own layer.
+STANDS_FOR = {'ɚ': 'ɝ'}
+
+
+def gold_to_local(tokens):
+    """Per gold token, its index in `tokens`: its own, else that of the token that stands for it, else <unk>."""
+    local = {t: i for i, t in enumerate(tokens)}
+    unk = local[PI.UNK]
+    return [local.get(t, local.get(STANDS_FOR.get(t), unk)) for t in PI.TOKENS]
+
+
 def select(langs, lang_groups, coverage=COVERAGE):
     out = {}
     for g, rec in lang_groups.items():
@@ -504,8 +516,6 @@ def select(langs, lang_groups, coverage=COVERAGE):
         added = APPENDED.get(g, [])
         phonemes = sorted(set(by) - set(added), key=PI.TOKEN_INDEX.get) + added
         tokens = list(PI.SPECIAL_TOKENS) + phonemes
-        local = {t: i for i, t in enumerate(tokens)}
-        unk = local[PI.UNK]
         keep = set(tokens)
         out[g] = {
             'lang_group': g,
@@ -516,9 +526,9 @@ def select(langs, lang_groups, coverage=COVERAGE):
             'tokens': tokens,
             'gold_index': [PI.TOKEN_INDEX[t] for t in tokens],
             # Indexed by gold index. A gold token outside the list folds to
-            # the language group's <unk>; by construction that is under 1 - coverage
+            # the language group's <unk>, or to the token that STANDS_FOR it; by construction that is under 1 - coverage
             # of any member language's tokens.
-            'gold_to_local': [local.get(t, unk) for t in PI.TOKENS],
+            'gold_to_local': gold_to_local(tokens),
             'coverage': {code: {src: covered(langs[code][src]['gold'], keep)
                                 for src in ('fleurs', 'dict')
                                 if langs[code][src]}

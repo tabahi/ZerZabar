@@ -72,7 +72,18 @@ def test_token_tables_agree():
         assert rec['n_tokens'] == len(rec['tokens'])
         unk = rec['tokens'].index(PI.UNK)
         local = {t: i for i, t in enumerate(rec['tokens'])}
+        local.setdefault('ɚ', local.get('ɝ', unk))                    # butter: read as the ɝ of bird
         assert rec['gold_to_local'] == [local.get(t, unk) for t in PI.TOKENS]
+
+
+def test_unstressed_er_is_read_as_the_stressed_one_in_latin():
+    from zerzabar import lang_group_inventory as LGI, phoneme_inventory_gold as PI
+    er = PI.TOKEN_INDEX['ɚ']
+    assert LGI.decode(LGI.to_local([er], 'en')['local_ph'], 'en') == ['ɝ']
+    assert LGI.decode(LGI.to_local([er], 'zh')['local_ph'], 'zh') == ['ɚ']
+    assert LGI.to_local([er], 'ru')['n_folded'] == 1
+    from zerzabar.pins import ipa_to_label
+    assert ipa_to_label('ˈbʌtɚ', 'en', 'latin')[0] == ['b', 'ʌ', 't', 'ɝ']
 
 
 def test_light_import():

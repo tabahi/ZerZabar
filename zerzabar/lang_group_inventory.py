@@ -178,7 +178,8 @@ def to_local(gold_ph, lang, gold_ph_count=None):
                     <unk> that stays <unk> is not counted)
         gold_fingerprint  the gold inventory the table was built from
 
-    A gold phoneme outside the language group's list becomes its <unk>. By
+    A gold phoneme outside the language group's list becomes its <unk>, except ɚ,
+    which is ɝ in a list that has only that one (latin). By
     construction that is under 0.1% of any member language's tokens, and
     phoneme_counts.md §5 has the exact figure per language.
     """
