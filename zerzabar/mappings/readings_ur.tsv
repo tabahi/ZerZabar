@@ -1,0 +1,737 @@
+# lang, word, its readings: the one without heteronyms_auto first. Built by scripts/train_hindi_readings.py from Hindi text
+ur	آئیں	ˈaːẽː	ˈaːĩː
+ur	آدم	ˈaːdəm	ˈaːdɪm
+ur	آٹھویں	ˈaːʈʰʋẽː	ˈaːʈʰʋĩː
+ur	ابراہم	ˌabrˈaːhəm	ˌɪbrˈaːhɪm
+ur	ابل	ʊbˈal	əbˈʊl
+ur	ات	ˈat	ˈʊt	ˈɪt
+ur	اتریں	ˈʊtrẽː	ˈʊtrĩː
+ur	اتنا	ˈɪtnaː	ˈʊtnaː
+ur	اتنی	ˈɪtni	ˈʊtni
+ur	اتنے	ˈɪtneː	ˈʊtneː
+ur	اثر	ˈasər	ˈasʊr
+ur	ادھار	ʊdʰˈaːr	ədʰˈaːr
+ur	ادھیڑ	ʊdʰˈeːɽ	ədʰˈeːɽ
+ur	ار	ˈar	ˈʊr
+ur	ارجت	ˈarəɟˌət	ˈarəɟˌɪt	ˈʊrəɟˌɪt
+ur	ارجن	ˈarəɟˌən	ˈarəɟˌʊn
+ur	اری	ˈari	ˈʊri
+ur	از	ˈaz	ˈɪz
+ur	اسپر	ˈɪspər	ˈʊspər
+ur	اسکو	ˈɪskoː	ˈʊskoː
+ur	اشانت	aʃˈaːnət	ɪʃˈaːnət
+ur	اغوا	ˈaɣʋaː	ˈaɣʊʋaː
+ur	ال	ˈal	ˈʊl	ˈɪl
+ur	الفا	ˈalfˌaː	ˈʊlfˌaː
+ur	اما	ˈamaː	ˈʊmaː
+ur	امول	amˈoːl	amˈuːl
+ur	انت	ˈanət	ˈʊnət
+ur	اندرا	ˈɪndɪrˌaː	ˈʌnɪdərˌaː	ˈɪndərˌaː
+ur	انک	ˈanək	ˈɪnək
+ur	انگ	ˈanɡ	ˈɪnɡ
+ur	انہی	ˌʊnhi	ˌɪnhi
+ur	انیس	ʊnˈiːs	ənˈiːs
+ur	اپ	ˈap	ˈʊp
+ur	اپر	ˈapər	ˈʊpər
+ur	اپن	ˈapən	ˈʊpən	ˈapʊn
+ur	اچ	ˈac	ˈʊc
+ur	اچھا	ˈacʰaː	ˈɪcʰaː
+ur	اڑ	ˈaɽ	ˈʊɽ
+ur	اڑا	ˈʊɽaː	ˈʌɽaː
+ur	اڑتا	ˈaɽtˌaː	ˈʊɽtˌaː
+ur	اڑتی	ˈaɽtˌiː	ˈʊɽtˌiː
+ur	اڑتے	ˈaɽtˌeː	ˈʊɽtˌeː
+ur	اڑنا	ˈaɽnˌaː	ˈʊɽnˌaː
+ur	اڑنے	ˈaɽnˌeː	ˈʊɽnˌeː
+ur	اڑی	ˈaɽi	ˈʊɽi
+ur	اڑیں	ˈaɽẽː	ˈʊɽĩː	ˈaɽĩː
+ur	اڑے	ˈaɽeː	ˈʊɽeː
+ur	اکھاڑہ	akʰˈaːɽˌa	ʊkʰˈaːɽˌa
+ur	اگل	ʊɡˈal	əɡˈal
+ur	اگلا	ˈaɡlˌaː	ˈʊɡlˌaː
+ur	ایج	ˈeːɟ	ˈɛːɟ
+ur	ایجی	ˈeːɟi	ˈiːɟi
+ur	ایسا	ˈɛːsaː	ˈiːsaː
+ur	این	ˈeːn	ˈɛːn
+ur	اینجلس	ˈeːnɟəlˌəs	ˈeːnɟɪlˌɪs	ˈeːnɟɪlˌəs
+ur	ایٹ	ˈeːʈ	ˈiːʈ
+ur	ایپ	ˈeːp	ˈɛːp
+ur	بتائینگے	bˌətaːˈiːnɡˌeː	bˌətaːˈeːnɡˌeː	bˌɪtaːˈeːnɡˌeː
+ur	بجائیں	bəɟˈaːẽː	bəɟˈaːĩː
+ur	بجی	bˈʌɟi	bˈɪɟi
+ur	برج	bˈʊrɟ	bˈʌrɪɟ	bˈʌrɟ	bˈɪrɟ
+ur	برسا	bˈʌrsˌaː	bˈɪrsˌaː
+ur	برک	bˈʌrək	bˈʌrɪk
+ur	برکس	bˈʌrəkˌəs	bˈʌrɪkˌəs
+ur	بری	bˈʌri	bˈʊri
+ur	بریڈ	bərˈiːɖ	bərˈeːɖ	bərˈɛːɖ
+ur	بستر	bɪstˈar	bəstˈar
+ur	بلا	bˈʌlaː	bˈʊlaː
+ur	بلائی	bəlˈaːi	bʊlˈaːi
+ur	بلائیں	bəlˈaːẽː	bʊlˈaːẽː
+ur	بلائے	bəlˈaːeː	bʊlˈaːeː
+ur	بلاتا	bəlˈaːtaː	bʊlˈaːtaː
+ur	بلاتی	bəlˈaːti	bʊlˈaːti
+ur	بلانا	bəlˈaːnaː	bʊlˈaːnaː
+ur	بلانی	bəlˈaːni	bʊlˈaːni
+ur	بلاکر	bəlˈaːkər	bʊlˈaːkər
+ur	بلو	bˈʌloː	bˈʌluː	bˈɪluː
+ur	بلوا	bˈʌlʋaː	bˈʊlʋaː
+ur	بلوں	bˈʌlõː	bˈɪlõː
+ur	بلی	bˈɪlli	bˈʌlli
+ur	بلے	bˈʌleː	bˈɪleː
+ur	بنائی	bənˈaːi	bʊnˈaːi
+ur	بنائیں	bənˈaːẽː	bənˈaːĩː
+ur	بنتی	bˈʌntˌiː	bˈɪntˌiː
+ur	بندی	bˈʌndi	bˈɪndi
+ur	بننی	bˈʌnnˌiː	bˈɪnnˌiː
+ur	بنو	bˈʌnoː	bˈɪnoː
+ur	بنی	bˈʌni	bˈɪni
+ur	بنیں	bˈʌnẽː	bˈʌnĩː
+ur	بو	bˈuː	bˈoː	bˈɔː
+ur	بوئی	bˈoːi	bˈɔːi
+ur	بوئے	bˈoːeː	bˈɔːeː
+ur	بوتا	bˈoːtaː	bˈɔːtaː
+ur	بوتے	bˈoːteː	bˈɔːteː
+ur	بودھ	bˈoːdʰ	bˈɔːdʰ
+ur	بولیں	bˈoːlẽː	bˈoːlĩː
+ur	بونا	bˈoːnaː	bˈɔːnaː
+ur	بونے	bˈoːneː	bˈɔːneː
+ur	بوٹ	bˈuːʈ	bˈoːʈ
+ur	بٹ	bˈʌʈ	bˈɪʈ
+ur	بچیں	bˈʌcẽː	bˈʌcĩː
+ur	بڑھیں	bˈaɽhẽː	bˈaɽhĩː
+ur	بک	bˈʊk	bˈɪk
+ur	بکی	bˈʌki	bˈɪki	bˈʊki
+ur	بگ	bˈʌɡ	bˈɪɡ
+ur	بگل	bˈʌɡəl	bˈɪɡʊl
+ur	بھلا	bʰˈʌlaː	bʰˈʊlaː
+ur	بھلائی	bʰəlˈaːi	bʰɪlˈaːi
+ur	بھوانی	bʰaʋˈaːni	bʰɪʋˈaːni
+ur	بھولیں	bʰˈuːlẽː	bʰˈuːlĩː
+ur	بھگت	bʰˈʌɡət	bʰˈʊɡət
+ur	بھیل	bʰˈeːl	bʰˈiːl
+ur	بھیڑ	bʰˈeːɽ	bʰˈiːɽ
+ur	بہار	bəhˈaːr	bɪhˈaːr
+ur	بہل	bˈɛhɛl	bˈɛhʊl
+ur	بیر	bˈeːr	bˈiːr	bˈɛːr
+ur	بیرنگ	bˈeːrənɡ	bˈɛːrənɡ
+ur	بیس	bˈeːs	bˈiːs	bˈɛːs
+ur	بیسن	bˈeːsən	bˈeːsɪn
+ur	بیل	bˈeːl	bˈɛːl
+ur	بیلٹ	bˈeːlʈ	bˈɛːlʈ
+ur	بین	bˈeːn	bˈɛːn	bˈiːn
+ur	بیٹ	bˈeːʈ	bˈɛːʈ	bˈiːʈ
+ur	بیٹا	bˈeːʈaː	bˈiːʈaː
+ur	بیٹھیں	bˈeːʈʰẽː	bˈɛːʈʰẽː	bˈɛːʈʰĩː
+ur	بیچ	bˈeːc	bˈiːc
+ur	بیچا	bˈeːcaː	bˈiːcaː
+ur	بیچتا	bˈeːctˌaː	bˈiːctˌaː
+ur	بیچتی	bˈeːctˌiː	bˈiːctˌiː
+ur	بیچتے	bˈeːctˌeː	bˈiːctˌeː
+ur	بیچنا	bˈeːcnˌaː	bˈiːcnˌaː
+ur	بیچنے	bˈeːcnˌeː	bˈiːcnˌeː
+ur	بیچی	bˈeːci	bˈiːci
+ur	بیچیں	bˈeːcẽː	bˈiːcẽː	bˈiːcĩː	bˈeːcĩː
+ur	بیچے	bˈeːceː	bˈiːceː
+ur	بیڈ	bˈeːɖ	bˈɛːɖ
+ur	بیڑہ	bˈeːɽˌa	bˈiːɽˌa
+ur	بیکنگ	bˈeːkɪnɡ	bˈɛːkɪnɡ
+ur	بیگ	bˈeːɡ	bˈɛːɡ
+ur	بے	beː	bɛː
+ur	تتر	tˈʌtər	tˈɪtər
+ur	ترکی	tˈʊrki	tˈɪrki
+ur	تل	tˈʌl	tˈɪl
+ur	تلہ	tˈʌlˌa	tˈʊlˌa
+ur	تلی	tˈʌli	tˈɪli	tˈʊli
+ur	تلے	tˈʌleː	tˈʊleː
+ur	تھرو	tʰˈʌroː	tʰˈʌruː
+ur	تھوک	tʰˈoːk	tʰˈuːk
+ur	تیر	tˈiːr	tˈɛːr
+ur	تیز	tˈeːz	tˈiːz
+ur	تیور	tˈeːʋər	tˈiːʋər
+ur	جاتیں	ɟˈaːtẽː	ɟˈaːtĩː
+ur	جانو	ɟˈaːnoː	ɟˈaːnuː
+ur	جاکر	ɟˈaːkər	ɟˈaːkɪr
+ur	جتا	ɟˈʌtaː	ɟˈɪtaː
+ur	جتائی	ɟətˈaːi	ɟʊtˈaːi
+ur	جتانے	ɟətˈaːneː	ɟɪtˈaːneː
+ur	جتن	ɟˈʌtən	ɟˈɪtɪn	ɟˈʌtɪn
+ur	جد	ɟˈʌd	ɟˈɪd
+ur	جلا	ɟˈʌlaː	ɟˈɪlaː
+ur	جلانا	ɟəlˈaːnaː	ɟʊlˈaːnaː
+ur	جلتا	ɟˈʌltˌaː	ɟˈɪltˌaː
+ur	جلتی	ɟˈʌltˌiː	ɟˈɪltˌiː
+ur	جلتے	ɟˈʌltˌeː	ɟˈɪltˌeː
+ur	جلنا	ɟˈʌlnˌaː	ɟˈɪlnˌaː
+ur	جلنے	ɟˈʌlnˌeː	ɟˈɪlnˌeː
+ur	جلی	ɟˈʌli	ɟˈɪli
+ur	جلیں	ɟˈʌlẽː	ɟˈɪlẽː
+ur	جم	ɟˈʌm	ɟˈɪm
+ur	جمی	ɟˈʌmi	ɟˈɪmi
+ur	جنت	ɟanˈat	ɟanˈɪt
+ur	جنمیں	ɟˈʌnmˌẽː	ɟˈɪnmˌẽː
+ur	جنک	ɟˈʌnək	ɟˈɪnək
+ur	جوس	ɟˈoːs	ɟˈuːs
+ur	جٹا	ɟˈʌʈaː	ɟˈʊʈaː
+ur	جڑ	ɟˈʌɽ	ɟˈʊɽ
+ur	جڑا	ɟˈʌɽaː	ɟˈʊɽaː
+ur	جڑتا	ɟˈʌɽtˌaː	ɟˈʊɽtˌaː
+ur	جڑتے	ɟˈʌɽtˌeː	ɟˈʊɽtˌeː
+ur	جڑنا	ɟˈʌɽnˌaː	ɟˈʊɽnˌaː
+ur	جڑنے	ɟˈʌɽnˌeː	ɟˈʊɽnˌeː
+ur	جڑوں	ɟˈʌɽõː	ɟˈʊɽõː
+ur	جڑی	ɟˈʌɽi	ɟˈʊɽi
+ur	جڑیں	ɟˈʌɽẽː	ɟˈʊɽẽː	ɟˈʊɽĩː
+ur	جڑے	ɟˈʌɽeː	ɟˈʊɽeː
+ur	جگت	ɟˈʌɡət	ɟˈʊɡət
+ur	جھول	ɟʰˈoːl	ɟʰˈuːl
+ur	جھولا	ɟʰˈoːlaː	ɟʰˈuːlaː
+ur	جھولے	ɟʰˈoːleː	ɟʰˈuːleː
+ur	جھیل	ɟʰˈeːl	ɟʰˈiːl
+ur	جیتیں	ɟˈiːtẽː	ɟˈiːtĩː
+ur	حس	hˈɪs	hˈʌs
+ur	حق	hˈʌq	hˈʊq
+ur	خیر	xˈeːr	xˈɛːr
+ur	دائیں	dˈaːẽː	dˈaːĩː
+ur	دباکر	dəbˈaːkər	dɪbˈaːkər
+ur	دبے	dˈʌbeː	dˈʊbeː
+ur	دری	dˈʌri	dˈʊri
+ur	دسویں	dˈʌsʋẽː	dˈʌsʋĩː
+ur	دل	dˈɪl	dˈʌl
+ur	دلائی	dəlˈaːi	dɪlˈaːi
+ur	دلوں	dɪlˈõː	dəlˈõː
+ur	دلہن	dʊlhˈan	dəlhˈan	dʊlhˈɪn
+ur	دوں	dˈõː	dˈũː
+ur	دکھ	dˈʌkʰ	dˈɪkʰ	dˈʊkʰ
+ur	دکھائیں	dɪkʰˈaːẽː	dɪkʰˈaːĩː
+ur	دکھی	dˈʌkʰi	dˈʊkʰi	dˈɪkʰi
+ur	دھر	dʰˈʌr	dʰˈʊr
+ur	دھرا	dʰˈʌraː	dʰˈʊraː
+ur	دھرتا	dʰˈʌrtˌaː	dʰˈʊrtˌaː
+ur	دھرتے	dʰˈʌrtˌeː	dʰˈʊrtˌeː
+ur	دھری	dʰˈʌri	dʰˈʊri
+ur	دھرے	dʰˈʌreː	dʰˈʊreː
+ur	دھن	dʰˈʌn	dʰˈʊn
+ur	دھوئیں	dʰˈoːẽː	dʰˈuːẽː
+ur	دہائی	dəhˈaːi	dʊhˈaːi
+ur	دیئے	dˈeːeː	dˈiːeː
+ur	دیتیں	dˈeːtẽː	dˈeːtĩː	dˈiːtĩː	dˈiːtẽː
+ur	دین	dˈeːn	dˈiːn
+ur	دینی	dˈeːni	dˈiːni
+ur	دیکھوں	dˈeːkʰõː	dˈeːkʰũː
+ur	دیکھیں	dˈeːkʰẽː	dˈeːkʰĩː
+ur	دیں	dˈẽ	dˈĩ
+ur	ذمہ	zˈɪma	zˈʊma
+ur	ذمے	zˈʌmeː	zˈɪmeː	zˈʊmeː
+ur	رسک	rˈɪsk	rˈʌsɪk
+ur	رقت	rɪqˈat	rəqˈat
+ur	رم	rˈʌm	rˈʊm
+ur	رنگ	rˈʌnɡ	rˈɪnɡ
+ur	رو	rˈuː	rˈoː
+ur	روئی	rˈuːi	rˈoːi
+ur	روئیں	rˈoːẽː	rˈoːĩː	rˈuːĩː
+ur	روئے	rˈoːeː	rˈuːeː
+ur	روم	rˈoːm	rˈuːm
+ur	رونی	rˈoːni	rˈuːni
+ur	روپا	rˈoːpaː	rˈuːpaː
+ur	روکر	rˈoːkər	rˈuːkər
+ur	روں	rˈõː	rˈũː
+ur	رٹ	rˈʌʈ	rˈɪʈ	rˈʊʈ
+ur	رچ	rˈʌc	rˈɪc
+ur	رچا	rˈʌcaː	rˈɪcaː
+ur	رچی	rˈʌci	rˈɪci
+ur	رک	rˈʊk	rˈɪk
+ur	رکا	rˈʊkaː	rˈɪkaː
+ur	رکتا	rˈʊktaː	rˈɪktaː
+ur	رکتی	rˈʊkti	rˈɪkti
+ur	رکتے	rˈʊkteː	rˈɪkteː
+ur	رکنا	rˈʊknaː	rˈɪknaː
+ur	رکنی	rˈʊkni	rˈɪkni
+ur	رکی	rˈʊki	rˈɪki
+ur	رکیں	rˈʌkẽː	rˈʊkĩː	rˈʊkẽː	rˈɪkĩː	rˈɪkẽː
+ur	رہتیں	rˈɛhtẽː	rˈɛhtĩː
+ur	رہیں	rˈʌhẽː	rˈʌhĩː
+ur	ریل	rˈeːl	rˈiːl
+ur	رین	rˈeːn	rˈɛːn
+ur	رینا	rˈiːnaː	rˈɛːnaː
+ur	رینو	rˈeːnoː	rˈeːnuː
+ur	ریڈ	rˈeːɖ	rˈiːɖ
+ur	زپ	zˈʌp	zˈɪp
+ur	ساتویں	sˈaːtʋẽː	sˈaːtʋĩː
+ur	سادھو	sˈaːdʰoː	sˈaːdʰuː
+ur	ساہو	sˈaːhoː	sˈaːhuː
+ur	سبل	sˈʌbəl	sˈɪbəl
+ur	ستار	sɪtˈaːr	sətˈaːr
+ur	ستارہ	sɪtˈaːra	sətˈaːra
+ur	سجن	sˈʌɟən	sˈʊɟən
+ur	سحر	sˈʌhər	sˈɪhər
+ur	سخی	sˈʌxi	sˈʊxi
+ur	سدھ	sˈɪdʰ	sˈʊdʰ
+ur	سدھی	sˈʌdʰi	sˈɪdʰi	sˈʊdʰi
+ur	سراج	sɪrˈaːɟ	sʊrˈaːɟ
+ur	سرجن	sˈarɟan	sˈɪrɟan	sˈʊrɟan
+ur	سرکہ	sˈarka	sˈɪrka
+ur	سری	srˈiː	sɪrˈiː
+ur	سرے	sˈɪreː	sˈʌreː
+ur	سستی	sˈʌstˌiː	sˈʊstˌiː
+ur	سلم	sˈʌləm	sˈʌlɪm
+ur	سلو	sˈʌloː	sˈʌluː
+ur	سلوا	sˈʌlʋaː	sˈɪlʋaː
+ur	سلیم	səlˈiːm	səlˈeːm	səlˈɛːm
+ur	سم	sˈʌm	sˈɪm
+ur	سمبل	sˈʌmbəl	sˈɪmbəl
+ur	سمت	sˈɪmt	sˈʊmɪt	sˈʌmt	sˈʌmɪt
+ur	سمرن	sˈʌmərˌən	sˈɪmərˌən	sˈʊmɪrˌən
+ur	سمس	sˈʌməs	sˈɪməs
+ur	سمن	sˈʌmən	sˈʊmən
+ur	سمٹ	sɪmˈaʈ	səmˈɪʈ
+ur	سمیر	səmˈiːr	sʊmˈeːr
+ur	سنائیں	sənˈaːẽː	sʊnˈaːẽː	sʊnˈaːĩː
+ur	سنبل	sˈʌnbəl	sˈɪnbəl
+ur	سنتا	sˈʊntaː	sˈʌntaː
+ur	سنتی	sˈʊnti	sˈʌnti
+ur	سنتے	sˈʊnteː	sˈʌnteː
+ur	سنجو	sˈʌnɟoː	sˈʌnɟuː
+ur	سندھو	sˈɪndʰoː	sˈɪndʰuː	sˈʌndʰuː
+ur	سننا	sˈʊnnaː	sˈʌnnaː
+ur	سننی	sˈʊnni	sˈʌnni
+ur	سنو	sˈʊnoː	sˈʌnoː
+ur	سنک	sˈʌnək	sˈɪnək
+ur	سنگر	sˈʌnəɡˌər	sˈɪnəɡˌər	sˈɪnəɡˌʊr
+ur	سنی	sˈʊni	sˈʌni
+ur	سنیں	sˈʊnẽː	sˈʊnĩː	sˈʌnẽː
+ur	سنیے	sˈʊniˌeː	sˈʌniˌeː
+ur	سوان	saʋˈaːn	sɪʋˈaːn
+ur	سوری	sˈoːri	sˈuːri
+ur	سون	sˈoːn	sˈuːn
+ur	سوپ	sˈoːp	sˈuːp	sˈɔːp
+ur	سوکھ	sˈoːkʰ	sˈuːkʰ
+ur	سٹنگ	sˈɪʈɪnɡ	sˈʌʈɪnɡ
+ur	سٹی	sˈɪʈi	sˈʌʈi
+ur	سٹیج	sʈˈeːɟ	sɪʈˈiːɟ
+ur	سٹیم	sʈˈiːm	sʈˈeːm
+ur	سک	sˈʌk	sˈɪk
+ur	سکتیں	sˈʌktˌẽː	sˈʌktˌĩː
+ur	سکل	sˈʌkəl	sˈʌkɪl
+ur	سکوں	sˈʌkõː	sˈʌkũː	sˈɪkõː
+ur	سکھ	sˈʌkʰ	sˈʊkʰ	sˈɪkʰ
+ur	سکھا	sˈʌkʰaː	sˈɪkʰaː	sˈʊkʰaː
+ur	سکھائی	səkʰˈaːi	sɪkʰˈaːi	sʊkʰˈaːi
+ur	سکھائیں	səkʰˈaːẽː	sɪkʰˈaːẽː	sɪkʰˈaːĩː	sʊkʰˈaːẽː
+ur	سکھائے	səkʰˈaːeː	sɪkʰˈaːeː	sʊkʰˈaːeː
+ur	سکھاتا	səkʰˈaːtaː	sɪkʰˈaːtaː	sʊkʰˈaːtaː
+ur	سکھاتی	səkʰˈaːti	sɪkʰˈaːti	sʊkʰˈaːti
+ur	سکھاتے	səkʰˈaːteː	sɪkʰˈaːteː	sʊkʰˈaːteː
+ur	سکھانا	səkʰˈaːnaː	sɪkʰˈaːnaː	sʊkʰˈaːnaː
+ur	سکھانے	səkʰˈaːneː	sɪkʰˈaːneː	sʊkʰˈaːneː
+ur	سکھایا	səkʰˈaːjaː	sɪkʰˈaːjaː	sʊkʰˈaːjaː
+ur	سکھوں	sˈʌkʰõː	sˈɪkʰõː	sˈʊkʰõː
+ur	سکیں	sˈʌkẽː	sˈʌkĩː
+ur	سیر	sˈeːr	sˈɛːr
+ur	سیز	sˈeːz	sˈiːz
+ur	سیف	sˈeːf	sˈɛːf
+ur	سیل	sˈeːl	sˈiːl
+ur	سیم	sˈeːm	sˈɛːm
+ur	سیمی	sˈeːmi	sˈɛːmi
+ur	سین	sˈeːn	sˈiːn	sˈɛːn
+ur	سینس	sˈeːns	sˈiːns
+ur	سیٹ	sˈeːʈ	sˈiːʈ	sˈɛːʈ
+ur	سیٹر	seːʈˈar	siːʈˈar
+ur	سیٹوں	sˈeːʈõː	sˈiːʈõː
+ur	شل	ʃˈʌl	ʃˈʊl	ʃˈɪl
+ur	شوز	ʃˈoːz	ʃˈuːz
+ur	شوق	ʃˈoːq	ʃˈɔːq
+ur	شک	ʃˈʌk	ʃˈʊk
+ur	شکل	ʃˈakl	ʃˈʊkl
+ur	شیل	ʃˈeːl	ʃˈiːl	ʃˈɛːl
+ur	صاحب	sˈaːhɪb	sˈaːhəb
+ur	صدقی	sˈʌdqˌiː	sˈɪdɪqˌiː	sˈɪdqˌiː
+ur	صص	sˈʌs	sˈɪs
+ur	صور	sˈoːr	sˈɔːr	sˈuːr
+ur	صوفی	sˈoːfi	sˈuːfi
+ur	طارق	tˈaːrɪq	tˈaːrəq
+ur	طول	tˈuːl	tˈɔːl
+ur	عثمان	ʊsmˈaːn	əsmˈaːn
+ur	عزت	ɪzzˈat	əzzˈɪt
+ur	عطا	ˈataː	ˈɪtaː
+ur	علاہ	alˈaːh	ʊlˈaːh
+ur	عملی	ˈamlˌiː	ˈɪmlˌiː
+ur	عیسائی	ˈiːsaːˌiː	ˈeːsaːˌiː
+ur	عیش	ˈɛːʃ	ˈiːʃ
+ur	غنی	ɣˈʌni	ɣˈɪni	ɣˈʊni
+ur	فرض	fˈarz	fˈarɪz
+ur	فل	fˈʊl	fˈʌl
+ur	فلسطین	fˌələstˈiːn	fˌɪlɪstˈiːn
+ur	فلو	fˈʌloː	fˈʌluː
+ur	فن	fˈʌn	fˈɪn
+ur	فیس	fˈeːs	fˈiːs
+ur	فیض	fˈeːz	fˈɛːz
+ur	فیور	fˈeːʋər	fˈiːʋər
+ur	فیٹ	fˈeːʈ	fˈiːʈ	fˈɛːʈ
+ur	فیڈ	fˈeːɖ	fˈiːɖ
+ur	فے	fˈeː	fˈɛː
+ur	قابلیت	qˈaːbɪlˌiːat	qˈaːbəlˌiːat
+ur	قادر	qˈaːdɪr	qˈaːdər
+ur	قبول	qʊbˈuːl	qəbˈuːl
+ur	قسمیں	qˈʌsmˌẽː	qˈɪsmˌẽː
+ur	لازمی	lˈaːzmˌiː	lˈaːzɪmˌiː
+ur	لوٹ	lˈoːʈ	lˈɔːʈ	lˈuːʈ
+ur	لوٹا	lˈoːʈaː	lˈɔːʈaː	lˈuːʈaː
+ur	لوٹتا	lˈoːʈtˌaː	lˈɔːʈtˌaː	lˈuːʈtˌaː
+ur	لوٹتے	lˈɔːʈtˌeː	lˈuːʈtˌeː
+ur	لوٹنا	lˈɔːʈnˌaː	lˈuːʈnˌaː
+ur	لوٹنے	lˈoːʈnˌeː	lˈɔːʈnˌeː	lˈuːʈnˌeː
+ur	لوٹو	lˈoːʈoː	lˈɔːʈoː	lˈuːʈoː
+ur	لوٹوں	lˈoːʈõː	lˈɔːʈũː	lˈuːʈũː
+ur	لوٹی	lˈoːʈi	lˈɔːʈi	lˈuːʈi
+ur	لوٹیں	lˈoːʈẽː	lˈɔːʈĩː	lˈɔːʈẽː	lˈuːʈĩː	lˈuːʈẽː
+ur	لوٹے	lˈɔːʈeː	lˈuːʈeː
+ur	لوپ	lˈoːp	lˈuːp
+ur	لٹا	lˈʌʈaː	lˈɪʈaː	lˈʊʈaː
+ur	لپک	lˈʌpək	lˈɪpɪk
+ur	لڑیں	lˈʌɽẽː	lˈʌɽĩː
+ur	لکھیں	lˈɪkʰẽː	lˈɪkʰĩː
+ur	لگائیں	ləɡˈaːẽː	ləɡˈaːĩː
+ur	لگیں	lˈʌɡẽː	lˈʌɡĩː
+ur	لیئے	lˈeːeː	lˈiːeː
+ur	لیتا	lˈeːtaː	lˈiːtaː
+ur	لیتی	lˈeːti	lˈiːti
+ur	لیتیں	lˈeːtẽː	lˈeːtĩː	lˈiːtĩː	lˈiːtẽː
+ur	لیس	lˈeːs	lˈɛːs
+ur	لین	lˈeːn	lˈiːn
+ur	لینا	lˈeːnaː	lˈiːnaː
+ur	لینی	lˈeːni	lˈiːni
+ur	لیو	lˈeːoː	lˈiːoː
+ur	لیٹر	lˈeːʈər	lˈiːʈər
+ur	لیپ	lˈeːp	lˈɛːp	lˈiːp
+ur	لیک	lˈeːk	lˈiːk
+ur	لیگ	lˈiːɡ	lˈeːɡ
+ur	لیں	lˈẽ	lˈĩ
+ur	مارو	mˈaːroː	mˈaːruː
+ur	ماسک	mˈaːsk	mˈaːsɪk
+ur	مانک	mˈaːnək	mˈaːnɪk
+ur	مدن	mˈʌdən	mˈʌdɪn
+ur	مردہ	mˈʊrda	mˈɪrda
+ur	مرگ	mˈarɡ	mˈɪrɡ
+ur	مس	mˈʌs	mˈɪs	mˈʊs
+ur	مل	mˈɪl	mˈʌl
+ur	ملائی	məlˈaːi	mɪlˈaːi
+ur	ملائے	mɪlˈaːeː	məlˈaːeː
+ur	ملاتا	mˈɪlaːtˌaː	mˈʌlaːtˌaː
+ur	ملاتی	mˈɪlaːtˌiː	mˈʌlaːtˌiː
+ur	ملانا	mˈɪlaːnˌaː	mˈʌlaːnˌaː
+ur	ملانی	mˈɪlaːnˌiː	mˈʌlaːnˌiː
+ur	ملایا	mˈɪlaːjˌaː	mˈʌlaːjˌaː
+ur	ملیں	mɪlˈẽː	mɪlˈĩː
+ur	مم	mˈʌm	mˈʊm
+ur	ممی	mˈʌmi	mˈɪmi
+ur	منشاء	mˈʌnʃˌaː	mˈɪnɪʃˌaː
+ur	منو	mˈʌnoː	mˈʌnuː	mˈʊnoː
+ur	منٹو	mˈʌnʈˌoː	mˈɪnʈˌuː
+ur	منگلور	mˌənəɡlˈoːr	mˌənəɡlˈɔːr	mˌənəɡlˈuːr
+ur	منہ	mˈʌnˌa	mˈʊnˌa
+ur	منی	mˈʌni	mˈɪni	mˈʊni
+ur	منیر	mʊnˈiːr	mənˈiːr
+ur	منے	mˈʌneː	mˈʊneː
+ur	مو	mˈoː	mˈuː
+ur	مون	mˈoːn	mˈɔːn	mˈuːn
+ur	مونو	mˈoːnoː	mˈoːnuː
+ur	موڈ	mˈoːɖ	mˈuːɖ
+ur	مڈ	mˈʌɖ	mˈɪɖ	mˈʊɖ
+ur	مک	mˈʌk	mˈʊk	mˈɪk
+ur	مکر	mˈʌkər	mˈʊkər
+ur	مکی	mˈʌki	mˈɪki	mˈʊki
+ur	مگدھ	mˈʌɡədʰ	mˈʊɡədʰ
+ur	مہر	mˈɛhɛr	mˈʊhɛr	mˈɪhɪr
+ur	میلوں	mˈeːlõː	mˈiːlõː
+ur	مین	mˈeːn	mˈɛːn	mˈiːn
+ur	مینو	mˈeːnoː	mˈeːnuː	mˈiːnuː
+ur	میٹ	mˈeːʈ	mˈiːʈ	mˈɛːʈ
+ur	میٹر	miʈˈar	mɛʈˈar
+ur	میٹرک	mˈeːʈrɪk	mˈɛːʈrɪk	mˈiːʈrɪk
+ur	میک	mˈeːk	mˈɛːk
+ur	میکسکو	mˈeːkəskoː	mˈeːkəsɪkoː	mˈɛːkəsɪkoː
+ur	مے	mˈeː	mˈɛː
+ur	نشہ	nˈʌʃˌa	nˈɪʃˌa
+ur	نم	nˈʌm	nˈɪm
+ur	نندا	nˈʌndaː	nˈɪndaː
+ur	نورا	nˈuːraː	nˈoːraː
+ur	نک	nˈʌk	nˈɪk
+ur	نکلیں	nˈɪklẽː	nˈɪklĩː
+ur	نیل	nˈeːl	nˈiːl
+ur	نیم	nˈiːm	nˈeːm
+ur	نیٹ	nˈeːʈ	nˈiːʈ
+ur	نیک	nˈeːk	nˈɛːk
+ur	ورن	ʋˈʌrən	ʋˈʌrʊn
+ur	ورژن	ʋˈarʒan	ʋˈarʒɪn
+ur	وہیل	ʋəhˈiːl	ʋəhˈeːl
+ur	ویسا	ʋˈɛːsaː	ʋˈiːsaː
+ur	ویسی	ʋˈeːsi	ʋˈɛːsi	ʋˈiːsi
+ur	ویش	ʋˈeːʃ	ʋˈɛːʃ
+ur	وین	ʋˈeːn	ʋˈɛːn
+ur	وینس	ʋˈeːns	ʋˈiːns	ʋˈeːnɪs
+ur	ویٹ	ʋˈeːʈ	ʋˈɛːʈ
+ur	ویں	ʋˈẽ	ʋˈĩ
+ur	ٹرک	ʈˈʌrək	ʈˈʌrɪk
+ur	ٹم	ʈˈʌm	ʈˈɪm
+ur	ٹن	ʈˈʌn	ʈˈɪn
+ur	ٹول	ʈˈuːl	ʈˈoːl
+ur	ٹوٹا	ʈˈuːʈaː	ʈˈoːʈaː
+ur	ٹوک	ʈˈoːk	ʈˈuːk
+ur	ٹک	ʈˈɪk	ʈˈʌk
+ur	ٹیس	ʈˈiːs	ʈˈeːs
+ur	ٹین	ʈˈeːn	ʈˈiːn
+ur	ٹیٹو	ʈˈeːʈoː	ʈˈɛːʈuː	ʈˈiːʈuː
+ur	ٹیپ	ʈˈeːp	ʈˈɛːp	ʈˈiːp
+ur	پائیں	pˈaːẽː	pˈaːĩː
+ur	پالک	pˈaːlək	pˈaːlɪk
+ur	پانچویں	pˈaːncʋẽː	pˈaːncʋĩː
+ur	پت	pˈʌt	pˈɪt
+ur	پتر	pˈʌtər	pˈʊtər
+ur	پتلا	pˈʌtlˌaː	pˈʊtlˌaː
+ur	پتلے	pˈʌtlˌeː	pˈʊtlˌeː
+ur	پتن	pˈʌtən	pˈʊtɪn
+ur	پتہ	pˈʌta	pˈɪta
+ur	پرا	pˈʌraː	pˈʊraː
+ur	پران	pərˈaːn	pʊrˈaːn
+ur	پرانی	pʊrˈaːni	pərˈaːni
+ur	پرتھ	pˈʌrətʰ	pˈɪrətʰ
+ur	پردھان	pərdʰˈaːn	pərɪdʰˈaːn
+ur	پرس	pˈʌrəs	pˈʊrəs
+ur	پرنام	pˌərnˈaːm	pˌərɪnˈaːm
+ur	پری	pˈʌri	pˈʊri
+ur	پریت	pˌəriˈat	pˌəreˈat
+ur	پرے	pˈʌreː	pˈʊreː
+ur	پس	pˈʌs	pˈʊs	pˈɪs
+ur	پش	pˈʌʃ	pˈʊʃ
+ur	پلا	pˈʌlaː	pˈɪlaː
+ur	پلنگ	pˈʌlənɡ	pˈʊlɪnɡ
+ur	پلوں	pˈʌlõː	pˈʊlõː
+ur	پن	pˈʌn	pˈʊn	pˈɪn
+ur	پنج	pˈʌnɟ	pˈʊnɟ
+ur	پنٹو	pˈʌnʈˌoː	pˈɪnʈˌuː	pˈɪnʈˌoː
+ur	پنے	pˈʌneː	pˈʊneː
+ur	پو	pˈoː	pˈuː
+ur	پوت	pˈoːt	pˈuːt
+ur	پونچھ	pˈoːncʰ	pˈuːncʰ
+ur	پٹ	pˈʌʈ	pˈɪʈ	pˈʊʈ
+ur	پٹی	pˈʌʈi	pˈɪʈi
+ur	پچ	pˈʌc	pˈɪc
+ur	پڑھیں	pˈʌɽhẽː	pˈʌɽhĩː
+ur	پڑیں	pˈʌɽẽː	pˈʌɽĩː
+ur	پک	pˈʌk	pˈɪk
+ur	پھسلا	pʰˈʌslˌaː	pʰˈɪslˌaː	pʰˈʊslˌaː
+ur	پھل	pʰˈʌl	pʰˈɪl
+ur	پھلی	pʰˈʌli	pʰˈʊli
+ur	پھلے	pʰˈʌleː	pʰˈʊleː
+ur	پھنسی	pʰˈʌnsi	pʰˈʊnsi
+ur	پھٹ	pʰˈʌʈ	pʰˈɪʈ	pʰˈʊʈ
+ur	پھیل	pʰˈeːl	pʰˈɛːl	pʰˈiːl
+ur	پھیلا	pʰˈɛːlaː	pʰˈiːlaː
+ur	پہنچیں	pahˈʊncẽː	pʊhˈʌncĩː	pʊhˈʌncẽː
+ur	پیس	pˈiːs	pˈeːs
+ur	پیلے	pˈeːleː	pˈiːleː
+ur	پین	pˈeːn	pˈɛːn
+ur	پینا	pˈiːnaː	pˈɛːnaː
+ur	پینٹ	pˈeːnʈ	pˈɛːnʈ
+ur	پینی	pˈiːni	pˈɛːni
+ur	پیٹ	pˈeːʈ	pˈiːʈ
+ur	پیٹا	pˈeːʈaː	pˈiːʈaː
+ur	پیٹتا	pˈiːʈtaː	pˈeːʈtaː
+ur	پیٹتی	pˈiːʈti	pˈeːʈti
+ur	پیٹتے	pˈiːʈteː	pˈeːʈteː
+ur	پیٹنا	pˈiːʈnaː	pˈeːʈnaː
+ur	پیٹنے	pˈiːʈneː	pˈeːʈneː
+ur	پیٹوں	pˈeːʈõː	pˈiːʈõː
+ur	پیٹھ	pˈiːʈʰ	pˈɛːʈʰ
+ur	پیٹی	pˈeːʈi	pˈiːʈi
+ur	پیٹے	pˈeːʈeː	pˈiːʈeː
+ur	پیچ	pˈeːc	pˈɛːc
+ur	پیڈ	pˈeːɖ	pˈɛːɖ
+ur	پیک	pˈeːk	pˈɛːk	pˈiːk
+ur	پیکر	pˈeːkər	pˈiːkər	pˈɛːkər
+ur	چارو	cˈaːroː	cˈaːruː
+ur	چترا	cˈʌtrˌaː	cˈɪtrˌaː
+ur	چر	cˈʌr	cˈɪr
+ur	چرا	cˈʌraː	cˈʊraː
+ur	چلا	cˈʌlaː	cˈɪlaː
+ur	چلائی	cəlˈaːi	cɪlˈaːi
+ur	چلائیں	cəlˈaːẽː	cəlˈaːĩː
+ur	چلائے	cəlˈaːeː	cɪlˈaːeː
+ur	چلاتا	cəlˈaːtaː	cɪlˈaːtaː
+ur	چلاتی	cəlˈaːti	cɪlˈaːti
+ur	چلاتے	cəlˈaːteː	cɪlˈaːteː
+ur	چلانا	cəlˈaːnaː	cɪlˈaːnaː
+ur	چلانی	cəlˈaːni	cɪlˈaːni
+ur	چلانے	cəlˈaːneː	cɪlˈaːneː
+ur	چلاکر	cəlˈaːkər	cɪlˈaːkər
+ur	چلایا	cəlˈaːjaː	cɪlˈaːjaː
+ur	چلی	cˈʌli	cˈɪli
+ur	چلیں	cˈʌlẽː	cˈʌlĩː
+ur	چن	cˈʊn	cˈʌn	cˈɪn
+ur	چنا	cˈʌnaː	cˈʊnaː
+ur	چنی	cˈʌni	cˈʊni
+ur	چنے	cˈʌneː	cˈʊneː
+ur	چور	cˈoːr	cˈuːr
+ur	چوک	cˈoːk	cˈɔːk	cˈuːk
+ur	چوکا	cˈoːkaː	cˈuːkaː	cˈɔːkaː
+ur	چوکسی	cˈoːksˌiː	cˈɔːksˌiː
+ur	چوکے	cˈɔːkeː	cˈuːkeː
+ur	چٹ	cˈʌʈ	cˈɪʈ
+ur	چٹی	cˈʌʈi	cˈɪʈi
+ur	چپ	cˈʊp	cˈɪp
+ur	چپکے	cˈɪpkeː	cˈʊpkeː
+ur	چڑھ	cˈʌɽh	cˈɪɽh
+ur	چڑھا	cˈʌɽhaː	cˈɪɽhaː
+ur	چڑھایا	cəɽhˈaːjaː	cɪɽhˈaːjaː
+ur	چڑھتا	cˈʌɽhətˌaː	cˈɪɽhətˌaː
+ur	چڑھتی	cˈʌɽhətˌiː	cˈɪɽhətˌiː
+ur	چڑھتے	cˈʌɽhətˌeː	cˈɪɽhətˌeː
+ur	چڑھنا	cˈʌɽhənˌaː	cˈɪɽhənˌaː
+ur	چڑھنے	cˈʌɽhənˌeː	cˈɪɽhənˌeː
+ur	چڑھی	cˈʌɽhi	cˈɪɽhi
+ur	چڑھیں	cˈʌɽhẽː	cˈʌɽhĩː	cˈɪɽhĩː
+ur	چڑھے	cˈʌɽheː	cˈɪɽheː
+ur	چھپ	cʰˈʌp	cʰˈɪp	cʰˈʊp
+ur	چھپا	cʰˈʌpaː	cʰˈɪpaː	cʰˈʊpaː
+ur	چھپتا	cʰˈʌptˌaː	cʰˈɪptˌaː	cʰˈʊptˌaː
+ur	چھپتی	cʰˈʌptˌiː	cʰˈɪptˌiː	cʰˈʊptˌiː
+ur	چھپتے	cʰˈʌptˌeː	cʰˈɪptˌeː	cʰˈʊptˌeː
+ur	چھپنا	cʰˈʌpnˌaː	cʰˈɪpnˌaː	cʰˈʊpnˌaː
+ur	چھپنے	cʰˈʌpnˌeː	cʰˈɪpnˌeː	cʰˈʊpnˌeː
+ur	چھپی	cʰˈʌpi	cʰˈɪpi	cʰˈʊpi
+ur	چھپیں	cʰˈʌpẽː	cʰˈʌpĩː	cʰˈɪpẽː	cʰˈɪpĩː	cʰˈʊpẽː	cʰˈʊpĩː
+ur	چھپے	cʰˈʌpeː	cʰˈɪpeː	cʰˈʊpeː
+ur	چھڑ	cʰˈɪɽ	cʰˈʌɽ
+ur	چھڑی	cʰˈʌɽi	cʰˈɪɽi
+ur	چھے	cʰˈeː	cʰˈɛː
+ur	چیت	cˈeːt	cˈiːt
+ur	ڈالیں	ɖˈaːlẽː	ɖˈaːlĩː
+ur	ڈب	ɖˈʌb	ɖˈɪb
+ur	ڈبہ	ɖˈʌbˌa	ɖˈɪbˌa	ɖˈʊbˌa
+ur	ڈھلائی	ɖʰəlˈaːi	ɖʰɪlˈaːi	ɖʰʊlˈaːi
+ur	ڈیر	ɖˈeːr	ɖˈiːr
+ur	ڈیل	ɖˈiːl	ɖˈeːl
+ur	ڈیڈ	ɖˈeːɖ	ɖˈɛːɖ	ɖˈiːɖ
+ur	ڈیڈی	ɖˈeːɖi	ɖˈiːɖi	ɖˈɛːɖi
+ur	کامک	kˈaːmɪk	kˈaːmʊk
+ur	کانٹیکٹ	kaːnʈˈeːkʈ	kaːnʈˈɛːkʈ
+ur	کرائیں	kərˈaːẽː	kərˈaːĩː
+ur	کرائے	kərˈaːeː	kɪrˈaːeː
+ur	کرانا	kərˈaːnaː	kɪrˈaːnaː
+ur	کرانی	kərˈaːni	kɪrˈaːni
+ur	کراں	kˈʌrãː	kˈɪrãː
+ur	کرایا	kərˈaːjaː	kɪrˈaːjaː
+ur	کرایے	kərˈaːjeː	kɪrˈaːjeː
+ur	کرت	kˈʌrət	kˈɪrət
+ur	کرتیں	kˈartĩː	kˈartẽː
+ur	کرش	kˈʌrəʃ	kˈɪrəʃ
+ur	کرنیں	kˈʌrnˌẽː	kˈɪrnˌẽː
+ur	کروائیں	kərʋˈaːẽː	kərʋˈaːĩː
+ur	کروڈ	kərˈoːɖ	kərˈuːɖ
+ur	کروں	kˈarũː	kˈarõː
+ur	کرک	kˈʌrək	kˈʊrək	kˈɪrək
+ur	کریز	kərˈiːz	kərˈeːz
+ur	کرین	kərˈiːn	kərˈeːn	kʊrˈiːn
+ur	کسنے	kˌɪsneː	kˌəsneː
+ur	کسے	kˌɪseː	kˌəseː
+ur	کش	kˈʌʃ	kˈʊʃ
+ur	کشت	kˈʌʃt	kˈɪʃt
+ur	کشن	kˈʌʃən	kˈɪʃən	kˈʊʃən
+ur	کل	kˈʌl	kˈʊl
+ur	کلا	kˈʌlaː	kˈɪlaː	kˈʊlaː
+ur	کلر	kˈʌlər	kˈɪlər
+ur	کلنک	kalˈank	kalˈɪnɪk
+ur	کلو	kˈɪloː	kˈʊluː	kˈʌluː
+ur	کلپ	kˈʌləp	kˈʌlɪp
+ur	کلی	kˈʌli	kˈʊli
+ur	کلیش	kəlˈiːʃ	kəlˈeːʃ	kəlˈɛːʃ
+ur	کلیم	kəlˈiːm	kəlˈeːm
+ur	کلین	klˈiːn	kʊlˈiːn
+ur	کلیوں	kˈʌliˌõː	kˈʊliˌõː
+ur	کلیکشن	kəlˈeːkʃan	kəlˈɛːkʃan
+ur	کمی	kˈʌmi	kˈɪmi
+ur	کن	kˈɪn	kˈʌn
+ur	کنال	kənˈaːl	kʊnˈaːl
+ur	کنڈ	kˈʌnɖ	kˈʊnɖ
+ur	کور	kˈoːr	kˈɔːr
+ur	کول	kˈoːl	kˈuːl	kˈɔːl
+ur	کولڈ	kˈoːlɖ	kˈuːlɖ
+ur	کوٹ	kˈoːʈ	kˈuːʈ
+ur	کوڑا	kˈoːɽaː	kˈuːɽaː
+ur	کوڑے	kˈoːɽeː	kˈuːɽeː
+ur	کٹ	kˈʌʈ	kˈɪʈ
+ur	کٹی	kˈʌʈi	kˈʊʈi	kˈɪʈi
+ur	کپل	kˈʌpəl	kˈʌpɪl
+ur	کک	kˈʌk	kˈʊk	kˈɪk
+ur	کھائیں	kʰˈaːẽː	kʰˈaːĩː
+ur	کھل	kʰˈʊl	kʰˈɪl
+ur	کھلا	kʰˈʊlaː	kʰˈɪlaː
+ur	کھلتا	kʰˈʊltaː	kʰˈɪltaː
+ur	کھلتی	kʰˈʊlti	kʰˈɪlti
+ur	کھلتے	kʰˈʊlteː	kʰˈɪlteː
+ur	کھلنا	kʰˈʊlnaː	kʰˈɪlnaː
+ur	کھلنے	kʰˈʊlneː	kʰˈɪlneː
+ur	کھلی	kʰˈʊli	kʰˈɪli
+ur	کھلیں	kʰˈʊlẽː	kʰˈʊlĩː	kʰˈɪlẽː	kʰˈɪlĩː
+ur	کھلے	kʰˈʊleː	kʰˈɪleː
+ur	کھیلیں	kʰˈeːlẽː	kʰˈeːlĩː
+ur	کہتیں	kˈɛhtẽː	kˈɛhtĩː
+ur	کہیں	kˈʌhẽː	kˈʌhĩː
+ur	کیسی	kˈeːsi	kˈɛːsi
+ur	کیل	kˈeːl	kˈiːl	kˈɛːl
+ur	کینسل	kˈeːnsəl	kˈɛːnsəl	kˈɛːnsɪl
+ur	کیوی	kˈeːʋi	kˈiːʋi
+ur	کیٹ	kˈeːʈ	kˈiːʈ	kˈɛːʈ
+ur	کیں	kˈẽ	kˈĩ
+ur	گارڈین	ɡˈaːrɖin	ɡˈaːrɖen
+ur	گر	ɡˈar	ɡˈɪr
+ur	گرا	ɡˈɪraː	ɡˈʌraː
+ur	گرتا	ɡˈɪrtaː	ɡˈʌrtaː
+ur	گرتی	ɡˈɪrti	ɡˈʌrti
+ur	گرتے	ɡˈɪrteː	ɡˈʌrteː
+ur	گرل	ɡˈarl	ɡˈarɪl
+ur	گرما	ɡˈʌrmˌaː	ɡˈʌrɪmˌaː
+ur	گرنا	ɡˈɪrnaː	ɡˈʌrnaː
+ur	گروں	ɡˈʌrõː	ɡˈɪrõː
+ur	گرہوں	ɡˈʌrhˌõː	ɡˈɪrhˌõː
+ur	گریس	ɡərˈiːs	ɡərˈeːs
+ur	گریں	ɡˈʌrẽː	ɡˈɪrĩː	ɡˈɪrẽː	ɡˈʌrĩː
+ur	گرے	ɡˈɪreː	ɡˈʌreː
+ur	گل	ɡˈʊl	ɡˈɪl
+ur	گلاس	ɡlˈaːs	ɡɪlˈaːs
+ur	گن	ɡˈɪn	ɡˈʊn
+ur	گنا	ɡˈʊnaː	ɡˈɪnaː
+ur	گنے	ɡˈʌneː	ɡˈɪneː
+ur	گو	ɡˈoː	ɡˈɔː
+ur	گوری	ɡˈoːri	ɡˈɔːri
+ur	گپ	ɡˈʌp	ɡˈʊp
+ur	گھسے	ɡʰˈʌseː	ɡʰˈʊseː	ɡʰˈɪseː
+ur	گھن	ɡʰˈʌn	ɡʰˈʊn
+ur	گھور	ɡʰˈoːr	ɡʰˈuːr
+ur	گھونٹ	ɡʰˈuːnʈ	ɡʰˈoːnʈ
+ur	گھٹ	ɡʰˈʌʈ	ɡʰˈʊʈ
+ur	گھٹا	ɡʰˈʌʈaː	ɡʰˈʊʈaː
+ur	گھٹتا	ɡʰˈʌʈtˌaː	ɡʰˈʊʈtˌaː
+ur	گھٹتے	ɡʰˈʌʈtˌeː	ɡʰˈʊʈtˌeː
+ur	گھٹنے	ɡʰˈʌʈnˌeː	ɡʰˈʊʈnˌeː
+ur	گھٹی	ɡʰˈʌʈi	ɡʰˈʊʈi
+ur	ہت	hˈʌt	hˈɪt
+ur	ہرن	hˈʌrən	hˈɪrən
+ur	ہمہ	hˈʌmˌa	hˈʊmˌa	hˈɪmˌa
+ur	ہن	hˈʌn	hˈɪn
+ur	ہنسا	hˈʌnsaː	hˈɪnsaː
+ur	ہوتیں	hˈoːtẽː	hˈoːtĩː
+ur	ہون	hˈoːn	hˈuːn
+ur	ہونگیں	hˈoːnɡˌẽː	hˈoːnɡˌĩː
+ur	ہوں	hũː	hõː
+ur	ہویا	hˈoːjaː	hˈuːjaː
+ur	ہٹ	hˈʌʈ	hˈɪʈ
+ur	ہں	hn	hʊn
+ur	ہیرا	hˈiːraː	hˈeːraː
+ur	ہینڈل	hˈɛːnɖəl	hˈɛːnɖɪl
+ur	ہینگ	hˈeːnɡ	hˈiːnɡ	hˈɛːnɡ
+ur	ہیٹ	hˈeːʈ	hˈiːʈ	hˈɛːʈ
+ur	یونس	jˈuːnʊs	jˈuːnɪs
+ur	یوں	jˈũː	jˈõː

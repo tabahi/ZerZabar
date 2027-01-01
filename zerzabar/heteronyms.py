@@ -9,7 +9,7 @@ estimate) when heteronyms_auto is off and those words settle it; else they get t
 word that has it (银行的行) is read as in that word, always.
 
 With heteronyms_auto=True small classifiers pick the reading from the whole sentence instead (readings.py), for the words
-they were trained on. They run only for a heteronym with words around it, never on a pinned word.
+they were trained on, and for many Urdu words more whose readings were found in Hindi (`more`). They run only for a heteronym with words around it, never on a pinned word.
 
     python -m zerzabar.heteronyms MODEL.pt          # check the table against a model's lexicon
 """
@@ -21,6 +21,7 @@ from . import text_normalization as TN
 from . import voicing
 
 TABLE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mappings', 'heteronyms.tsv')
+MORE_PATH = os.path.join(os.path.dirname(TABLE_PATH), 'readings_ur.tsv')
 BROKEN_PATH = os.path.join(os.path.dirname(TABLE_PATH), 'broken_words.tsv')
 
 TONES = re.compile('[˥˦˧˨˩]+')
@@ -76,10 +77,18 @@ class BrokenWords:
 
 
 class Heteronyms:
-    """The table of heteronyms: lang -> word -> {sense: ipa}."""
+    """The table of heteronyms: lang -> word -> {sense: ipa}. `more`: lang -> word -> [ipa, ...], the Urdu words whose readings
+    were found in Hindi (mappings/readings_ur.tsv). Without heteronyms_auto these are read as if they were not listed, and
+    without a warning: the list is long and its first reading is only what the dictionary or the network says."""
 
-    def __init__(self, path=TABLE_PATH):
-        self.table = {}
+    def __init__(self, path=TABLE_PATH, more=MORE_PATH):
+        self.table, self.more = {}, {}
+        if os.path.exists(more):
+            with open(more, encoding='utf-8') as f:
+                for line in f:
+                    if not line.startswith('#') and line.strip():
+                        lang, word, *ipas = line.rstrip('\r\n').split('\t')
+                        self.more.setdefault(lang, {})[word] = ipas
         self._ids = {}
         if os.path.exists(path):
             with open(path, encoding='utf-8') as f:
@@ -99,7 +108,7 @@ class Heteronyms:
         """The readings of a known heteronym, the default first (word^1, word^2, ... number them), else []."""
         senses = self.table.get(lang, {}).get(norm)
         if not senses:
-            return []
+            return list(self.more.get(lang, {}).get(norm, ()))
         first = senses.get('default') or senses.get('noun')
         return list(dict.fromkeys(([first] if first else []) + list(senses.values())))
 
@@ -130,8 +139,22 @@ class Heteronyms:
         table = self.table.get(lang)
         if not table:
             return out, asked
+        more = self.more.get(lang, {}) if chooser and sum(map(bool, words)) > 1 else {}
+        if chooser and hasattr(chooser, 'vectors'):
+            at = [i for i, w in enumerate(words) if w and readings[i][1] in ('lexicon', 'model')
+                  and chooser.knows(lang, TN.normalize_word(w, lang))]
+            if len(at) > 1:
+                chooser.vectors(lang, words, at)
         for i, w in enumerate(words):
             r = readings[i]
+            if more and r[1] in ('lexicon', 'model') and TN.normalize_word(w, lang) in more:
+                norm = TN.normalize_word(w, lang)
+                ids = self.ids(model, lang, norm, chooser.pick(lang, words, i, norm)) if norm not in table else None
+                if ids is not None:
+                    ph, st, ln, tn = model.vocab.decode_target(ids)
+                    out[i] = (model.vocab.to_ipa(ids), 'context', tuple(ph), tuple(st), tuple(ln), tuple(tn))
+                    asked.add(i)
+                    continue
             if r[1] != 'lexicon' or (len(w) > 1 and w.isupper()):
                 continue
             norm = TN.normalize_word(w, lang)

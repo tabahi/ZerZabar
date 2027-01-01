@@ -491,6 +491,48 @@ def test_french_heteronyms():
     assert own.phonemize('c\'est évident', 'fr').ipa[-1] == 'evidɑ̃' and len(model.questions) == 1    # not covered
 
 
+def test_hindi_spelling():
+    """Hindi words in Urdu letters, with the vowels Urdu leaves out as the key (scripts/build_hindi_readings.py)."""
+    from build_hindi_readings import fold, parse
+    for hindi, urdu, key in [('खिलें', 'کھلیں', '.i.E.'), ('खुलें', 'کھلیں', '.u.E.'), ('चुकी', 'چکی', 'u.I'), ('चक्की', 'چکی', '..I'),
+                             ('मौत', 'موت', '.W.'), ('हुए', 'ہوئے', '.U.E'), ('लिए', 'لیے', '.IE'), ('आप', 'آپ', '..'), ('हवा', 'ہوا', '.C.')]:
+        assert parse(hindi) == (fold(urdu)[0], key), hindi
+    assert parse('उप')[0] != fold('آپ')[0] and parse('बिंदु') is None
+
+
+def test_shared_readings():
+    """The Urdu words whose readings come from Hindi: the table, the classifiers, and none of them in the hand-written table."""
+    from zerzabar.heteronyms import Heteronyms
+    from zerzabar.readings import ReadingPicker
+    h, picker = Heteronyms(), ReadingPicker()
+    assert set(h.more) == set(picker.shared) == {'ur'} and h.more['ur'].keys() == picker.shared['ur'].keys()
+    assert not h.more['ur'].keys() & h.table['ur'].keys() and 'کھلیں' in h.more['ur']
+    for word, readings in picker.shared['ur'].items():
+        assert picker.knows('ur', word) and {r[0] for r in readings} <= set(h.readings('ur', word)), word
+        assert all(0 <= k < len(picker.shared_weights) for r in readings for k in r[1]), word
+
+
+@needs_models
+def test_hindi_readings_at_run_time():
+    """Only heteronyms_auto uses them: manual mode reads and reports these words as before, and a word on its own is not asked."""
+    import warnings
+    import zerzabar
+    off = zerzabar.G2P()
+    with warnings.catch_warnings():
+        warnings.simplefilter('error')
+        r = off.phonemize('پھول کھلتے ہیں', 'ur')
+    assert r.source[1] != 'context' and not r.heteronyms
+    own = zerzabar.G2P(heteronyms_auto=True)
+    own._picker = model = _Asked(own)
+    r = own.phonemize('پھول کھلتے ہیں', 'ur').check()
+    assert r.ipa[1] == own.variants('کھلتے', 'ur')[1] and r.source[1] == 'context'
+    assert [(h['word'], h['reading'], h['by']) for h in r.heteronyms] == [('کھلتے', 2, 'context')]
+    n = len(model.questions)
+    assert own.ipa('کھلتے', 'ur') == off.ipa('کھلتے', 'ur') and len(model.questions) == n
+    own.pin('ur', 'کھلتے', 'kʰˈʊlteː')
+    assert own.phonemize('پھول کھلتے ہیں', 'ur').ipa[1] == 'kʰˈʊlteː' and len(model.questions) == n
+
+
 @needs_models
 def test_urdu_heteronyms():
     import zerzabar

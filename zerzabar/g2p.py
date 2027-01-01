@@ -432,7 +432,10 @@ class G2P(Languages):
             else:
                 if not table or source not in ('lexicon', 'context') or (len(w) > 1 and w.isupper()):
                     continue
-                choices = self.heteronyms.readings(lang, TN.normalize_word(w, lang))
+                norm = TN.normalize_word(w, lang)
+                if i not in asked and norm not in table:
+                    continue
+                choices = self.heteronyms.readings(lang, norm)
                 # the model may pick what the dictionary already lists first: the source then stays 'lexicon'
                 by = 'context' if i in asked else 'default'
             if len(choices) < 2:

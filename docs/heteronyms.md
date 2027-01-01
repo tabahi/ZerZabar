@@ -57,6 +57,12 @@ Only the last steps change:
 3. **The sentence.** Qwen3-0.6B (Qwen3-1.7B for Urdu and Russian) reads the text around the word. It writes nothing: ZerZabar takes the
    model's vector for the word, and a small classifier that comes with the package turns it into one of the readings in the table. So it
    can pick the wrong reading, but never make one up. It decides the English noun / verb pairs too.
+   For Urdu, 736 more words are decided the same way. They are not in the hand-made table: Hindi writes the short vowels that Urdu
+   leaves out (खिलते *khilte*, खुलते *khulte*, both کھلتے), so Hindi sentences rewritten in Urdu letters show which readings a word has and
+   when each is meant. The forms of a verb learn together. On held-out Hindi sentences 87% of the choices are right, against 72% for the usual
+   reading. A rare reading is still missed about three times in ten, and more often where Hindi text has few examples: پھول کھلیں can still come out
+   as *khulẽ*. اس, ان and their forms (*is / us*) keep the usual reading, since the text rarely settles them. Manual mode does not
+   report or warn about these words.
 4. **The usual reading**, for a few words that the classifiers do not read better than that: English *subordinates*, French *évident*,
    Russian *муку*. (The noun / verb rule is tried first for *subordinates*.)
 

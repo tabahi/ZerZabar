@@ -98,7 +98,8 @@ eSpeak NG output (ur, sd, ug and 23 latin-script languages); their words found i
 The word lists in `sources/wordlist/`, and the words of the 26 dictionaries generated with eSpeak NG, come from the
 corpora downloaded from the [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download), licensed
 under CC BY 4.0 by its terms of usage (https://wortschatz.uni-leipzig.de/en/usage). Data obtained through its web
-interface is CC BY-NC and is not used here. Please cite:
+interface is CC BY-NC and is not used here. The readings and classifiers in `zerzabar/mappings/readings_ur.*` are made from
+its Hindi and Urdu sentences (hin_mixed_2019_300K, urd_*). Please cite:
 
     D. Goldhahn, T. Eckart and U. Quasthoff: Building Large Monolingual Dictionaries at the Leipzig Corpora
     Collection: From 100 to 200 Languages. In: Proceedings of the 8th International Language Resources and

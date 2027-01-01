@@ -284,3 +284,4 @@ fallback:zom	Wiktionary via WikiPron (Lee et al. 2020): zom_latn_broad.tsv	CC BY
 fallback:zu	Wiktionary via WikiPron (Lee et al. 2020): zul_latn_broad.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
 fallback:zza	Wiktionary via WikiPron (Lee et al. 2020): zza_latn_narrow.tsv	CC BY-SA 4.0	https://github.com/CUNY-CL/wikipron
 own	ZerZabar: hand-written readings of one-letter words, sources/own_readings.tsv	GPL-3.0-or-later	https://github.com/tabahi/zerzabar
+readings_ur	Leipzig Corpora Collection sentences: hin_mixed_2019_300K, urd_newscrawl_2016_1M, urd_news_2020_30K, urd-in_web_2015_100K	CC BY 4.0 (Leipzig Corpora Collection downloads)	https://wortschatz.uni-leipzig.de/en/download
