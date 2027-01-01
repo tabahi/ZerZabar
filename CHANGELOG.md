@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor bump may change readings.
 
-## 0.1.8 Unreleased
+## 0.1.9 Unreleased
 
 - **Added:** with `heteronyms_auto=True`, 736 more Urdu words are read from their sentence (دھن *dhan / dhun*, تیر *tīr / tair*, دکھ, کل, کھلا). Nobody listed
   them: their readings and training sentences come from Hindi text, which writes the vowels that Urdu leaves out. `word^N` picks among them in both
@@ -10,6 +10,8 @@ Versions follow [semantic versioning](https://semver.org/); before 1.0, a minor 
 - **Changed:** 733 frequent Urdu words have another default vowel, taken from Hindi spelling: موت `mˈɔːt` (was `mˈoːt`), فیصلہ `fˈɛːsəla` (`fˈeːsəla`), شاہد
   `ʃˈaːhɪd` (`ʃˈaːhəd`), ہے `hˈɛː` (`hˈeː`). They are in `sources/own_readings.tsv` and need the rebuilt word table of the abjad model. Not checked by ear.
 - **Changed:** the heteronyms of one sentence share one pass of the language model. Urdu sentences still take longer than before, as more words ask.
+
+## 0.1.8
 - **Changed:** `ɚ` in IPA you write yourself (pins, `[[ipa]]`, BFA's IPA input) is read as `ɝ` in the latin group, which has no `ɚ`. It was refused, or
   became `<unk>`. The token lists, the models and the readings of ordinary text are unchanged.
 - **Added:** [phoneme guides](docs/phoneme-guides/README.md), moved here from BFA, and the scripts that generate them.
